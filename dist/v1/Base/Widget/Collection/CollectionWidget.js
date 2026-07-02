@@ -143,10 +143,10 @@ class CollectionWidget {
      * removeAll
      */
     removeAll() {
-        const objects = this._objects;
-        for (const object of objects) {
-            this._removeObject(object);
+        for (const object of this._objects) {
+            object.remove();
         }
+        this._objects = [];
         this._emptyCollectionElement();
         if (this._onUpdate) {
             this._onUpdate(CollectionWidgetOnUpdateEvent.removeAll);
