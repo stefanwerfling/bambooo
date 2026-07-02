@@ -192,11 +192,11 @@ export class CollectionWidget<T extends ICollectionEntryWidget, E extends Compon
      * removeAll
      */
     public removeAll(): void {
-        const objects = this._objects;
-
-        for (const object of objects) {
-            this._removeObject(object);
+        for (const object of this._objects) {
+            object.remove();
         }
+
+        this._objects = [];
 
         this._emptyCollectionElement();
 
