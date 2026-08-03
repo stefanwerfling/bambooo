@@ -100,9 +100,9 @@ export class Button extends Component<HTMLAnchorElement|HTMLButtonElement> {
         this.setClickEnable(!disable);
 
         if (disable) {
-            this._element.addClass('.disabled');
+            this._element.addClass('disabled');
         } else {
-            this._element.removeClass('.disabled');
+            this._element.removeClass('disabled');
         }
     }
 
