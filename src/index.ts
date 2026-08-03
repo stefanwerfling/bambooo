@@ -195,3 +195,27 @@ export {UtilRedirect} from './v1/Base/Utils/UtilRedirect.js';
 
 export {Component as Component2, ComponentOptions as ComponentOptions2} from './v2/Base/Component.js';
 export {Widget as Widget2, WidgetOptions as WidgetOptions2} from './v2/Base/Widget.js';
+
+// ## Content - Badge
+export {BadgeType as BadgeType2, BadgeOptions as BadgeOptions2, Badge as Badge2} from './v2/Base/Content/Badge/Badge.js';
+
+// ## Content - Callout
+export {CalloutType as CalloutType2, CalloutOptions as CalloutOptions2, Callout as Callout2} from './v2/Base/Content/Callout/Callout.js';
+
+// ## Content - Caret
+export {CaretType as CaretType2, CaretOptions as CaretOptions2, Caret as Caret2} from './v2/Base/Content/Caret/Caret.js';
+
+// ## Content - Circle
+export {CircleColor as CircleColor2, CircleOptions as CircleOptions2, Circle as Circle2} from './v2/Base/Content/Circle/Circle.js';
+
+// ## Content - Icon
+export {IconFa as IconFa2, IconOptions as IconOptions2, Icon as Icon2} from './v2/Base/Content/Icon/Icon.js';
+
+// ## Content - Image
+export {ImageArt as ImageArt2, ImageType as ImageType2, ImageOptions as ImageOptions2, Image as Image2} from './v2/Base/Content/Image/Image.js';
+
+// ## Content - Text
+export {TextAlignment as TextAlignment2, TextOptions as TextOptions2, Text as Text2} from './v2/Base/Content/Text/Text.js';
+export {HeadTextOptions as HeadTextOptions2, HeadText as HeadText2} from './v2/Base/Content/Text/HeadText.js';
+export {PTextType as PTextType2, PTextOptions as PTextOptions2, PText as PText2} from './v2/Base/Content/Text/PText.js';
+export {StrongTextOptions as StrongTextOptions2, StrongText as StrongText2} from './v2/Base/Content/Text/StrongText.js';
