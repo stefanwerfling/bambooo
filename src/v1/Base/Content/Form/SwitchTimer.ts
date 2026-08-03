@@ -68,6 +68,7 @@ export class SwitchTimer extends Switch {
         if (this._intervalId) {
             // @ts-ignore
             clearInterval(this._intervalId);
+            this._intervalId = null;
         }
     }
 

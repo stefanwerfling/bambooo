@@ -95,11 +95,7 @@ export class Radio extends Component<HTMLDivElement> implements IReadOnly {
      * @param {boolean} checked
      */
     public setChecked(checked: boolean): void {
-        if (checked) {
-            this._inputRadio.attr('checked', 'checked');
-        } else {
-            this._inputRadio.removeAttr('checked');
-        }
+        this._inputRadio.prop('checked', checked);
     }
 
     /**

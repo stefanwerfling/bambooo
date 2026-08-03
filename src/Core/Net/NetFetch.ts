@@ -72,7 +72,8 @@ export class NetFetch {
 
         // set defaults ------------------------------------------------------------------------------------------------
         initOpt['headers'] = {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            ...init.headers
         };
 
         initOpt['mode'] ??= 'cors';

@@ -84,11 +84,7 @@ export class CheckBox extends Component<HTMLDivElement> implements IReadOnly {
      * @param {boolean} checked
      */
     public setChecked(checked: boolean): void {
-        if (checked) {
-            this._input.attr('checked', 'checked');
-        } else {
-            this._input.removeAttr('checked');
-        }
+        this._input.prop('checked', checked);
     }
 
     /**

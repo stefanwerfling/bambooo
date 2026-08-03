@@ -25,19 +25,19 @@ export class BlockButton extends Component<HTMLButtonElement> {
 
         switch (blocktype) {
             case BlockButtonType.BlockFlat:
-                bclass += ' .btn-flat';
+                bclass += ' btn-flat';
                 break;
 
             case BlockButtonType.BlockSmall:
-                bclass += ' .btn-sm';
+                bclass += ' btn-sm';
                 break;
 
             case BlockButtonType.BlockTool:
-                bclass = ' .btn-tool';
+                bclass = 'btn-tool';
                 break;
 
             case BlockButtonType.BlockXS:
-                bclass = ' .btn-xs';
+                bclass = 'btn-xs';
                 break;
         }
 
