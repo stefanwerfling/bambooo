@@ -1,3 +1,4 @@
+import {ContentWrapper} from './ContentWrapper';
 import {IPreloader} from './IPreloader';
 import {MainSidebar} from './MainSidebar';
 import {Navbar} from './Navbar/Navbar';
@@ -24,5 +25,11 @@ export interface IWrapper {
      * @returns {MainSidebar|null}
      */
     getMainSidebar(): MainSidebar|null;
+
+    /**
+     * Return the content wrapper
+     * @returns {ContentWrapper}
+     */
+    getContentWrapper(): ContentWrapper;
 
 }

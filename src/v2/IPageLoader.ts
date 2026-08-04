@@ -1,3 +1,4 @@
+import {IWrapper} from './Base/IWrapper';
 import {IBasePage} from './IBasePage';
 
 /**
@@ -6,9 +7,15 @@ import {IBasePage} from './IBasePage';
 export interface IPageLoader {
 
     /**
+     * Return the wrapper
+     * @returns {IWrapper}
+     */
+    getWrapper(): IWrapper;
+
+    /**
      * Load a page
      * @param {IBasePage} page
-     * @returns {boolean}
+     * @returns {Promise<boolean>}
      */
     load(page: IBasePage): Promise<boolean>;
 }

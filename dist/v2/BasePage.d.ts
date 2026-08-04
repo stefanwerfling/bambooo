@@ -1,3 +1,6 @@
+import { ComponentContent } from './Base/Component';
+import { Content } from './Base/Content';
+import { ContentWrapper } from './Base/ContentWrapper';
 import { IBasePage } from './IBasePage';
 import Swal, { SweetAlertOptions } from 'sweetalert2';
 import { IPageLoader } from './IPageLoader';
@@ -48,4 +51,19 @@ export declare class BasePage implements IBasePage {
      * @param loader
      */
     setPageLoader(loader: IPageLoader): void;
+    /**
+     * Return the content wrapper (requires the page loader to be set)
+     * @returns {ContentWrapper}
+     */
+    getContentWrapper(): ContentWrapper;
+    /**
+     * Return the page content
+     * @returns {Content}
+     */
+    getContent(): Content;
+    /**
+     * Set the content-header title
+     * @param {ComponentContent} title
+     */
+    setTitle(title: ComponentContent): void;
 }

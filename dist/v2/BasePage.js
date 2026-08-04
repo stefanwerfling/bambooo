@@ -67,5 +67,29 @@ class BasePage {
     setPageLoader(loader) {
         this._pageLoader = loader;
     }
+    /**
+     * Return the content wrapper (requires the page loader to be set)
+     * @returns {ContentWrapper}
+     */
+    getContentWrapper() {
+        if (this._pageLoader === null) {
+            throw Error('page loader not set');
+        }
+        return this._pageLoader.getWrapper().getContentWrapper();
+    }
+    /**
+     * Return the page content
+     * @returns {Content}
+     */
+    getContent() {
+        return this.getContentWrapper().getContent();
+    }
+    /**
+     * Set the content-header title
+     * @param {ComponentContent} title
+     */
+    setTitle(title) {
+        this.getContentWrapper().getContentHeader().setTitle(title);
+    }
 }
 exports.BasePage = BasePage;

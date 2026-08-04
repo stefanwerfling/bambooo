@@ -1,3 +1,6 @@
+import {ComponentContent} from './Base/Component';
+import {Content} from './Base/Content';
+import {ContentWrapper} from './Base/ContentWrapper';
 import {IBasePage} from './IBasePage';
 import Swal, {SweetAlertOptions} from 'sweetalert2';
 import {IPageLoader} from './IPageLoader';
@@ -80,6 +83,34 @@ export class BasePage implements IBasePage {
      */
     public setPageLoader(loader: IPageLoader): void {
         this._pageLoader = loader;
+    }
+
+    /**
+     * Return the content wrapper (requires the page loader to be set)
+     * @returns {ContentWrapper}
+     */
+    public getContentWrapper(): ContentWrapper {
+        if (this._pageLoader === null) {
+            throw Error('page loader not set');
+        }
+
+        return this._pageLoader.getWrapper().getContentWrapper();
+    }
+
+    /**
+     * Return the page content
+     * @returns {Content}
+     */
+    public getContent(): Content {
+        return this.getContentWrapper().getContent();
+    }
+
+    /**
+     * Set the content-header title
+     * @param {ComponentContent} title
+     */
+    public setTitle(title: ComponentContent): void {
+        this.getContentWrapper().getContentHeader().setTitle(title);
     }
 
 }

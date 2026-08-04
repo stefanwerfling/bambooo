@@ -1,3 +1,4 @@
+import {ContentWrapper} from './ContentWrapper';
 import {IWrapper} from './IWrapper';
 import {MainSidebar} from './MainSidebar';
 import {Navbar} from './Navbar/Navbar';
@@ -17,6 +18,20 @@ export type WrapperOptions = WidgetOptions & {
  * Wrapper object for AdminLTE
  */
 export class Wrapper extends Widget implements IWrapper {
+
+    /**
+     * content wrapper element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _contentWrapperEl: JQuery<HTMLDivElement>;
+
+    /**
+     * content wrapper object
+     * @protected
+     * @member {ContentWrapper|null}
+     */
+    protected _contentWrapper: ContentWrapper|null = null;
 
     /**
      * Constructor
@@ -63,11 +78,27 @@ export class Wrapper extends Widget implements IWrapper {
             mainsidebar = new MainSidebar();
         }
 
-        childrens = [preloader, navbar, mainsidebar, ...childrens];
+        const contentWrapperEl = jQuery<HTMLDivElement>('<div class="content-wrapper"/>');
+
+        childrens = [preloader, navbar, mainsidebar, contentWrapperEl, ...childrens];
 
         options.children = childrens;
 
         super(options);
+
+        this._contentWrapperEl = contentWrapperEl;
+    }
+
+    /**
+     * Return the content wrapper (created lazily)
+     * @returns {ContentWrapper}
+     */
+    public getContentWrapper(): ContentWrapper {
+        if (this._contentWrapper === null) {
+            this._contentWrapper = new ContentWrapper(this._contentWrapperEl);
+        }
+
+        return this._contentWrapper;
     }
 
     /**

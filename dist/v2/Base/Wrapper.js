@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Wrapper = void 0;
+const ContentWrapper_1 = require("./ContentWrapper");
 const MainSidebar_1 = require("./MainSidebar");
 const Navbar_1 = require("./Navbar/Navbar");
 const Preloader_1 = require("./Preloader");
@@ -9,6 +10,18 @@ const Widget_1 = require("./Widget");
  * Wrapper object for AdminLTE
  */
 class Wrapper extends Widget_1.Widget {
+    /**
+     * content wrapper element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    _contentWrapperEl;
+    /**
+     * content wrapper object
+     * @protected
+     * @member {ContentWrapper|null}
+     */
+    _contentWrapper = null;
     /**
      * Constructor
      * @param {WrapperOptions} opt
@@ -41,9 +54,21 @@ class Wrapper extends Widget_1.Widget {
         if (!mainsidebar) {
             mainsidebar = new MainSidebar_1.MainSidebar();
         }
-        childrens = [preloader, navbar, mainsidebar, ...childrens];
+        const contentWrapperEl = jQuery('<div class="content-wrapper"/>');
+        childrens = [preloader, navbar, mainsidebar, contentWrapperEl, ...childrens];
         options.children = childrens;
         super(options);
+        this._contentWrapperEl = contentWrapperEl;
+    }
+    /**
+     * Return the content wrapper (created lazily)
+     * @returns {ContentWrapper}
+     */
+    getContentWrapper() {
+        if (this._contentWrapper === null) {
+            this._contentWrapper = new ContentWrapper_1.ContentWrapper(this._contentWrapperEl);
+        }
+        return this._contentWrapper;
     }
     /**
      * Return a preloader
