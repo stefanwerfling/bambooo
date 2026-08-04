@@ -235,6 +235,12 @@ export {TextareaOptions as TextareaOptions2, Textarea as Textarea2} from './v2/B
 export {SwitchChangeFn as SwitchChangeFn2, SwitchOptions as SwitchOptions2, Switch as Switch2} from './v2/Base/Content/Form/Switch.js';
 export {CheckBoxClickFn as CheckBoxClickFn2, CheckBoxOptions as CheckBoxOptions2, CheckBox as CheckBox2} from './v2/Base/Content/Form/CheckBox.js';
 export {RadioOptions as RadioOptions2, Radio as Radio2} from './v2/Base/Content/Form/Radio.js';
+export {BlockButtonType as BlockButtonType2, BlockButtonClickFn as BlockButtonClickFn2, BlockButtonOptions as BlockButtonOptions2, BlockButton as BlockButton2} from './v2/Base/Content/Form/BlockButton.js';
+export {FormGroupButtonClickFn as FormGroupButtonClickFn2, FormGroupButtonOptions as FormGroupButtonOptions2, FormGroupButton as FormGroupButton2} from './v2/Base/Content/Form/FormGroupButton.js';
+export {RadioInputClickFn as RadioInputClickFn2, RadioInputOptions as RadioInputOptions2, RadioInput as RadioInput2} from './v2/Base/Content/Form/RadioInput.js';
+export {SwitchTimeoutFn as SwitchTimeoutFn2, SwitchTimerOptions as SwitchTimerOptions2, SwitchTimer as SwitchTimer2} from './v2/Base/Content/Form/SwitchTimer.js';
+export {ButtonMenuPosition as ButtonMenuPosition2, ButtonMenuOptions as ButtonMenuOptions2, ButtonMenu as ButtonMenu2} from './v2/Base/Content/Form/ButtonMenu.js';
+export {MultipleOptions as MultipleOptions2, Multiple as Multiple2} from './v2/Base/Content/Form/Multiple.js';
 
 // ## Content - Card
 export {CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLine2, CardShape as CardShape2, CardOptions as CardOptions2, Card as Card2} from './v2/Base/Content/Card/Card.js';
