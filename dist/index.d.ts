@@ -149,6 +149,7 @@ export { FileUploadOptions as FileUploadOptions2, FileUpload as FileUpload2 } fr
 export { CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLine2, CardShape as CardShape2, CardOptions as CardOptions2, Card as Card2 } from './v2/Base/Content/Card/Card.js';
 export { EntityEditModalOptions as EntityEditModalOptions2, EntityEditModal as EntityEditModal2 } from './v2/Base/Content/Crud/EntityEditModal.js';
 export { CrudTableColumn as CrudTableColumn2, CrudTableRowAction as CrudTableRowAction2, CrudTableOptions as CrudTableOptions2, CrudTable as CrudTable2 } from './v2/Base/Content/Crud/CrudTable.js';
+export { CrudListPageOptions as CrudListPageOptions2, CrudListPage as CrudListPage2 } from './v2/Base/Content/Crud/CrudListPage.js';
 export { TableStyleOptions as TableStyleOptions2, TableOptions as TableOptions2, Table as Table2 } from './v2/Base/Content/Table/Table.js';
 export { TrOptions as TrOptions2, Tr as Tr2 } from './v2/Base/Content/Table/Tr.js';
 export { TdOptions as TdOptions2, Td as Td2 } from './v2/Base/Content/Table/Td.js';

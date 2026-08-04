@@ -251,6 +251,7 @@ export {CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLi
 // ## Content - Crud (reusable scaffolding)
 export {EntityEditModalOptions as EntityEditModalOptions2, EntityEditModal as EntityEditModal2} from './v2/Base/Content/Crud/EntityEditModal.js';
 export {CrudTableColumn as CrudTableColumn2, CrudTableRowAction as CrudTableRowAction2, CrudTableOptions as CrudTableOptions2, CrudTable as CrudTable2} from './v2/Base/Content/Crud/CrudTable.js';
+export {CrudListPageOptions as CrudListPageOptions2, CrudListPage as CrudListPage2} from './v2/Base/Content/Crud/CrudListPage.js';
 
 // ## Content - Table
 export {TableStyleOptions as TableStyleOptions2, TableOptions as TableOptions2, Table as Table2} from './v2/Base/Content/Table/Table.js';
