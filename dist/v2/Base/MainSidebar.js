@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MainSidebar = void 0;
+const Sidebar_1 = require("./Sidebar/Sidebar");
 const SidebarLogo_1 = require("./Sidebar/SidebarLogo");
 const Widget_1 = require("./Widget");
 /**
@@ -54,6 +55,21 @@ class MainSidebar extends Widget_1.Widget {
         this._children.push(logo);
         this.append(logo);
         return logo;
+    }
+    /**
+     * Return the Sidebar object (created lazily if none was given)
+     * @returns {Sidebar}
+     */
+    getSidebar() {
+        for (const child of this._children) {
+            if (child instanceof Sidebar_1.Sidebar) {
+                return child;
+            }
+        }
+        const sidebar = new Sidebar_1.Sidebar();
+        this._children.push(sidebar);
+        this.append(sidebar);
+        return sidebar;
     }
 }
 exports.MainSidebar = MainSidebar;

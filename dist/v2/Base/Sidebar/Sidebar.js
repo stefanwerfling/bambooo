@@ -39,6 +39,7 @@ class Sidebar extends Widget_1.Widget {
             options.menu = new SidebarMenu_1.SidebarMenu();
         }
         childrens.push(options.menu);
+        options.children = childrens;
         super(options);
     }
     /**

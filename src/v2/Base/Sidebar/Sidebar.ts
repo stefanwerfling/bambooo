@@ -58,6 +58,8 @@ export class Sidebar extends Widget {
 
         childrens.push(options.menu);
 
+        options.children = childrens;
+
         super(options);
     }
 

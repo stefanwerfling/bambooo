@@ -78,4 +78,23 @@ export class MainSidebar extends Widget {
         return logo;
     }
 
+    /**
+     * Return the Sidebar object (created lazily if none was given)
+     * @returns {Sidebar}
+     */
+    public getSidebar(): Sidebar {
+        for (const child of this._children) {
+            if (child instanceof Sidebar) {
+                return child;
+            }
+        }
+
+        const sidebar = new Sidebar();
+
+        this._children.push(sidebar);
+        this.append(sidebar);
+
+        return sidebar;
+    }
+
 }

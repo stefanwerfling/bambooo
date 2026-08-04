@@ -211,6 +211,8 @@ export { SidebarMenuOptions as SidebarMenuOptions2, SidebarMenu as SidebarMenu2 
 export { SidebarMenuItemClickFn as SidebarMenuItemClickFn2, SidebarMenuItem as SidebarMenuItem2 } from './v2/Base/Sidebar/SidebarMenuItem.js';
 export { SidebarMenuItemBadge as SidebarMenuItemBadge2 } from './v2/Base/Sidebar/SidebarMenuItemBadge.js';
 export { SidebarMenuTree as SidebarMenuTree2 } from './v2/Base/Sidebar/SidebarMenuTree.js';
+export { PageSideMenuEntry as PageSideMenuEntry2 } from './v2/Base/Sidebar/PageSideMenuEntry.js';
+export { SidebarMenuBuilderAccessFn as SidebarMenuBuilderAccessFn2, SidebarMenuBuilderNavigateFn as SidebarMenuBuilderNavigateFn2, SidebarMenuBuilderOptions as SidebarMenuBuilderOptions2, SidebarMenuBuilder as SidebarMenuBuilder2 } from './v2/Base/Sidebar/SidebarMenuBuilder.js';
 export { SidebarOptions as SidebarOptions2, Sidebar as Sidebar2 } from './v2/Base/Sidebar/Sidebar.js';
 export { MainSidebarOptions as MainSidebarOptions2, MainSidebar as MainSidebar2 } from './v2/Base/MainSidebar.js';
 export { WrapperOptions as WrapperOptions2, Wrapper as Wrapper2 } from './v2/Base/Wrapper.js';

@@ -82,10 +82,27 @@ export class Navbar extends Widget {
     }
 
     /**
-     * Return right Navbar
-     * @returns {NavbarPosition|null}
+     * Return the left Navbar position
+     * @returns {NavbarPosition}
      */
-    public getRightNavbar(): NavbarPosition|null {
+    public getLeftNavbar(): NavbarPosition {
+        return this._left;
+    }
+
+    /**
+     * Return the right Navbar position (created and appended lazily)
+     * @returns {NavbarPosition}
+     */
+    public getRightNavbar(): NavbarPosition {
+        if (this._right === null) {
+            this._right = new NavbarPosition({
+                postionType: NavbarPositionType.right
+            });
+
+            this._children.push(this._right);
+            this.append(this._right);
+        }
+
         return this._right;
     }
 

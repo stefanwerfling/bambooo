@@ -22,4 +22,9 @@ export declare class MainSidebar extends Widget {
      * @returns {SidebarLogo}
      */
     getLogo(): SidebarLogo;
+    /**
+     * Return the Sidebar object (created lazily if none was given)
+     * @returns {Sidebar}
+     */
+    getSidebar(): Sidebar;
 }

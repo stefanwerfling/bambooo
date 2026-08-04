@@ -27,8 +27,13 @@ export declare class Navbar extends Widget {
      */
     constructor(opt?: NavbarOptions);
     /**
-     * Return right Navbar
-     * @returns {NavbarPosition|null}
+     * Return the left Navbar position
+     * @returns {NavbarPosition}
      */
-    getRightNavbar(): NavbarPosition | null;
+    getLeftNavbar(): NavbarPosition;
+    /**
+     * Return the right Navbar position (created and appended lazily)
+     * @returns {NavbarPosition}
+     */
+    getRightNavbar(): NavbarPosition;
 }
