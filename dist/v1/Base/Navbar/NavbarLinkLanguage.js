@@ -48,10 +48,10 @@ class NavbarLinkLanguage extends Component_js_1.Component {
      */
     setActiv(countryCode, triggerClick) {
         this._a.empty();
-        this._menu.find('active').each((_index, element) => {
+        this._menu.find('.active').each((_index, element) => {
             jQuery(element).removeClass('active');
         });
-        this._menu.find(`#${countryCode}`).each((_index, element) => {
+        this._menu.find(`#lang-${countryCode}`).each((_index, element) => {
             jQuery(element).addClass('active');
         });
         jQuery(`<i class="flag-icon flag-icon-${countryCode} mr-2"></i>`).appendTo(this._a);

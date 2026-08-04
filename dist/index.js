@@ -3,7 +3,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.LineChart = exports.CaretType = exports.Caret = exports.CardShape = exports.CardBodyType = exports.CardLine = exports.CardType = exports.Card = exports.CalloutType = exports.Callout = exports.ButtonShowMore = exports.ButtonListAddress = exports.ButtonGroup = exports.ButtonDefaultPosition = exports.ButtonDefault = exports.ButtonDefaultType = exports.ButtonClass = exports.ButtonBorderless = exports.SmallBox = exports.SmallBoxBg = exports.InfoBox = exports.InfoBoxMb = exports.InfoBoxBg = exports.Badge = exports.BadgeType = exports.ArrowSimple = exports.ArrowSimpleDirection = exports.ContentRow = exports.ContentRowClass = exports.ContentDisable = exports.ContentCol = exports.ContentColSize = exports.Wrapper = exports.Preloader = exports.Navbar = exports.MainSidebar = exports.Footer = exports.ControlSidebar = exports.ContentWrapper = exports.ContentHeader = exports.Content = exports.ColumnContent = exports.Component = exports.NetFetch = exports.Response = exports.InternalError = exports.UnknownResponse = exports.SchemaError = exports.UnauthorizedError = exports.HttpError = void 0;
 exports.SortOrder = exports.Progressbar = exports.ProgressbarColor = exports.ProgressbarStyle = exports.KanbanEntryCard = exports.KanbanBoard = exports.KanbanCard = exports.ImageCoin = exports.ImageType = exports.ImageArt = exports.Image = exports.IconFa = exports.Icon = exports.CheckBox = exports.Textarea = exports.SwitchTimer = exports.Switch = exports.Summernote = exports.SelectBottemBorderOnly2 = exports.RadioInput = exports.Radio = exports.Multiple = exports.InputBottemBorderOnly2 = exports.InputType = exports.FormRowColType = exports.FormRow = exports.FormGroupButton = exports.FormGroup = exports.Form = exports.ButtonMenuPosition = exports.ButtonMenu = exports.ButtonShape = exports.ButtonType = exports.Button = exports.BlockButtonType = exports.BlockButton = exports.DialogError = exports.DialogInfo = exports.DialogConfirm = exports.DescriptionList = exports.DescriptionListType = exports.DescriptionListEntry = exports.DescriptionListEntryType = exports.DescriptionBlockBorder = exports.DescriptionBlock = exports.CircleColor = exports.Circle = exports.SparkLine = exports.PieChart = exports.LineChartInteractiv = void 0;
-exports.Widget2 = exports.Component2 = exports.UtilRedirect = exports.UtilNumber = exports.UtilShorname = exports.UtilDownload = exports.UtilAvatarGenerator = exports.UtilColor = exports.SearchWidget = exports.CollectionCardWidget = exports.CollectionWidget = exports.CollectionWidgetOnUpdateEvent = exports.Beep = exports.SidebarUserPanel = exports.SidebarMenuTree = exports.SidebarMenuItemBadge = exports.SidebarMenuItem = exports.SidebarMenu = exports.SidebarLogo = exports.Sidebar = exports.RightNavbar = exports.NavbarLinkLanguage = exports.NavbarLinkFullsize = exports.NavbarLinkButton = exports.LeftNavbarPushmenu = exports.LeftNavbarLink = exports.LeftNavbar = exports.ModalDialogType = exports.ModalDialog = exports.Lang = exports.LangText2 = exports.LangText = exports.TooltipInfo = exports.Tooltip = exports.TextAlignment = exports.Text = exports.StrongText = exports.PTextType = exports.PText = exports.HeadText = exports.TableWrapper = exports.Tr = exports.Th = exports.Td = exports.Table = exports.NavTab = exports.StepperLinear = exports.SortingColumn = void 0;
+exports.Badge2 = exports.BadgeType2 = exports.Widget2 = exports.Component2 = exports.UtilRedirect = exports.UtilNumber = exports.UtilShorname = exports.UtilDownload = exports.UtilAvatarGenerator = exports.UtilColor = exports.SearchWidget = exports.CollectionCardWidget = exports.CollectionWidget = exports.CollectionWidgetOnUpdateEvent = exports.Beep = exports.SidebarUserPanel = exports.SidebarMenuTree = exports.SidebarMenuItemBadge = exports.SidebarMenuItem = exports.SidebarMenu = exports.SidebarLogo = exports.Sidebar = exports.RightNavbar = exports.NavbarLinkLanguage = exports.NavbarLinkFullsize = exports.NavbarLinkButton = exports.LeftNavbarPushmenu = exports.LeftNavbarLink = exports.LeftNavbar = exports.ModalDialogType = exports.ModalDialog = exports.Lang = exports.LangText2 = exports.LangText = exports.TooltipInfo = exports.Tooltip = exports.TextAlignment = exports.Text = exports.StrongText = exports.PTextType = exports.PText = exports.HeadText = exports.TableWrapper = exports.Tr = exports.Th = exports.Td = exports.Table = exports.NavTab = exports.StepperLinear = exports.SortingColumn = void 0;
+exports.Radio2 = exports.CheckBox2 = exports.Switch2 = exports.Textarea2 = exports.Select2 = exports.Input2 = exports.InputType2 = exports.FormRow2 = exports.FormRowColType2 = exports.FormGroup2 = exports.Form2 = exports.ButtonDefault2 = exports.ButtonDefaultPosition2 = exports.ButtonDefaultType2 = exports.Button2 = exports.ButtonShape2 = exports.ButtonType2 = exports.ButtonClass2 = exports.StrongText2 = exports.PText2 = exports.PTextType2 = exports.HeadText2 = exports.Text2 = exports.TextAlignment2 = exports.Image2 = exports.ImageType2 = exports.ImageArt2 = exports.Icon2 = exports.IconFa2 = exports.Circle2 = exports.CircleColor2 = exports.Caret2 = exports.CaretType2 = exports.Callout2 = exports.CalloutType2 = void 0;
 // ## Net --------------------------------------------------------------------------------------------------------------
 var HttpError_js_1 = require("./Core/Net/Error/HttpError.js");
 Object.defineProperty(exports, "HttpError", { enumerable: true, get: function () { return HttpError_js_1.HttpError; } });
@@ -297,3 +298,71 @@ var Component_js_2 = require("./v2/Base/Component.js");
 Object.defineProperty(exports, "Component2", { enumerable: true, get: function () { return Component_js_2.Component; } });
 var Widget_js_1 = require("./v2/Base/Widget.js");
 Object.defineProperty(exports, "Widget2", { enumerable: true, get: function () { return Widget_js_1.Widget; } });
+// ## Content - Badge
+var Badge_js_2 = require("./v2/Base/Content/Badge/Badge.js");
+Object.defineProperty(exports, "BadgeType2", { enumerable: true, get: function () { return Badge_js_2.BadgeType; } });
+Object.defineProperty(exports, "Badge2", { enumerable: true, get: function () { return Badge_js_2.Badge; } });
+// ## Content - Callout
+var Callout_js_2 = require("./v2/Base/Content/Callout/Callout.js");
+Object.defineProperty(exports, "CalloutType2", { enumerable: true, get: function () { return Callout_js_2.CalloutType; } });
+Object.defineProperty(exports, "Callout2", { enumerable: true, get: function () { return Callout_js_2.Callout; } });
+// ## Content - Caret
+var Caret_js_2 = require("./v2/Base/Content/Caret/Caret.js");
+Object.defineProperty(exports, "CaretType2", { enumerable: true, get: function () { return Caret_js_2.CaretType; } });
+Object.defineProperty(exports, "Caret2", { enumerable: true, get: function () { return Caret_js_2.Caret; } });
+// ## Content - Circle
+var Circle_js_2 = require("./v2/Base/Content/Circle/Circle.js");
+Object.defineProperty(exports, "CircleColor2", { enumerable: true, get: function () { return Circle_js_2.CircleColor; } });
+Object.defineProperty(exports, "Circle2", { enumerable: true, get: function () { return Circle_js_2.Circle; } });
+// ## Content - Icon
+var Icon_js_2 = require("./v2/Base/Content/Icon/Icon.js");
+Object.defineProperty(exports, "IconFa2", { enumerable: true, get: function () { return Icon_js_2.IconFa; } });
+Object.defineProperty(exports, "Icon2", { enumerable: true, get: function () { return Icon_js_2.Icon; } });
+// ## Content - Image
+var Image_js_2 = require("./v2/Base/Content/Image/Image.js");
+Object.defineProperty(exports, "ImageArt2", { enumerable: true, get: function () { return Image_js_2.ImageArt; } });
+Object.defineProperty(exports, "ImageType2", { enumerable: true, get: function () { return Image_js_2.ImageType; } });
+Object.defineProperty(exports, "Image2", { enumerable: true, get: function () { return Image_js_2.Image; } });
+// ## Content - Text
+var Text_js_2 = require("./v2/Base/Content/Text/Text.js");
+Object.defineProperty(exports, "TextAlignment2", { enumerable: true, get: function () { return Text_js_2.TextAlignment; } });
+Object.defineProperty(exports, "Text2", { enumerable: true, get: function () { return Text_js_2.Text; } });
+var HeadText_js_2 = require("./v2/Base/Content/Text/HeadText.js");
+Object.defineProperty(exports, "HeadText2", { enumerable: true, get: function () { return HeadText_js_2.HeadText; } });
+var PText_js_2 = require("./v2/Base/Content/Text/PText.js");
+Object.defineProperty(exports, "PTextType2", { enumerable: true, get: function () { return PText_js_2.PTextType; } });
+Object.defineProperty(exports, "PText2", { enumerable: true, get: function () { return PText_js_2.PText; } });
+var StrongText_js_2 = require("./v2/Base/Content/Text/StrongText.js");
+Object.defineProperty(exports, "StrongText2", { enumerable: true, get: function () { return StrongText_js_2.StrongText; } });
+// ## Content - Button
+var ButtonClass_js_2 = require("./v2/Base/Content/Button/ButtonClass.js");
+Object.defineProperty(exports, "ButtonClass2", { enumerable: true, get: function () { return ButtonClass_js_2.ButtonClass; } });
+var Button_js_2 = require("./v2/Base/Content/Form/Button.js");
+Object.defineProperty(exports, "ButtonType2", { enumerable: true, get: function () { return Button_js_2.ButtonType; } });
+Object.defineProperty(exports, "ButtonShape2", { enumerable: true, get: function () { return Button_js_2.ButtonShape; } });
+Object.defineProperty(exports, "Button2", { enumerable: true, get: function () { return Button_js_2.Button; } });
+var ButtonDefault_js_2 = require("./v2/Base/Content/Button/ButtonDefault.js");
+Object.defineProperty(exports, "ButtonDefaultType2", { enumerable: true, get: function () { return ButtonDefault_js_2.ButtonDefaultType; } });
+Object.defineProperty(exports, "ButtonDefaultPosition2", { enumerable: true, get: function () { return ButtonDefault_js_2.ButtonDefaultPosition; } });
+Object.defineProperty(exports, "ButtonDefault2", { enumerable: true, get: function () { return ButtonDefault_js_2.ButtonDefault; } });
+// ## Content - Form
+var Form_js_2 = require("./v2/Base/Content/Form/Form.js");
+Object.defineProperty(exports, "Form2", { enumerable: true, get: function () { return Form_js_2.Form; } });
+var FormGroup_js_2 = require("./v2/Base/Content/Form/FormGroup.js");
+Object.defineProperty(exports, "FormGroup2", { enumerable: true, get: function () { return FormGroup_js_2.FormGroup; } });
+var FormRow_js_2 = require("./v2/Base/Content/Form/FormRow.js");
+Object.defineProperty(exports, "FormRowColType2", { enumerable: true, get: function () { return FormRow_js_2.FormRowColType; } });
+Object.defineProperty(exports, "FormRow2", { enumerable: true, get: function () { return FormRow_js_2.FormRow; } });
+var Input_js_1 = require("./v2/Base/Content/Form/Input.js");
+Object.defineProperty(exports, "InputType2", { enumerable: true, get: function () { return Input_js_1.InputType; } });
+Object.defineProperty(exports, "Input2", { enumerable: true, get: function () { return Input_js_1.Input; } });
+var Select_js_1 = require("./v2/Base/Content/Form/Select.js");
+Object.defineProperty(exports, "Select2", { enumerable: true, get: function () { return Select_js_1.Select; } });
+var Textarea_js_2 = require("./v2/Base/Content/Form/Textarea.js");
+Object.defineProperty(exports, "Textarea2", { enumerable: true, get: function () { return Textarea_js_2.Textarea; } });
+var Switch_js_2 = require("./v2/Base/Content/Form/Switch.js");
+Object.defineProperty(exports, "Switch2", { enumerable: true, get: function () { return Switch_js_2.Switch; } });
+var CheckBox_js_2 = require("./v2/Base/Content/Form/CheckBox.js");
+Object.defineProperty(exports, "CheckBox2", { enumerable: true, get: function () { return CheckBox_js_2.CheckBox; } });
+var Radio_js_2 = require("./v2/Base/Content/Form/Radio.js");
+Object.defineProperty(exports, "Radio2", { enumerable: true, get: function () { return Radio_js_2.Radio; } });

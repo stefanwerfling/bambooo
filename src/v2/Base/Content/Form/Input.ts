@@ -1,0 +1,312 @@
+import moment from 'moment';
+import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
+import {Widget, WidgetOptions} from '../../Widget';
+import {Icon, IconFa} from '../Icon/Icon';
+
+/**
+ * InputType
+ */
+export enum InputType {
+    text = 'text',
+    number = 'number',
+    range = 'range',
+    password = 'password',
+    colorpicker = 'colorpicker',
+    date = 'date',
+    datetime = 'datetime',
+    time = 'time',
+    daterange = 'daterange'
+}
+
+/**
+ * Input date ranges interface
+ */
+export interface InputDateRanges {
+    [key: string]: string|any;
+}
+
+/**
+ * Input type options
+ */
+export type InputTypeOptions = {
+    ranges?: InputDateRanges;
+    date_format?: string;
+    time_format?: string;
+    lang?: string;
+};
+
+/**
+ * Input options
+ */
+export type InputOptions = WidgetOptions & {
+    type?: InputType;
+    placeholder?: string;
+    value?: string;
+    typeOptions?: InputTypeOptions;
+};
+
+/**
+ * Input object
+ */
+export class Input extends Widget implements IReadOnly {
+
+    /**
+     * type
+     * @protected
+     * @member {InputType}
+     */
+    protected _type: InputType = InputType.text;
+
+    /**
+     * type options
+     * @protected
+     * @member {InputTypeOptions}
+     */
+    protected _typeOptions: InputTypeOptions = {};
+
+    /**
+     * input element
+     * @protected
+     * @member {JQuery<HTMLInputElement>}
+     */
+    protected _input: JQuery<HTMLInputElement>;
+
+    /**
+     * Constructor
+     * @param {InputOptions} opt
+     */
+    public constructor(opt?: InputOptions) {
+        let options: InputOptions = {};
+
+        if (opt) {
+            options = opt;
+        }
+
+        const type = options.type ?? InputType.text;
+
+        let useInputGroup = false;
+
+        switch (type) {
+            case InputType.date:
+            case InputType.time:
+            case InputType.daterange:
+                useInputGroup = true;
+                break;
+        }
+
+        if (!options.class) {
+            options.class = [];
+        }
+
+        if (!Array.isArray(options.class)) {
+            options.class = [options.class];
+        }
+
+        if (useInputGroup) {
+            options.element = jQuery<HTMLDivElement>('<div class="input-group" data-target-input="nearest"></div>');
+            options.class = ['date'].concat(options.class);
+        } else {
+            let ttype = `${type}`;
+
+            if (type === InputType.colorpicker) {
+                ttype = `${InputType.text}`;
+            }
+
+            options.element = jQuery<HTMLInputElement>(`<input type="${ttype}" placeholder="">`);
+            options.class = ['form-control', 'form-control-border', 'border-width-2'].concat(options.class);
+        }
+
+        super(options);
+
+        this._type = type;
+        this._typeOptions = options.typeOptions ?? {};
+
+        if (useInputGroup) {
+            const tid = options.id ?? `input${this._uniqId()}`;
+
+            this._input = jQuery<HTMLInputElement>(
+                '<input type="text" class="form-control form-control-border border-width-2 datetimepicker-input" placeholder="">'
+            ).appendTo(this._element);
+
+            this._input.attr('id', tid);
+            this._input.attr('data-target', `#${tid}`);
+            this._element.attr('id', `${tid}g`);
+
+            const appendInputGroup = jQuery(
+                `<div class="input-group-append" data-target="#${tid}" data-toggle="datetimepicker"></div>`
+            ).appendTo(this._element);
+            const button = jQuery('<div class="input-group-text"></div>').appendTo(appendInputGroup);
+
+            let lang = 'de';
+
+            if (this._typeOptions.lang) {
+                lang = this._typeOptions.lang;
+            }
+
+            switch (type) {
+                // Date --------------------------------------------------------------------------------------------
+                case InputType.date:
+                    new Icon({symbol: IconFa.calendar}).appendTo(button);
+
+                    let dformat = 'YYYY-MM-DD';
+
+                    if (this._typeOptions.date_format) {
+                        dformat = this._typeOptions.date_format;
+                    }
+
+                    if (typeof (this._input as any).datetimepicker === 'function') {
+                        (this._input as any).datetimepicker({
+                            format: dformat,
+                            lang: lang
+                        });
+                    } else {
+                        console.log('Input: Datetimepicker plugin not found!');
+                    }
+                    break;
+
+                // Time --------------------------------------------------------------------------------------------
+                case InputType.time:
+                    new Icon({symbol: IconFa.clock}).appendTo(button);
+
+                    let tformat = 'hh:mm';
+
+                    if (this._typeOptions.time_format) {
+                        tformat = this._typeOptions.time_format;
+                    }
+
+                    if (typeof (this._input as any).datetimepicker === 'function') {
+                        (this._input as any).datetimepicker({
+                            format: tformat,
+                            lang: lang
+                        });
+                    } else {
+                        console.log('Input: Datetimepicker plugin not found!');
+                    }
+                    break;
+
+                // Date-Range --------------------------------------------------------------------------------------
+                case InputType.daterange:
+                    new Icon({symbol: IconFa.calendar}).appendTo(button);
+
+                    let drformat = 'YYYY-MM-DD';
+
+                    if (this._typeOptions.date_format) {
+                        drformat = this._typeOptions.date_format;
+                    }
+
+                    let ranges: InputDateRanges = {};
+
+                    if (this._typeOptions.ranges) {
+                        ranges = this._typeOptions.ranges;
+                    }
+
+                    if (typeof (this._input as any).datetimepicker === 'function') {
+                        (this._input as any).datetimepicker({
+                            format: drformat,
+                            ranges: ranges,
+                            lang: lang,
+                            startDate: moment().startOf('month'),
+                            endDate: moment().endOf('month')
+                        });
+                    } else {
+                        console.log('Input: Datetimepicker plugin not found!');
+                    }
+                    break;
+            }
+        } else {
+            this._input = this._element as JQuery<HTMLInputElement>;
+
+            // Color -----------------------------------------------------------------------------------------------
+            if (type === InputType.colorpicker) {
+                if (typeof (this._input as any).colorpicker === 'function') {
+                    (this._input as any).colorpicker();
+                } else {
+                    console.log('Input: Colorpicker plugin not found!');
+                }
+            }
+        }
+
+        if (options.placeholder !== undefined) {
+            this.setPlaceholder(options.placeholder);
+        }
+
+        if (options.value !== undefined) {
+            this.setValue(options.value);
+        }
+    }
+
+    /**
+     * setPlaceholder
+     * @param {string} placeholder
+     */
+    public setPlaceholder(placeholder: string): void {
+        this._input.attr('placeholder', placeholder);
+    }
+
+    /**
+     * setValue
+     * @param {string} value
+     */
+    public setValue(value: string): void {
+        switch (this._type) {
+            case InputType.date:
+            case InputType.time:
+                if (value === '') {
+                    this._input.data('datetimepicker').clear();
+                } else {
+                    this._input.data('datetimepicker').date(value);
+                }
+                break;
+
+            default:
+                this._input.val(value);
+        }
+    }
+
+    /**
+     * getValue
+     * @returns {string}
+     */
+    public getValue(): string {
+        return `${this._input.val()}`;
+    }
+
+    /**
+     * Set the value as number, use it by InputType.number
+     * @param {number} num
+     */
+    public setValueNum(num: number): void {
+        this.setValue(`${num}`);
+    }
+
+    /**
+     * Return the value as number, use it by InputType.number
+     * @returns {number}
+     */
+    public getValueNum(): number {
+        const num = parseInt(this.getValue(), 10);
+
+        return isNaN(num) ? 0 : num;
+    }
+
+    /**
+     * setReadOnly
+     * @param {boolean} readonly
+     */
+    public setReadOnly(readonly: boolean): void {
+        if (readonly) {
+            this._input.attr('disabled', 'disabled');
+        } else {
+            this._input.removeAttr('disabled');
+        }
+    }
+
+    /**
+     * isReadOnly
+     * @returns {boolean}
+     */
+    public isReadOnly(): boolean {
+        return this._input.is('[disabled=disabled]');
+    }
+
+}

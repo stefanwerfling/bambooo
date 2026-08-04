@@ -160,7 +160,12 @@ class CollectionWidget {
         this._editable = !readonly;
         if (this._btnAdd) {
             this._btnAdd.setDisabled(readonly);
-            this._btnAdd.hide();
+            if (readonly) {
+                this._btnAdd.hide();
+            }
+            else {
+                this._btnAdd.show();
+            }
         }
         const objects = this._objects;
         for (const object of objects) {

@@ -1,0 +1,96 @@
+import {Widget, WidgetOptions} from '../../Widget';
+
+/**
+ * FormGroup options
+ */
+export type FormGroupOptions = WidgetOptions & {
+    label?: string|JQuery;
+};
+
+/**
+ * FormGroup object
+ */
+export class FormGroup extends Widget {
+
+    /**
+     * label
+     * @protected
+     * @member {JQuery<HTMLLabelElement>|null}
+     */
+    protected _label: JQuery<HTMLLabelElement>|null = null;
+
+    /**
+     * Constructor
+     * @param {FormGroupOptions} opt
+     */
+    public constructor(opt?: FormGroupOptions) {
+        let options: FormGroupOptions = {};
+
+        if (opt) {
+            options = opt;
+        }
+
+        options.element = jQuery<HTMLDivElement>('<div/>');
+
+        if (!options.class) {
+            options.class = [];
+        }
+
+        if (!Array.isArray(options.class)) {
+            options.class = [options.class];
+        }
+
+        options.class = ['form-group'].concat(options.class);
+
+        super(options);
+
+        if (options.label !== undefined) {
+            this.setLabel(options.label);
+        }
+    }
+
+    /**
+     * Create the label object element
+     * @protected
+     * @returns {JQuery<HTMLLabelElement>}
+     */
+    protected _getLabel(): JQuery<HTMLLabelElement> {
+        if (this._label === null) {
+            this._label = jQuery<HTMLLabelElement>('<label/>').prependTo(this._element);
+        }
+
+        return this._label;
+    }
+
+    /**
+     * setLabel
+     * @param {string|JQuery} label
+     */
+    public setLabel(label: string|JQuery): void {
+        this._getLabel().empty().append(label);
+    }
+
+    /**
+     * getLabelElement
+     * @returns {JQuery<HTMLLabelElement>}
+     */
+    public getLabelElement(): JQuery<HTMLLabelElement> {
+        return this._getLabel();
+    }
+
+    /**
+     * Clear the elements from the group
+     */
+    public clear(): void {
+        if (this._label !== null) {
+            this._label.detach();
+        }
+
+        this._element.empty();
+
+        if (this._label !== null) {
+            this._label.prependTo(this._element);
+        }
+    }
+
+}

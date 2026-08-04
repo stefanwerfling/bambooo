@@ -23,7 +23,7 @@ class RadioInput extends Component_js_1.Component {
      * @param {string} radioValue
      * @param {string} nameInput
      * @param {string} inputValue
-     * @param {string} checked
+     * @param {boolean} checked
      */
     constructor(element, radionName, radioValue, nameInput, inputValue, checked = false) {
         super();
@@ -31,7 +31,7 @@ class RadioInput extends Component_js_1.Component {
         this._element = jQuery('<div class="input-group" />').appendTo(telement);
         const prependGroup = jQuery('<div class="input-group-prepend" />').appendTo(this._element);
         const spanInputGroup = jQuery('<span class="input-group-text" />').appendTo(prependGroup);
-        this._inputRadio = jQuery(`<input type="radio" name="${radionName}" value="${radioValue}" ${checked}>`).appendTo(spanInputGroup);
+        this._inputRadio = jQuery(`<input type="radio" name="${radionName}" value="${radioValue}" ${checked ? 'checked="checked"' : ''}>`).appendTo(spanInputGroup);
         this._input = jQuery(`<input type="text" class="form-control" name="${nameInput}" value="${inputValue}">`).appendTo(prependGroup);
     }
     /**
@@ -60,12 +60,7 @@ class RadioInput extends Component_js_1.Component {
      * @param {boolean} checked
      */
     setChecked(checked) {
-        if (checked) {
-            this._inputRadio.attr('checked', 'checked');
-        }
-        else {
-            this._inputRadio.removeAttr('checked');
-        }
+        this._inputRadio.prop('checked', checked);
     }
     /**
      * Set Input ReadOnly

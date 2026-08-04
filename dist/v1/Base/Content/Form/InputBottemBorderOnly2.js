@@ -104,7 +104,7 @@ class InputBottemBorderOnly2 extends Component_js_1.Component {
             case InputType.date:
             case InputType.time:
             case InputType.daterange:
-                const appendInputGroup = jQuery(`<div class="input-group-append" data-target="#${id}" data-toggle="datetimepicker"></div>`).appendTo(telement);
+                const appendInputGroup = jQuery(`<div class="input-group-append" data-target="#${tid}" data-toggle="datetimepicker"></div>`).appendTo(telement);
                 const button = jQuery('<div class="input-group-text"></div>').appendTo(appendInputGroup);
                 let lang = 'de';
                 if (this._options.lang) {
@@ -217,7 +217,8 @@ class InputBottemBorderOnly2 extends Component_js_1.Component {
      * @returns {number}
      */
     getValueNum() {
-        return parseInt(this.getValue(), 10) ?? 0;
+        const num = parseInt(this.getValue(), 10);
+        return isNaN(num) ? 0 : num;
     }
     /**
      * setReadOnly

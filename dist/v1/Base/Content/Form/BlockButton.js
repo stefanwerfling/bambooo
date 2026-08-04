@@ -23,16 +23,16 @@ class BlockButton extends Component_js_1.Component {
         let bclass = 'btn-default btn-block';
         switch (blocktype) {
             case BlockButtonType.BlockFlat:
-                bclass += ' .btn-flat';
+                bclass += ' btn-flat';
                 break;
             case BlockButtonType.BlockSmall:
-                bclass += ' .btn-sm';
+                bclass += ' btn-sm';
                 break;
             case BlockButtonType.BlockTool:
-                bclass = ' .btn-tool';
+                bclass = 'btn-tool';
                 break;
             case BlockButtonType.BlockXS:
-                bclass = ' .btn-xs';
+                bclass = 'btn-xs';
                 break;
         }
         super(jQuery(`<button type="button" class="btn ${bclass}"></button>`).appendTo(Component_js_1.Component.getAnyElement(element)));

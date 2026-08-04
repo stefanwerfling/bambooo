@@ -25,7 +25,7 @@ export declare class RadioInput extends Component<HTMLDivElement> implements IRe
      * @param {string} radioValue
      * @param {string} nameInput
      * @param {string} inputValue
-     * @param {string} checked
+     * @param {boolean} checked
      */
     constructor(element: ComponentType, radionName: string, radioValue: string, nameInput: string, inputValue: string, checked?: boolean);
     /**

@@ -96,7 +96,7 @@ class StepperLinear extends Component_js_1.Component {
      */
     setStepEvent(event) {
         this._element[0].addEventListener('show.bs-stepper', (tevent) => {
-            if (tevent.detail && tevent.detail.indexStep) {
+            if (tevent.detail && typeof tevent.detail.indexStep === 'number') {
                 event(tevent.detail.indexStep);
             }
         });

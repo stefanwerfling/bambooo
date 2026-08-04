@@ -80,10 +80,10 @@ class Button extends Component_js_1.Component {
     setDisabled(disable) {
         this.setClickEnable(!disable);
         if (disable) {
-            this._element.addClass('.disabled');
+            this._element.addClass('disabled');
         }
         else {
-            this._element.removeClass('.disabled');
+            this._element.removeClass('disabled');
         }
     }
 }

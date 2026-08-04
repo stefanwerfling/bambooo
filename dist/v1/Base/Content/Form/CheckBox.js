@@ -68,12 +68,7 @@ class CheckBox extends Component_js_1.Component {
      * @param {boolean} checked
      */
     setChecked(checked) {
-        if (checked) {
-            this._input.attr('checked', 'checked');
-        }
-        else {
-            this._input.removeAttr('checked');
-        }
+        this._input.prop('checked', checked);
     }
     /**
      * Set the onclick function for checkbox

@@ -72,12 +72,7 @@ class Radio extends Component_js_1.Component {
      * @param {boolean} checked
      */
     setChecked(checked) {
-        if (checked) {
-            this._inputRadio.attr('checked', 'checked');
-        }
-        else {
-            this._inputRadio.removeAttr('checked');
-        }
+        this._inputRadio.prop('checked', checked);
     }
     /**
      * setReadOnly

@@ -55,6 +55,7 @@ class SwitchTimer extends Switch_1.Switch {
         if (this._intervalId) {
             // @ts-ignore
             clearInterval(this._intervalId);
+            this._intervalId = null;
         }
     }
     setTimeoutFn(onTimeoutFn) {

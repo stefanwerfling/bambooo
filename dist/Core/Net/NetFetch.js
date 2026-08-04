@@ -48,7 +48,8 @@ class NetFetch {
         const initOpt = init;
         // set defaults ------------------------------------------------------------------------------------------------
         initOpt['headers'] = {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            ...init.headers
         };
         initOpt['mode'] ??= 'cors';
         initOpt['cache'] ??= 'no-cache';
