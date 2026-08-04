@@ -28,6 +28,7 @@
     "@types/jquery": "^3.5.33",
     "@types/select2": "^4.0.63",
     "@types/sprintf-js": "^1.1.4",
+    "bootstrap": "^5.3.8",
     "esbuild": "^0.28.1",
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",

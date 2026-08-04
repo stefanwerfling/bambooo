@@ -8,6 +8,7 @@
     <!-- AdminLTE + FontAwesome + bambooo styles (all local, webpack-includable) -->
     <link rel="stylesheet" href="../node_modules/admin-lte/dist/css/adminlte.min.css">
     <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../node_modules/bs-stepper/dist/css/bs-stepper.min.css">
     <link rel="stylesheet" href="../bambooo.css">
 
     <style>
@@ -37,8 +38,10 @@
     <!-- bambooo Wrapper renders into this element -->
     <div class="app-wrapper wrapper"></div>
 
-    <!-- global jQuery first, then the bundled demo -->
+    <!-- global jQuery, Bootstrap 5 JS (Tabs/Modals/Dropdowns), AdminLTE, then the bundled demo -->
     <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../node_modules/admin-lte/dist/js/adminlte.min.js"></script>
     <script src="./bundle.js"></script>
 
 </body>
