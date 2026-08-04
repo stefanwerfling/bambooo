@@ -18,6 +18,8 @@ const NavTab_1 = require("./Base/Content/Tab/NavTab");
 const Progressbar_1 = require("./Base/Content/Progress/Progressbar");
 const StepperLinear_1 = require("./Base/Content/Stepper/StepperLinear");
 const KanbanBoard_1 = require("./Base/Content/Kanban/KanbanBoard");
+const DialogConfirm_1 = require("./Base/Content/Dialog/DialogConfirm");
+const ModalDialog_1 = require("./Base/Modal/ModalDialog");
 const Table_1 = require("./Base/Content/Table/Table");
 const Td_1 = require("./Base/Content/Table/Td");
 const Th_1 = require("./Base/Content/Table/Th");
@@ -164,6 +166,22 @@ stepper.addStep('Details', 2).append('Step 2 — details');
 stepper.addStep('Confirm', 3).append('Step 3 — confirm');
 stepper.appendTo('body');
 stepper.load();
+// Linear steppers advance via the API (next/previous), not by clicking a step.
+const stepperNav = jQuery('<div style="margin: 8px 0;"></div>').appendTo('body');
+new ButtonDefault_1.ButtonDefault({
+    title: 'Zurück',
+    btnClass: ButtonClass_1.ButtonClass.default,
+    click: () => {
+        stepper.previous();
+    }
+}).appendTo(stepperNav);
+new ButtonDefault_1.ButtonDefault({
+    title: 'Weiter',
+    btnClass: ButtonClass_1.ButtonClass.primary,
+    click: () => {
+        stepper.next();
+    }
+}).appendTo(stepperNav);
 const board = new KanbanBoard_1.KanbanBoard({ heightPercent: 100 });
 const todo = board.createKanbanCard('To Do');
 todo.createEntry('Design the API');
@@ -171,3 +189,19 @@ todo.createEntry('Write the tests');
 const doing = board.createKanbanCard('Doing');
 doing.createEntry('Port Batch 4');
 board.appendTo('body');
+// Demo: v2 Modal (Batch 4b) — button opens a confirm dialog ---------------------------------------------------------
+const modalRow = jQuery('<div style="margin: 8px 0;"></div>').appendTo('body');
+new ButtonDefault_1.ButtonDefault({
+    title: 'Dialog öffnen',
+    icon: 'fa-question-circle',
+    btnClass: ButtonClass_1.ButtonClass.info,
+    click: () => {
+        DialogConfirm_1.DialogConfirm.confirm('demoDialog', ModalDialog_1.ModalDialogType.small, 'Bestätigen', 'Möchtest du wirklich fortfahren?', (_event, dialog) => {
+            console.log('Dialog: OK geklickt');
+            dialog.hide();
+        }, (_event, dialog) => {
+            console.log('Dialog: Abbrechen geklickt');
+            dialog.hide();
+        });
+    }
+}).appendTo(modalRow);

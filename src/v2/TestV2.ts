@@ -16,6 +16,8 @@ import {NavTab} from './Base/Content/Tab/NavTab';
 import {Progressbar, ProgressbarColor} from './Base/Content/Progress/Progressbar';
 import {StepperLinear} from './Base/Content/Stepper/StepperLinear';
 import {KanbanBoard} from './Base/Content/Kanban/KanbanBoard';
+import {DialogConfirm} from './Base/Content/Dialog/DialogConfirm';
+import {ModalDialogType} from './Base/Modal/ModalDialog';
 import {Table} from './Base/Content/Table/Table';
 import {Td} from './Base/Content/Table/Td';
 import {Th} from './Base/Content/Table/Th';
@@ -183,6 +185,25 @@ stepper.addStep('Confirm', 3).append('Step 3 — confirm');
 stepper.appendTo('body');
 stepper.load();
 
+// Linear steppers advance via the API (next/previous), not by clicking a step.
+const stepperNav = jQuery('<div style="margin: 8px 0;"></div>').appendTo('body');
+
+new ButtonDefault({
+    title: 'Zurück',
+    btnClass: ButtonClass.default,
+    click: (): void => {
+        stepper.previous();
+    }
+}).appendTo(stepperNav);
+
+new ButtonDefault({
+    title: 'Weiter',
+    btnClass: ButtonClass.primary,
+    click: (): void => {
+        stepper.next();
+    }
+}).appendTo(stepperNav);
+
 const board = new KanbanBoard({heightPercent: 100});
 
 const todo = board.createKanbanCard('To Do');
@@ -193,3 +214,29 @@ const doing = board.createKanbanCard('Doing');
 doing.createEntry('Port Batch 4');
 
 board.appendTo('body');
+
+// Demo: v2 Modal (Batch 4b) — button opens a confirm dialog ---------------------------------------------------------
+
+const modalRow = jQuery('<div style="margin: 8px 0;"></div>').appendTo('body');
+
+new ButtonDefault({
+    title: 'Dialog öffnen',
+    icon: 'fa-question-circle',
+    btnClass: ButtonClass.info,
+    click: (): void => {
+        DialogConfirm.confirm(
+            'demoDialog',
+            ModalDialogType.small,
+            'Bestätigen',
+            'Möchtest du wirklich fortfahren?',
+            (_event, dialog): void => {
+                console.log('Dialog: OK geklickt');
+                dialog.hide();
+            },
+            (_event, dialog): void => {
+                console.log('Dialog: Abbrechen geklickt');
+                dialog.hide();
+            }
+        );
+    }
+}).appendTo(modalRow);
