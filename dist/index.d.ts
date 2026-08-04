@@ -121,6 +121,7 @@ export { CaretType as CaretType2, CaretOptions as CaretOptions2, Caret as Caret2
 export { CircleColor as CircleColor2, CircleOptions as CircleOptions2, Circle as Circle2 } from './v2/Base/Content/Circle/Circle.js';
 export { IconFa as IconFa2, IconOptions as IconOptions2, Icon as Icon2 } from './v2/Base/Content/Icon/Icon.js';
 export { ImageArt as ImageArt2, ImageType as ImageType2, ImageOptions as ImageOptions2, Image as Image2 } from './v2/Base/Content/Image/Image.js';
+export { ImageCoinOptions as ImageCoinOptions2, ImageCoin as ImageCoin2 } from './v2/Base/Content/Image/ImageCoin.js';
 export { TextAlignment as TextAlignment2, TextOptions as TextOptions2, Text as Text2 } from './v2/Base/Content/Text/Text.js';
 export { HeadTextOptions as HeadTextOptions2, HeadText as HeadText2 } from './v2/Base/Content/Text/HeadText.js';
 export { PTextType as PTextType2, PTextOptions as PTextOptions2, PText as PText2 } from './v2/Base/Content/Text/PText.js';
@@ -185,3 +186,10 @@ export { ILang as ILang2 } from './v2/Lang/ILang.js';
 export { Lang as Lang2 } from './v2/Lang/Lang.js';
 export { LangTextDefaultClickFn as LangTextDefaultClickFn2, LangTextOptions as LangTextOptions2, LangText as LangTextV2 } from './v2/Lang/LangText.js';
 export { LangText2Options as LangText2Options2, LangText2 as LangText2V2 } from './v2/Lang/LangText2.js';
+export { UtilColor as UtilColor2 } from './v2/Base/Utils/UtilColor.js';
+export { UtilNumber as UtilNumber2 } from './v2/Base/Utils/UtilNumber.js';
+export { UtilShorname as UtilShorname2 } from './v2/Base/Utils/UtilShorname.js';
+export { UtilRedirect as UtilRedirect2 } from './v2/Base/Utils/UtilRedirect.js';
+export { UtilDownload as UtilDownload2 } from './v2/Base/Utils/UtilDownload.js';
+export { UtilAvatarGenerator as UtilAvatarGenerator2 } from './v2/Base/Utils/UtilAvatarGenerator.js';
+export { BeepOptions as BeepOptions2, Beep as Beep2 } from './v2/Base/Sound/Beep.js';
