@@ -1,0 +1,142 @@
+import { Widget, WidgetOptions } from '../../Widget';
+/**
+ * CardBodyType
+ */
+export declare enum CardBodyType {
+    none = "",
+    table = "table-responsive p-0",
+    profile = "box-profile"
+}
+/**
+ * CardType
+ */
+export declare enum CardType {
+    none = "",
+    primary = "card-primary",
+    success = "card-success",
+    warning = "card-warning",
+    danger = "card-danger",
+    info = "card-info",
+    secondary = "card-secondary"
+}
+/**
+ * CardLine
+ */
+export declare enum CardLine {
+    none = "",
+    outline = "card-outline"
+}
+/**
+ * CardShape
+ */
+export declare enum CardShape {
+    none = "",
+    row = "card-row"
+}
+/**
+ * Card options
+ */
+export type CardOptions = WidgetOptions & {
+    bodyType?: CardBodyType;
+    cardType?: CardType;
+    cardLine?: CardLine;
+    cardShape?: CardShape;
+    title?: string | JQuery;
+};
+/**
+ * Card object
+ */
+export declare class Card extends Widget {
+    /**
+     * header element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _header: JQuery<HTMLDivElement>;
+    /**
+     * title element
+     * @protected
+     * @member {JQuery<HTMLHeadingElement>}
+     */
+    protected _title: JQuery<HTMLHeadingElement>;
+    /**
+     * tools element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _tools: JQuery<HTMLDivElement>;
+    /**
+     * body element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _body: JQuery<HTMLDivElement>;
+    /**
+     * footer element
+     * @protected
+     * @member {JQuery<HTMLDivElement>|null}
+     */
+    protected _footer: JQuery<HTMLDivElement> | null;
+    /**
+     * overlay element
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _overlay: JQuery<HTMLDivElement>;
+    /**
+     * Constructor
+     * @param {CardOptions} opt
+     */
+    constructor(opt?: CardOptions);
+    /**
+     * getMainElement
+     * @returns {JQuery<HTMLDivElement>}
+     */
+    getMainElement(): JQuery<HTMLDivElement>;
+    /**
+     * setTitle
+     * @param {string|JQuery} title
+     */
+    setTitle(title: string | JQuery): void;
+    /**
+     * getHeaderElement
+     * @returns {JQuery<HTMLDivElement>}
+     */
+    getHeaderElement(): JQuery<HTMLDivElement>;
+    /**
+     * getTitleElement
+     * @returns {JQuery<HTMLHeadingElement>}
+     */
+    getTitleElement(): JQuery<HTMLHeadingElement>;
+    /**
+     * getToolsElement
+     * @returns {JQuery<HTMLDivElement>}
+     */
+    getToolsElement(): JQuery<HTMLDivElement>;
+    /**
+     * getBodyElement
+     * @returns {JQuery<HTMLDivElement>}
+     */
+    getBodyElement(): JQuery<HTMLDivElement>;
+    /**
+     * emptyBody
+     */
+    emptyBody(): void;
+    /**
+     * showLoading
+     */
+    showLoading(): void;
+    /**
+     * hideLoading
+     */
+    hideLoading(): void;
+    /**
+     * hideHeader
+     */
+    hideHeader(): void;
+    /**
+     * Return the footer element
+     * @returns {JQuery<HTMLDivElement>}
+     */
+    getFooterElement(): JQuery<HTMLDivElement>;
+}

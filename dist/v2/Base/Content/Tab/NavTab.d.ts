@@ -1,0 +1,77 @@
+import { Widget, WidgetOptions } from '../../Widget';
+import Event = JQuery.Event;
+/**
+ * NavTabElements
+ */
+export type NavTabElements = {
+    id: string;
+    tab: JQuery<HTMLLIElement>;
+    title: JQuery<HTMLAnchorElement>;
+    body: JQuery<HTMLDivElement>;
+};
+/**
+ * NavTabOnLoad
+ */
+export type NavTabOnLoad = (event: Event, ui: {
+    tab: JQuery;
+    panel: JQuery;
+}) => void;
+/**
+ * NavTab options
+ */
+export type NavTabOptions = WidgetOptions & {
+    navId?: string;
+};
+/**
+ * NavTab object
+ */
+export declare class NavTab extends Widget {
+    /**
+     * nav
+     * @protected
+     * @member {JQuery<HTMLUListElement>}
+     */
+    protected _nav: JQuery<HTMLUListElement>;
+    /**
+     * body
+     * @protected
+     * @member {JQuery<HTMLDivElement>}
+     */
+    protected _body: JQuery<HTMLDivElement>;
+    /**
+     * tab ids
+     * @protected
+     * @member {string[]}
+     */
+    protected _tabIds: string[];
+    /**
+     * Constructor
+     * @param {NavTabOptions} opt
+     */
+    constructor(opt?: NavTabOptions);
+    /**
+     * addTab
+     * @param {string|JQuery} title
+     * @param {string} id
+     * @returns {NavTabElements}
+     */
+    addTab(title: string | JQuery, id?: string): NavTabElements;
+    /**
+     * setTabSelect
+     * @param {number} index
+     */
+    setTabSelect(index: number): void;
+    /**
+     * Set on load
+     * @param {NavTabOnLoad} onload
+     */
+    setOnLoad(onload: NavTabOnLoad): void;
+    /**
+     * hide
+     */
+    hide(): void;
+    /**
+     * show
+     */
+    show(): void;
+}
