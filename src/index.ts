@@ -241,6 +241,8 @@ export {RadioInputClickFn as RadioInputClickFn2, RadioInputOptions as RadioInput
 export {SwitchTimeoutFn as SwitchTimeoutFn2, SwitchTimerOptions as SwitchTimerOptions2, SwitchTimer as SwitchTimer2} from './v2/Base/Content/Form/SwitchTimer.js';
 export {ButtonMenuPosition as ButtonMenuPosition2, ButtonMenuOptions as ButtonMenuOptions2, ButtonMenu as ButtonMenu2} from './v2/Base/Content/Form/ButtonMenu.js';
 export {MultipleOptions as MultipleOptions2, Multiple as Multiple2} from './v2/Base/Content/Form/Multiple.js';
+export {SummernoteOptions as SummernoteOptions2, Summernote as Summernote2} from './v2/Base/Content/Form/Summernote.js';
+export {FileUploadOptions as FileUploadOptions2, FileUpload as FileUpload2} from './v2/Base/Content/Form/FileUpload.js';
 
 // ## Content - Card
 export {CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLine2, CardShape as CardShape2, CardOptions as CardOptions2, Card as Card2} from './v2/Base/Content/Card/Card.js';
@@ -288,6 +290,12 @@ export {TooltipInfoOptions as TooltipInfoOptions2, TooltipInfo as TooltipInfo2} 
 // ## Content - Button (variants)
 export {ButtonBorderlessOptions as ButtonBorderlessOptions2, ButtonBorderless as ButtonBorderless2} from './v2/Base/Content/Button/ButtonBorderless.js';
 export {ButtonGroupOptions as ButtonGroupOptions2, ButtonGroup as ButtonGroup2} from './v2/Base/Content/Button/ButtonGroup.js';
+
+// ## Content - Charts
+export {LineChartOptions as LineChartOptions2, LineChart as LineChart2} from './v2/Base/Content/Charts/LineChart.js';
+export {PieChartOptions as PieChartOptions2, PieChart as PieChart2} from './v2/Base/Content/Charts/PieChart.js';
+export {SparkLineOptions as SparkLineOptions2, SparkLine as SparkLine2} from './v2/Base/Content/Charts/SparkLine.js';
+export {LineChartInteractivOptions as LineChartInteractivOptions2, LineChartInteractiv as LineChartInteractiv2} from './v2/Base/Content/Charts/LineChartInteractiv.js';
 
 // ## Modal
 export {ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2} from './v2/Base/Modal/ModalDialog.js';
