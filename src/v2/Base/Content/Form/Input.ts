@@ -132,10 +132,11 @@ export class Input extends Widget implements IReadOnly {
             this._input.attr('data-target', `#${tid}`);
             this._element.attr('id', `${tid}g`);
 
-            const appendInputGroup = jQuery(
-                `<div class="input-group-append" data-target="#${tid}" data-toggle="datetimepicker"></div>`
+            // Bootstrap 5 (AdminLTE 4) dropped the `.input-group-append` wrapper;
+            // the `.input-group-text` is placed directly in the `.input-group`.
+            const button = jQuery(
+                `<span class="input-group-text" data-target="#${tid}" data-toggle="datetimepicker"></span>`
             ).appendTo(this._element);
-            const button = jQuery('<div class="input-group-text"></div>').appendTo(appendInputGroup);
 
             let lang = 'de';
 

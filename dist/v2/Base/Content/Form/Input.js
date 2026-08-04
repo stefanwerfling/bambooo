@@ -89,8 +89,9 @@ class Input extends Widget_1.Widget {
             this._input.attr('id', tid);
             this._input.attr('data-target', `#${tid}`);
             this._element.attr('id', `${tid}g`);
-            const appendInputGroup = jQuery(`<div class="input-group-append" data-target="#${tid}" data-toggle="datetimepicker"></div>`).appendTo(this._element);
-            const button = jQuery('<div class="input-group-text"></div>').appendTo(appendInputGroup);
+            // Bootstrap 5 (AdminLTE 4) dropped the `.input-group-append` wrapper;
+            // the `.input-group-text` is placed directly in the `.input-group`.
+            const button = jQuery(`<span class="input-group-text" data-target="#${tid}" data-toggle="datetimepicker"></span>`).appendTo(this._element);
             let lang = 'de';
             if (this._typeOptions.lang) {
                 lang = this._typeOptions.lang;

@@ -34,12 +34,11 @@ class Switch extends Widget_1.Widget {
         if (!Array.isArray(options.class)) {
             options.class = [options.class];
         }
-        options.class = ['form-group'].concat(options.class);
+        options.class = ['form-check', 'form-switch'].concat(options.class);
         super(options);
         const id = this._uniqId();
-        const control = jQuery('<div class="custom-control custom-switch" />').appendTo(this._element);
-        this._input = jQuery(`<input type="checkbox" class="custom-control-input" id="${id}" />`).appendTo(control);
-        this._label = jQuery(`<label class="custom-control-label" for="${id}" />`).appendTo(control);
+        this._input = jQuery(`<input type="checkbox" class="form-check-input" role="switch" id="${id}" />`).appendTo(this._element);
+        this._label = jQuery(`<label class="form-check-label" for="${id}" />`).appendTo(this._element);
         this.setLabel(options.label ?? '');
         if (options.change !== undefined) {
             this.setChangeFn(options.change);

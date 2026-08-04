@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bambooo v2 — Preview</title>
+
+    <!-- AdminLTE + FontAwesome + bambooo styles (all local, webpack-includable) -->
+    <link rel="stylesheet" href="../node_modules/admin-lte/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="../bambooo.css">
+
+    <style>
+        /*
+         * The AdminLTE .wrapper (navbar/sidebar) needs AdminLTE's own JS to lay
+         * out; in this static preview it renders empty and only steals vertical
+         * space. Hide it so the Batch 2 form controls are the focus. Remove this
+         * rule once an AdminLTE-JS-driven full-app preview is wired up.
+         */
+        .app-wrapper.wrapper {
+            display: none;
+        }
+
+        /* Give the standalone form demo (appended to body) some breathing room. */
+        body > form {
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- bambooo Wrapper renders into this element -->
+    <div class="app-wrapper wrapper"></div>
+
+    <!-- global jQuery first, then the bundled demo -->
+    <script src="../node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="./bundle.js"></script>
+
+</body>
+</html>
