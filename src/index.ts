@@ -256,3 +256,11 @@ export {NavTabElements as NavTabElements2, NavTabOnLoad as NavTabOnLoad2, NavTab
 
 // ## Content - Progress
 export {ProgressbarStyle as ProgressbarStyle2, ProgressbarColor as ProgressbarColor2, ProgressbarOptions as ProgressbarOptions2, Progressbar as Progressbar2} from './v2/Base/Content/Progress/Progressbar.js';
+
+// ## Content - Stepper
+export {StepperLinearStepEventFn as StepperLinearStepEventFn2, StepperLinearOptions as StepperLinearOptions2, StepperLinear as StepperLinear2} from './v2/Base/Content/Stepper/StepperLinear.js';
+
+// ## Content - Kanban
+export {KanbanEntryCardOptions as KanbanEntryCardOptions2, KanbanEntryCard as KanbanEntryCard2} from './v2/Base/Content/Kanban/KanbanEntryCard.js';
+export {KanbanCardOptions as KanbanCardOptions2, KanbanCard as KanbanCard2} from './v2/Base/Content/Kanban/KanbanCard.js';
+export {KanbanBoardOptions as KanbanBoardOptions2, KanbanBoard as KanbanBoard2} from './v2/Base/Content/Kanban/KanbanBoard.js';

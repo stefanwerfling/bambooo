@@ -14,6 +14,8 @@ import {DescriptionList, DescriptionListType} from './Base/Content/Description/D
 import {DescriptionListEntryType} from './Base/Content/Description/DescriptionListEntry';
 import {NavTab} from './Base/Content/Tab/NavTab';
 import {Progressbar, ProgressbarColor} from './Base/Content/Progress/Progressbar';
+import {StepperLinear} from './Base/Content/Stepper/StepperLinear';
+import {KanbanBoard} from './Base/Content/Kanban/KanbanBoard';
 import {Table} from './Base/Content/Table/Table';
 import {Td} from './Base/Content/Table/Td';
 import {Th} from './Base/Content/Table/Th';
@@ -171,3 +173,23 @@ const usersCard = new Card({
 });
 
 usersCard.appendTo('body');
+
+// Demo: v2 high-level widgets (Batch 4a) — Stepper + Kanban -----------------------------------------------------------
+
+const stepper = new StepperLinear();
+stepper.addStep('Account', 1).append('Step 1 — account');
+stepper.addStep('Details', 2).append('Step 2 — details');
+stepper.addStep('Confirm', 3).append('Step 3 — confirm');
+stepper.appendTo('body');
+stepper.load();
+
+const board = new KanbanBoard({heightPercent: 100});
+
+const todo = board.createKanbanCard('To Do');
+todo.createEntry('Design the API');
+todo.createEntry('Write the tests');
+
+const doing = board.createKanbanCard('Doing');
+doing.createEntry('Port Batch 4');
+
+board.appendTo('body');

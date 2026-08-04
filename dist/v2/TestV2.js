@@ -16,6 +16,8 @@ const DescriptionList_1 = require("./Base/Content/Description/DescriptionList");
 const DescriptionListEntry_1 = require("./Base/Content/Description/DescriptionListEntry");
 const NavTab_1 = require("./Base/Content/Tab/NavTab");
 const Progressbar_1 = require("./Base/Content/Progress/Progressbar");
+const StepperLinear_1 = require("./Base/Content/Stepper/StepperLinear");
+const KanbanBoard_1 = require("./Base/Content/Kanban/KanbanBoard");
 const Table_1 = require("./Base/Content/Table/Table");
 const Td_1 = require("./Base/Content/Table/Td");
 const Th_1 = require("./Base/Content/Table/Th");
@@ -155,3 +157,17 @@ const usersCard = new Card_1.Card({
     ]
 });
 usersCard.appendTo('body');
+// Demo: v2 high-level widgets (Batch 4a) — Stepper + Kanban -----------------------------------------------------------
+const stepper = new StepperLinear_1.StepperLinear();
+stepper.addStep('Account', 1).append('Step 1 — account');
+stepper.addStep('Details', 2).append('Step 2 — details');
+stepper.addStep('Confirm', 3).append('Step 3 — confirm');
+stepper.appendTo('body');
+stepper.load();
+const board = new KanbanBoard_1.KanbanBoard({ heightPercent: 100 });
+const todo = board.createKanbanCard('To Do');
+todo.createEntry('Design the API');
+todo.createEntry('Write the tests');
+const doing = board.createKanbanCard('Doing');
+doing.createEntry('Port Batch 4');
+board.appendTo('body');
