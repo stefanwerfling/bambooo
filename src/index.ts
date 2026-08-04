@@ -356,6 +356,15 @@ export {SidebarMenuTree as SidebarMenuTree2} from './v2/Base/Sidebar/SidebarMenu
 export {SidebarOptions as SidebarOptions2, Sidebar as Sidebar2} from './v2/Base/Sidebar/Sidebar.js';
 export {MainSidebarOptions as MainSidebarOptions2, MainSidebar as MainSidebar2} from './v2/Base/MainSidebar.js';
 export {WrapperOptions as WrapperOptions2, Wrapper as Wrapper2} from './v2/Base/Wrapper.js';
+export {Content as Content2} from './v2/Base/Content.js';
+export {ContentHeader as ContentHeader2} from './v2/Base/ContentHeader.js';
+export {ContentWrapper as ContentWrapper2} from './v2/Base/ContentWrapper.js';
+export {ContentRowClass as ContentRowClass2, ContentRow as ContentRow2} from './v2/Base/Content/ContentRow.js';
+export {ContentColSize as ContentColSize2, ContentCol as ContentCol2} from './v2/Base/Content/ContentCol.js';
+export {ContentDisableOptions as ContentDisableOptions2, ContentDisable as ContentDisable2} from './v2/Base/Content/ContentDisable.js';
+export {ColumnContent as ColumnContent2} from './v2/Base/ColumnContent.js';
+export {Footer as Footer2} from './v2/Base/Footer.js';
+export {ControlSidebar as ControlSidebar2} from './v2/Base/ControlSidebar.js';
 export {IBasePage as IBasePage2} from './v2/IBasePage.js';
 export {BasePageOptions as BasePageOptions2, BasePage as BasePage2} from './v2/BasePage.js';
 export {IPageLoader as IPageLoader2} from './v2/IPageLoader.js';
