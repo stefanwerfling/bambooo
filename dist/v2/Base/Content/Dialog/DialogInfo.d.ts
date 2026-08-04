@@ -1,0 +1,75 @@
+import { ModalDialog, ModalDialogOptions, ModalDialogType } from '../../Modal/ModalDialog';
+import { ButtonClass } from '../Button/ButtonClass';
+/**
+ * DialogInfoClickFn
+ */
+export type DialogInfoClickFn = (event: JQuery.ClickEvent, dialog: DialogInfo) => void;
+/**
+ * Function type on content
+ */
+export type DialogInfoOnContent = (dialog: DialogInfo) => Promise<void>;
+/**
+ * DialogInfo options
+ */
+export type DialogInfoOptions = ModalDialogOptions & {
+    buttonType?: ButtonClass;
+};
+/**
+ * DialogInfo object
+ */
+export declare class DialogInfo extends ModalDialog {
+    /**
+     * body card
+     * @protected
+     * @member {JQuery}
+     */
+    protected _bodyCard: JQuery;
+    /**
+     * button ok
+     * @protected
+     * @member {JQuery}
+     */
+    protected _btnOk: JQuery;
+    /**
+     * ok click function
+     * @protected
+     * @member {DialogInfoClickFn|null}
+     */
+    protected _okFn: DialogInfoClickFn | null;
+    /**
+     * Constructor
+     * @param {DialogInfoOptions} opt
+     */
+    constructor(opt?: DialogInfoOptions);
+    /**
+     * setMessage
+     * @param {JQuery|string} message
+     */
+    setMessage(message: JQuery | string): void;
+    /**
+     * Return the body card element
+     * @returns {JQuery}
+     */
+    getBodyCardElement(): JQuery;
+    /**
+     * setClickOk
+     * @param {DialogInfoClickFn} click
+     */
+    setClickOk(click: DialogInfoClickFn): void;
+    /**
+     * setButtonOkTitle
+     * @param {string} title
+     */
+    setButtonOkTitle(title: string): void;
+    /**
+     * info
+     * @param {string} id
+     * @param {ModalDialogType} modalType
+     * @param {string} title
+     * @param {JQuery|string|DialogInfoOnContent} content
+     * @param {DialogInfoClickFn} clickOk
+     * @param {string} buttonOkTitle
+     * @param {ButtonClass} buttonType
+     */
+    static info(id: string, modalType: ModalDialogType, title: string, content: JQuery | string | DialogInfoOnContent, clickOk?: DialogInfoClickFn, buttonOkTitle?: string, buttonType?: ButtonClass): void;
+}

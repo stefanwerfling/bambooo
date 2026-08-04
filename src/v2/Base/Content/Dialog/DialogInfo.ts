@@ -1,0 +1,149 @@
+import {ModalDialog, ModalDialogOptions, ModalDialogType} from '../../Modal/ModalDialog';
+import {ButtonClass} from '../Button/ButtonClass';
+
+/**
+ * DialogInfoClickFn
+ */
+export type DialogInfoClickFn = (event: JQuery.ClickEvent, dialog: DialogInfo) => void;
+
+/**
+ * Function type on content
+ */
+export type DialogInfoOnContent = (dialog: DialogInfo) => Promise<void>;
+
+/**
+ * DialogInfo options
+ */
+export type DialogInfoOptions = ModalDialogOptions & {
+    buttonType?: ButtonClass;
+};
+
+/**
+ * DialogInfo object
+ */
+export class DialogInfo extends ModalDialog {
+
+    /**
+     * body card
+     * @protected
+     * @member {JQuery}
+     */
+    protected _bodyCard: JQuery;
+
+    /**
+     * button ok
+     * @protected
+     * @member {JQuery}
+     */
+    protected _btnOk: JQuery;
+
+    /**
+     * ok click function
+     * @protected
+     * @member {DialogInfoClickFn|null}
+     */
+    protected _okFn: DialogInfoClickFn|null = null;
+
+    /**
+     * Constructor
+     * @param {DialogInfoOptions} opt
+     */
+    public constructor(opt?: DialogInfoOptions) {
+        let options: DialogInfoOptions = {};
+
+        if (opt) {
+            options = opt;
+        }
+
+        super(options);
+
+        const buttonType = options.buttonType ?? ButtonClass.primary;
+
+        this._bodyCard = jQuery('<div class="card-body"/>').appendTo(this._body);
+        this._btnOk = jQuery(`<button type="button" class="btn ${buttonType}">Ok</button>`).appendTo(this._footer);
+
+        this._btnOk.on('click', (event: JQuery.ClickEvent): void => {
+            if (this._okFn) {
+                this._okFn(event, this);
+            }
+        });
+    }
+
+    /**
+     * setMessage
+     * @param {JQuery|string} message
+     */
+    public setMessage(message: JQuery|string): void {
+        this._bodyCard.empty();
+        this._bodyCard.append(message);
+    }
+
+    /**
+     * Return the body card element
+     * @returns {JQuery}
+     */
+    public getBodyCardElement(): JQuery {
+        return this._bodyCard;
+    }
+
+    /**
+     * setClickOk
+     * @param {DialogInfoClickFn} click
+     */
+    public setClickOk(click: DialogInfoClickFn): void {
+        this._okFn = click;
+    }
+
+    /**
+     * setButtonOkTitle
+     * @param {string} title
+     */
+    public setButtonOkTitle(title: string): void {
+        this._btnOk.empty().append(title);
+    }
+
+    /**
+     * info
+     * @param {string} id
+     * @param {ModalDialogType} modalType
+     * @param {string} title
+     * @param {JQuery|string|DialogInfoOnContent} content
+     * @param {DialogInfoClickFn} clickOk
+     * @param {string} buttonOkTitle
+     * @param {ButtonClass} buttonType
+     */
+    public static info(
+        id: string,
+        modalType: ModalDialogType,
+        title: string,
+        content: JQuery|string|DialogInfoOnContent,
+        clickOk?: DialogInfoClickFn,
+        buttonOkTitle?: string,
+        buttonType: ButtonClass = ButtonClass.primary
+    ): void {
+        const modal = new DialogInfo({
+            id: id,
+            modalType: modalType,
+            buttonType: buttonType
+        });
+
+        modal.setTitle(title);
+
+        if (typeof content === 'function') {
+            content(modal).then();
+        } else {
+            modal.setMessage(content);
+        }
+
+        if (clickOk) {
+            modal.setClickOk(clickOk);
+        }
+
+        if (buttonOkTitle) {
+            modal.setButtonOkTitle(buttonOkTitle);
+        }
+
+        modal.show();
+    }
+
+}

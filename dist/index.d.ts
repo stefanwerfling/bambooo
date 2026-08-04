@@ -152,3 +152,8 @@ export { StepperLinearStepEventFn as StepperLinearStepEventFn2, StepperLinearOpt
 export { KanbanEntryCardOptions as KanbanEntryCardOptions2, KanbanEntryCard as KanbanEntryCard2 } from './v2/Base/Content/Kanban/KanbanEntryCard.js';
 export { KanbanCardOptions as KanbanCardOptions2, KanbanCard as KanbanCard2 } from './v2/Base/Content/Kanban/KanbanCard.js';
 export { KanbanBoardOptions as KanbanBoardOptions2, KanbanBoard as KanbanBoard2 } from './v2/Base/Content/Kanban/KanbanBoard.js';
+export { ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2 } from './v2/Base/Modal/ModalDialog.js';
+export { ButtonShowMoreOptions as ButtonShowMoreOptions2, ButtonShowMore as ButtonShowMore2 } from './v2/Base/Content/Button/ButtonShowMore.js';
+export { DialogConfirmClickFn as DialogConfirmClickFn2, DialogConfirmOptions as DialogConfirmOptions2, DialogConfirm as DialogConfirm2 } from './v2/Base/Content/Dialog/DialogConfirm.js';
+export { DialogInfoClickFn as DialogInfoClickFn2, DialogInfoOnContent as DialogInfoOnContent2, DialogInfoOptions as DialogInfoOptions2, DialogInfo as DialogInfo2 } from './v2/Base/Content/Dialog/DialogInfo.js';
+export { DialogErrorCallFunc as DialogErrorCallFunc2, DialogErrorParsed as DialogErrorParsed2, DialogErrorParseException as DialogErrorParseException2, DialogError as DialogError2 } from './v2/Base/Content/Dialog/DialogError.js';
