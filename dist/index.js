@@ -5,7 +5,7 @@ exports.LineChart = exports.CaretType = exports.Caret = exports.CardShape = expo
 exports.SortOrder = exports.Progressbar = exports.ProgressbarColor = exports.ProgressbarStyle = exports.KanbanEntryCard = exports.KanbanBoard = exports.KanbanCard = exports.ImageCoin = exports.ImageType = exports.ImageArt = exports.Image = exports.IconFa = exports.Icon = exports.CheckBox = exports.Textarea = exports.SwitchTimer = exports.Switch = exports.Summernote = exports.SelectBottemBorderOnly2 = exports.RadioInput = exports.Radio = exports.Multiple = exports.InputBottemBorderOnly2 = exports.InputType = exports.FormRowColType = exports.FormRow = exports.FormGroupButton = exports.FormGroup = exports.Form = exports.ButtonMenuPosition = exports.ButtonMenu = exports.ButtonShape = exports.ButtonType = exports.Button = exports.BlockButtonType = exports.BlockButton = exports.DialogError = exports.DialogInfo = exports.DialogConfirm = exports.DescriptionList = exports.DescriptionListType = exports.DescriptionListEntry = exports.DescriptionListEntryType = exports.DescriptionBlockBorder = exports.DescriptionBlock = exports.CircleColor = exports.Circle = exports.SparkLine = exports.PieChart = exports.LineChartInteractiv = void 0;
 exports.Badge2 = exports.BadgeType2 = exports.Widget2 = exports.Component2 = exports.UtilRedirect = exports.UtilNumber = exports.UtilShorname = exports.UtilDownload = exports.UtilAvatarGenerator = exports.UtilColor = exports.SearchWidget = exports.CollectionCardWidget = exports.CollectionWidget = exports.CollectionWidgetOnUpdateEvent = exports.Beep = exports.SidebarUserPanel = exports.SidebarMenuTree = exports.SidebarMenuItemBadge = exports.SidebarMenuItem = exports.SidebarMenu = exports.SidebarLogo = exports.Sidebar = exports.RightNavbar = exports.NavbarLinkLanguage = exports.NavbarLinkFullsize = exports.NavbarLinkButton = exports.LeftNavbarPushmenu = exports.LeftNavbarLink = exports.LeftNavbar = exports.ModalDialogType = exports.ModalDialog = exports.Lang = exports.LangText2 = exports.LangText = exports.TooltipInfo = exports.Tooltip = exports.TextAlignment = exports.Text = exports.StrongText = exports.PTextType = exports.PText = exports.HeadText = exports.TableWrapper = exports.Tr = exports.Th = exports.Td = exports.Table = exports.NavTab = exports.StepperLinear = exports.SortingColumn = void 0;
 exports.DescriptionBlockBorder2 = exports.DescriptionListEntry2 = exports.DescriptionListEntryType2 = exports.DescriptionList2 = exports.DescriptionListType2 = exports.TableWrapper2 = exports.Th2 = exports.Td2 = exports.Tr2 = exports.Table2 = exports.Card2 = exports.CardShape2 = exports.CardLine2 = exports.CardType2 = exports.CardBodyType2 = exports.Radio2 = exports.CheckBox2 = exports.Switch2 = exports.Textarea2 = exports.Select2 = exports.Input2 = exports.InputType2 = exports.FormRow2 = exports.FormRowColType2 = exports.FormGroup2 = exports.Form2 = exports.ButtonDefault2 = exports.ButtonDefaultPosition2 = exports.ButtonDefaultType2 = exports.Button2 = exports.ButtonShape2 = exports.ButtonType2 = exports.ButtonClass2 = exports.StrongText2 = exports.PText2 = exports.PTextType2 = exports.HeadText2 = exports.Text2 = exports.TextAlignment2 = exports.Image2 = exports.ImageType2 = exports.ImageArt2 = exports.Icon2 = exports.IconFa2 = exports.Circle2 = exports.CircleColor2 = exports.Caret2 = exports.CaretType2 = exports.Callout2 = exports.CalloutType2 = void 0;
-exports.LangText2V2 = exports.LangTextV2 = exports.Lang2 = exports.SearchWidget2 = exports.CollectionCardWidget2 = exports.CollectionWidget2 = exports.CollectionWidgetOnUpdateEvent2 = exports.DialogError2 = exports.DialogInfo2 = exports.DialogConfirm2 = exports.ButtonShowMore2 = exports.ModalDialog2 = exports.ModalDialogType2 = exports.KanbanBoard2 = exports.KanbanCard2 = exports.KanbanEntryCard2 = exports.StepperLinear2 = exports.Progressbar2 = exports.ProgressbarColor2 = exports.ProgressbarStyle2 = exports.NavTab2 = exports.DescriptionBlock2 = void 0;
+exports.LangText2V2 = exports.LangTextV2 = exports.Lang2 = exports.SearchWidget2 = exports.CollectionCardWidget2 = exports.CollectionWidget2 = exports.CollectionWidgetOnUpdateEvent2 = exports.DialogError2 = exports.DialogInfo2 = exports.DialogConfirm2 = exports.ButtonShowMore2 = exports.ModalDialog2 = exports.ModalDialogType2 = exports.ButtonGroup2 = exports.ButtonBorderless2 = exports.TooltipInfo2 = exports.Tooltip2 = exports.SortingColumn2 = exports.SortOrder2 = exports.SmallBox2 = exports.SmallBoxBg2 = exports.InfoBox2 = exports.InfoBoxMb2 = exports.InfoBoxBg2 = exports.ArrowSimple2 = exports.ArrowSimpleDirection2 = exports.KanbanBoard2 = exports.KanbanCard2 = exports.KanbanEntryCard2 = exports.StepperLinear2 = exports.Progressbar2 = exports.ProgressbarColor2 = exports.ProgressbarStyle2 = exports.NavTab2 = exports.DescriptionBlock2 = void 0;
 // ## Net --------------------------------------------------------------------------------------------------------------
 var HttpError_js_1 = require("./Core/Net/Error/HttpError.js");
 Object.defineProperty(exports, "HttpError", { enumerable: true, get: function () { return HttpError_js_1.HttpError; } });
@@ -413,6 +413,32 @@ var KanbanCard_js_2 = require("./v2/Base/Content/Kanban/KanbanCard.js");
 Object.defineProperty(exports, "KanbanCard2", { enumerable: true, get: function () { return KanbanCard_js_2.KanbanCard; } });
 var KanbanBoard_js_2 = require("./v2/Base/Content/Kanban/KanbanBoard.js");
 Object.defineProperty(exports, "KanbanBoard2", { enumerable: true, get: function () { return KanbanBoard_js_2.KanbanBoard; } });
+// ## Content - Arrow
+var ArrowSimple_js_2 = require("./v2/Base/Content/Arrow/ArrowSimple.js");
+Object.defineProperty(exports, "ArrowSimpleDirection2", { enumerable: true, get: function () { return ArrowSimple_js_2.ArrowSimpleDirection; } });
+Object.defineProperty(exports, "ArrowSimple2", { enumerable: true, get: function () { return ArrowSimple_js_2.ArrowSimple; } });
+// ## Content - Box
+var InfoBox_js_2 = require("./v2/Base/Content/Box/InfoBox.js");
+Object.defineProperty(exports, "InfoBoxBg2", { enumerable: true, get: function () { return InfoBox_js_2.InfoBoxBg; } });
+Object.defineProperty(exports, "InfoBoxMb2", { enumerable: true, get: function () { return InfoBox_js_2.InfoBoxMb; } });
+Object.defineProperty(exports, "InfoBox2", { enumerable: true, get: function () { return InfoBox_js_2.InfoBox; } });
+var SmallBox_js_2 = require("./v2/Base/Content/Box/SmallBox.js");
+Object.defineProperty(exports, "SmallBoxBg2", { enumerable: true, get: function () { return SmallBox_js_2.SmallBoxBg; } });
+Object.defineProperty(exports, "SmallBox2", { enumerable: true, get: function () { return SmallBox_js_2.SmallBox; } });
+// ## Content - Sorting
+var SortingColumn_js_2 = require("./v2/Base/Content/Sorting/SortingColumn.js");
+Object.defineProperty(exports, "SortOrder2", { enumerable: true, get: function () { return SortingColumn_js_2.SortOrder; } });
+Object.defineProperty(exports, "SortingColumn2", { enumerable: true, get: function () { return SortingColumn_js_2.SortingColumn; } });
+// ## Content - Tooltip
+var Tooltip_js_2 = require("./v2/Base/Content/Tooltip/Tooltip.js");
+Object.defineProperty(exports, "Tooltip2", { enumerable: true, get: function () { return Tooltip_js_2.Tooltip; } });
+var TooltipInfo_js_2 = require("./v2/Base/Content/Tooltip/TooltipInfo.js");
+Object.defineProperty(exports, "TooltipInfo2", { enumerable: true, get: function () { return TooltipInfo_js_2.TooltipInfo; } });
+// ## Content - Button (variants)
+var ButtonBorderless_js_2 = require("./v2/Base/Content/Button/ButtonBorderless.js");
+Object.defineProperty(exports, "ButtonBorderless2", { enumerable: true, get: function () { return ButtonBorderless_js_2.ButtonBorderless; } });
+var ButtonGroup_js_2 = require("./v2/Base/Content/Button/ButtonGroup.js");
+Object.defineProperty(exports, "ButtonGroup2", { enumerable: true, get: function () { return ButtonGroup_js_2.ButtonGroup; } });
 // ## Modal
 var ModalDialog_js_2 = require("./v2/Base/Modal/ModalDialog.js");
 Object.defineProperty(exports, "ModalDialogType2", { enumerable: true, get: function () { return ModalDialog_js_2.ModalDialogType; } });

@@ -265,6 +265,24 @@ export {KanbanEntryCardOptions as KanbanEntryCardOptions2, KanbanEntryCard as Ka
 export {KanbanCardOptions as KanbanCardOptions2, KanbanCard as KanbanCard2} from './v2/Base/Content/Kanban/KanbanCard.js';
 export {KanbanBoardOptions as KanbanBoardOptions2, KanbanBoard as KanbanBoard2} from './v2/Base/Content/Kanban/KanbanBoard.js';
 
+// ## Content - Arrow
+export {ArrowSimpleDirection as ArrowSimpleDirection2, ArrowSimpleOptions as ArrowSimpleOptions2, ArrowSimple as ArrowSimple2} from './v2/Base/Content/Arrow/ArrowSimple.js';
+
+// ## Content - Box
+export {InfoBoxBg as InfoBoxBg2, InfoBoxMb as InfoBoxMb2, InfoBoxOptions as InfoBoxOptions2, InfoBox as InfoBox2} from './v2/Base/Content/Box/InfoBox.js';
+export {SmallBoxBg as SmallBoxBg2, SmallBoxOptions as SmallBoxOptions2, SmallBox as SmallBox2} from './v2/Base/Content/Box/SmallBox.js';
+
+// ## Content - Sorting
+export {SortOrder as SortOrder2, SortingColumn as SortingColumn2} from './v2/Base/Content/Sorting/SortingColumn.js';
+
+// ## Content - Tooltip
+export {TooltipOptions as TooltipOptions2, Tooltip as Tooltip2} from './v2/Base/Content/Tooltip/Tooltip.js';
+export {TooltipInfoOptions as TooltipInfoOptions2, TooltipInfo as TooltipInfo2} from './v2/Base/Content/Tooltip/TooltipInfo.js';
+
+// ## Content - Button (variants)
+export {ButtonBorderlessOptions as ButtonBorderlessOptions2, ButtonBorderless as ButtonBorderless2} from './v2/Base/Content/Button/ButtonBorderless.js';
+export {ButtonGroupOptions as ButtonGroupOptions2, ButtonGroup as ButtonGroup2} from './v2/Base/Content/Button/ButtonGroup.js';
+
 // ## Modal
 export {ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2} from './v2/Base/Modal/ModalDialog.js';
 

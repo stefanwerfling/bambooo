@@ -152,6 +152,14 @@ export { StepperLinearStepEventFn as StepperLinearStepEventFn2, StepperLinearOpt
 export { KanbanEntryCardOptions as KanbanEntryCardOptions2, KanbanEntryCard as KanbanEntryCard2 } from './v2/Base/Content/Kanban/KanbanEntryCard.js';
 export { KanbanCardOptions as KanbanCardOptions2, KanbanCard as KanbanCard2 } from './v2/Base/Content/Kanban/KanbanCard.js';
 export { KanbanBoardOptions as KanbanBoardOptions2, KanbanBoard as KanbanBoard2 } from './v2/Base/Content/Kanban/KanbanBoard.js';
+export { ArrowSimpleDirection as ArrowSimpleDirection2, ArrowSimpleOptions as ArrowSimpleOptions2, ArrowSimple as ArrowSimple2 } from './v2/Base/Content/Arrow/ArrowSimple.js';
+export { InfoBoxBg as InfoBoxBg2, InfoBoxMb as InfoBoxMb2, InfoBoxOptions as InfoBoxOptions2, InfoBox as InfoBox2 } from './v2/Base/Content/Box/InfoBox.js';
+export { SmallBoxBg as SmallBoxBg2, SmallBoxOptions as SmallBoxOptions2, SmallBox as SmallBox2 } from './v2/Base/Content/Box/SmallBox.js';
+export { SortOrder as SortOrder2, SortingColumn as SortingColumn2 } from './v2/Base/Content/Sorting/SortingColumn.js';
+export { TooltipOptions as TooltipOptions2, Tooltip as Tooltip2 } from './v2/Base/Content/Tooltip/Tooltip.js';
+export { TooltipInfoOptions as TooltipInfoOptions2, TooltipInfo as TooltipInfo2 } from './v2/Base/Content/Tooltip/TooltipInfo.js';
+export { ButtonBorderlessOptions as ButtonBorderlessOptions2, ButtonBorderless as ButtonBorderless2 } from './v2/Base/Content/Button/ButtonBorderless.js';
+export { ButtonGroupOptions as ButtonGroupOptions2, ButtonGroup as ButtonGroup2 } from './v2/Base/Content/Button/ButtonGroup.js';
 export { ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2 } from './v2/Base/Modal/ModalDialog.js';
 export { ButtonShowMoreOptions as ButtonShowMoreOptions2, ButtonShowMore as ButtonShowMore2 } from './v2/Base/Content/Button/ButtonShowMore.js';
 export { DialogConfirmClickFn as DialogConfirmClickFn2, DialogConfirmOptions as DialogConfirmOptions2, DialogConfirm as DialogConfirm2 } from './v2/Base/Content/Dialog/DialogConfirm.js';
