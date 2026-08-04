@@ -161,3 +161,7 @@ export { ICollectionEntryWidget as ICollectionEntryWidget2 } from './v2/Base/Wid
 export { CollectionWidgetOnUpdateEvent as CollectionWidgetOnUpdateEvent2, CollectionWidgetOnUpdate as CollectionWidgetOnUpdate2, CollectionWidgetOptions as CollectionWidgetOptions2, CollectionWidget as CollectionWidget2 } from './v2/Base/Widget/Collection/CollectionWidget.js';
 export { CollectionCardWidgetOptions as CollectionCardWidgetOptions2, CollectionCardWidget as CollectionCardWidget2 } from './v2/Base/Widget/Collection/CollectionCardWidget.js';
 export { SearchWidgetSelect2AjaxParams as SearchWidgetSelect2AjaxParams2, SearchWidgetSelect2AjaxTransport as SearchWidgetSelect2AjaxTransport2, SearchWidgetSelect2AjaxTransportExt as SearchWidgetSelect2AjaxTransportExt2, SearchWidgetData as SearchWidgetData2, SearchWidgetOnTemplateResult as SearchWidgetOnTemplateResult2, SearchWidgetOnTemplateSelection as SearchWidgetOnTemplateSelection2, SearchWidgetOnEvent as SearchWidgetOnEvent2, SearchWidgetOptions as SearchWidgetOptions2, SearchWidget as SearchWidget2 } from './v2/Base/Widget/Search/SearchWidget.js';
+export { ILang as ILang2 } from './v2/Lang/ILang.js';
+export { Lang as Lang2 } from './v2/Lang/Lang.js';
+export { LangTextDefaultClickFn as LangTextDefaultClickFn2, LangTextOptions as LangTextOptions2, LangText as LangTextV2 } from './v2/Lang/LangText.js';
+export { LangText2Options as LangText2Options2, LangText2 as LangText2V2 } from './v2/Lang/LangText2.js';

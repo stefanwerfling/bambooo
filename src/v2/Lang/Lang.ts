@@ -1,0 +1,174 @@
+import {sprintf} from 'sprintf-js';
+import {ILang} from './ILang';
+
+/**
+ * Language translation
+ */
+export class Lang {
+
+    /**
+     * Store
+     * @private
+     * @member {{[index: string]: ILang}}
+     */
+    private static _store: {[index: string]: ILang} = {};
+
+    /**
+     * Lang instance
+     * @private
+     * @member {Lang|null}
+     */
+    private static _instance: Lang|null = null;
+
+    /**
+     * the default lang
+     * @private
+     * @member {ILang}
+     */
+    private _defaultLang: ILang;
+
+    /**
+     * current lang
+     * @private
+     * @member {ILang}
+     */
+    private _lang: ILang;
+
+    /**
+     * init
+     * @param {ILang[]} langs
+     */
+    public static init(langs: ILang[]): void {
+        for (const lang of langs) {
+            Lang.addStore(lang);
+        }
+    }
+
+    /**
+     * Set the current selected lang
+     * @param {string} lang
+     */
+    public static setStoreLangSelect(lang: string): void {
+        localStorage.setItem('k_lang', lang);
+    }
+
+    /**
+     * Return the current selected lang
+     * @returns {string|null}
+     */
+    public static getStoreLangSelect(): string|null {
+        return localStorage.getItem('k_lang');
+    }
+
+    /**
+     * Add a lang define
+     * @param {ILang} alang
+     */
+    public static addStore(alang: ILang): void {
+        Lang._store[alang.getClassName()] = alang;
+    }
+
+    /**
+     * Return the Lang object instance
+     * @param {string|null} langPack
+     * @returns {Lang}
+     */
+    public static i(langPack: string|null = null): Lang {
+        if (Lang._instance) {
+            return Lang._instance;
+        }
+
+        let lp = langPack;
+
+        if (!lp) {
+            lp = 'Lang_EN';
+        }
+
+        Lang._instance = new Lang(lp);
+
+        return Lang._instance;
+    }
+
+    /**
+     * Constructor
+     * @param {string} langPack
+     * @param {string} defaultLangPack
+     */
+    public constructor(langPack: string, defaultLangPack: string = 'Lang_EN') {
+        this._defaultLang = Lang._store[defaultLangPack];
+        this._lang = Lang._store[langPack];
+    }
+
+    /**
+     * Set the current language
+     * @param {ILang} alang
+     */
+    public setCurrentLang(alang: ILang): void {
+        this._lang = alang;
+    }
+
+    /**
+     * Translate a string
+     * @param {string} content
+     * @returns {string}
+     */
+    public l(content: string): string {
+        let rcontent: string|null = null;
+
+        if (this._lang) {
+            rcontent = this._lang.l(content);
+        }
+
+        if (!rcontent && this._defaultLang) {
+            rcontent = this._defaultLang.l(content);
+        }
+
+        if (rcontent) {
+            return rcontent;
+        }
+
+        return content;
+    }
+
+    /**
+     * lAll - Translate all elements to the current selected lang
+     * @param {JQuery|HTMLElement} aElement - Start by element or body element
+     */
+    public lAll(aElement?: JQuery|HTMLElement): void {
+        const eElement: JQuery = aElement === undefined ? jQuery('body') : jQuery(aElement as HTMLElement);
+
+        eElement.find('[lang="1"]').each((_index: number, element: HTMLElement): void => {
+            const attrLangValue = jQuery(element).attr('lang-value');
+
+            if (attrLangValue) {
+                // check is simple text or multi text ------------------------------------------------------------------
+                let newText: string;
+
+                if (attrLangValue.indexOf('$') >= 0) {
+                    newText = attrLangValue;
+
+                    const matches = [...attrLangValue.matchAll(/\$(.*?)\$/g)];
+                    const results = matches.map((m): string => m[1]);
+
+                    for (const part of results) {
+                        const newTextPart = this.l(part);
+
+                        newText = newText.replaceAll(`$${part}$`, newTextPart);
+                    }
+                } else {
+                    newText = this.l(attrLangValue);
+                }
+
+                // replace params --------------------------------------------------------------------------------------
+                const data = jQuery(element).data('lang_params') as (string|number)[];
+
+                if (data) {
+                    newText = sprintf(newText, ...data);
+                }
+
+                jQuery(element).empty().append(newText);
+            }
+        });
+    }
+
+}

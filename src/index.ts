@@ -283,3 +283,11 @@ export {CollectionCardWidgetOptions as CollectionCardWidgetOptions2, CollectionC
 
 // ## Widget - Search
 export {SearchWidgetSelect2AjaxParams as SearchWidgetSelect2AjaxParams2, SearchWidgetSelect2AjaxTransport as SearchWidgetSelect2AjaxTransport2, SearchWidgetSelect2AjaxTransportExt as SearchWidgetSelect2AjaxTransportExt2, SearchWidgetData as SearchWidgetData2, SearchWidgetOnTemplateResult as SearchWidgetOnTemplateResult2, SearchWidgetOnTemplateSelection as SearchWidgetOnTemplateSelection2, SearchWidgetOnEvent as SearchWidgetOnEvent2, SearchWidgetOptions as SearchWidgetOptions2, SearchWidget as SearchWidget2} from './v2/Base/Widget/Search/SearchWidget.js';
+
+// ## Lang
+// Note: v1 already ships a class literally named `LangText2`, so the v2 LangText
+// classes use a `V2` suffix here to avoid the name clash (ILang/Lang keep `2`).
+export {ILang as ILang2} from './v2/Lang/ILang.js';
+export {Lang as Lang2} from './v2/Lang/Lang.js';
+export {LangTextDefaultClickFn as LangTextDefaultClickFn2, LangTextOptions as LangTextOptions2, LangText as LangTextV2} from './v2/Lang/LangText.js';
+export {LangText2Options as LangText2Options2, LangText2 as LangText2V2} from './v2/Lang/LangText2.js';
