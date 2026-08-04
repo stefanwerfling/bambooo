@@ -115,44 +115,43 @@ const demoForm = new Form_1.Form({
     ]
 });
 demoForm.appendTo('body');
-// Demo: v2 structure widgets (Batch 3) --------------------------------------------------------------------------------
-const card = new Card_1.Card({
+// Demo: v2 structure widgets (Batch 3) — declarative, fully nested constructors -------------------------------------
+const usersCard = new Card_1.Card({
     title: 'Users',
     cardType: Card_1.CardType.primary,
-    bodyType: Card_1.CardBodyType.none
-});
-// Table with a header row and two data rows
-const table = new Table_1.Table({ striped: true });
-new Tr_1.Tr({
-    children: [
-        new Th_1.Th({ value: 'Name' }),
-        new Th_1.Th({ value: 'Role' })
+    bodyType: Card_1.CardBodyType.none,
+    body: [
+        new Table_1.Table({
+            striped: true,
+            head: new Tr_1.Tr({
+                children: [
+                    new Th_1.Th({ value: 'Name' }),
+                    new Th_1.Th({ value: 'Role' })
+                ]
+            }),
+            body: [
+                new Tr_1.Tr({ children: [new Td_1.Td({ value: 'Alice' }), new Td_1.Td({ value: 'Administrator' })] }),
+                new Tr_1.Tr({ children: [new Td_1.Td({ value: 'Bob' }), new Td_1.Td({ value: 'User' })] })
+            ]
+        }),
+        new Progressbar_1.Progressbar({
+            color: Progressbar_1.ProgressbarColor.blue,
+            percent: 70,
+            label: 'Loading'
+        }),
+        new DescriptionList_1.DescriptionList({
+            type: DescriptionList_1.DescriptionListType.horizontal,
+            entries: [
+                { label: 'Status', type: DescriptionListEntry_1.DescriptionListEntryType.col_4_8, content: 'Active' },
+                { label: 'Plan', type: DescriptionListEntry_1.DescriptionListEntryType.col_4_8, content: 'Pro' }
+            ]
+        }),
+        new NavTab_1.NavTab({
+            tabs: [
+                { title: 'Tab A', content: 'Content A' },
+                { title: 'Tab B', content: 'Content B' }
+            ]
+        })
     ]
-}).appendTo(table.getThead());
-for (const user of [{ name: 'Alice', role: 'Administrator' }, { name: 'Bob', role: 'User' }]) {
-    new Tr_1.Tr({
-        children: [
-            new Td_1.Td({ value: user.name }),
-            new Td_1.Td({ value: user.role })
-        ]
-    }).appendTo(table.getTbody());
-}
-table.appendTo(card.getBodyElement());
-// Progressbar
-new Progressbar_1.Progressbar({
-    color: Progressbar_1.ProgressbarColor.blue,
-    percent: 70,
-    label: 'Loading'
-}).appendTo(card.getBodyElement());
-// Description list
-const descriptionList = new DescriptionList_1.DescriptionList({ type: DescriptionList_1.DescriptionListType.horizontal });
-const statusEntry = descriptionList.createEntry(DescriptionListEntry_1.DescriptionListEntryType.col_4_8);
-statusEntry.setLabel('Status');
-statusEntry.getElement().append('Active');
-descriptionList.appendTo(card.getBodyElement());
-// Nav tabs
-const navTab = new NavTab_1.NavTab();
-navTab.addTab('Tab A').body.append('Content A');
-navTab.addTab('Tab B').body.append('Content B');
-navTab.appendTo(card.getBodyElement());
-card.appendTo('body');
+});
+usersCard.appendTo('body');

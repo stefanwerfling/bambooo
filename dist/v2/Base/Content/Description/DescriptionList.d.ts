@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 import { DescriptionListEntry, DescriptionListEntryType } from './DescriptionListEntry';
 /**
@@ -8,10 +9,19 @@ export declare enum DescriptionListType {
     horizontal = 1
 }
 /**
+ * An entry definition for the DescriptionList constructor
+ */
+export type DescriptionListEntryDefinition = {
+    label?: string | JQuery;
+    type?: DescriptionListEntryType;
+    content?: ComponentContent | ComponentContent[];
+};
+/**
  * DescriptionList options
  */
 export type DescriptionListOptions = WidgetOptions & {
     type?: DescriptionListType;
+    entries?: DescriptionListEntryDefinition[];
 };
 /**
  * DescriptionList object

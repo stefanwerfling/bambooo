@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 import Event = JQuery.Event;
 
@@ -20,10 +21,20 @@ export type NavTabOnLoad = (event: Event, ui: {
 }) => void;
 
 /**
+ * A tab definition for the NavTab constructor
+ */
+export type NavTabDefinition = {
+    title: string|JQuery;
+    id?: string;
+    content?: ComponentContent|ComponentContent[];
+};
+
+/**
  * NavTab options
  */
 export type NavTabOptions = WidgetOptions & {
     navId?: string;
+    tabs?: NavTabDefinition[];
 };
 
 /**
@@ -71,6 +82,16 @@ export class NavTab extends Widget {
 
         this._nav = jQuery<HTMLUListElement>(`<ul class="nav nav-tabs" id="${aId}" role="tablist" />`).appendTo(this._element);
         this._body = jQuery<HTMLDivElement>(`<div class="tab-content" id="${aId}-tabContent" />`).appendTo(this._element);
+
+        if (options.tabs) {
+            for (const def of options.tabs) {
+                const tab = this.addTab(def.title, def.id);
+
+                if (def.content !== undefined) {
+                    Component.appendContentTo(tab.body, def.content);
+                }
+            }
+        }
     }
 
     /**

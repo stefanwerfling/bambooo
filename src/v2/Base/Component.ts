@@ -2,6 +2,11 @@
 export type ComponentChildrenFunc = () => (Component|JQuery|string)[];
 
 /**
+ * Content that can be appended into a component slot (single value or list)
+ */
+export type ComponentContent = Component|JQuery|string;
+
+/**
  * Component options
  */
 export type ComponentOptions = {
@@ -141,5 +146,23 @@ export class Component {
         const tmp = tElement.html();
 
         return tmp.length === 0;
+    }
+
+    /**
+     * Append content (a single Component/JQuery/string or a list of them) into a target element.
+     * Used by composite widgets to fill typed constructor slots (header, body, ...).
+     * @param {JQuery} target
+     * @param {ComponentContent|ComponentContent[]} content
+     */
+    public static appendContentTo(target: JQuery, content: ComponentContent|ComponentContent[]): void {
+        const items = Array.isArray(content) ? content : [content];
+
+        for (const item of items) {
+            if (item instanceof Component) {
+                target.append(item.getElement());
+            } else {
+                target.append(item);
+            }
+        }
     }
 }

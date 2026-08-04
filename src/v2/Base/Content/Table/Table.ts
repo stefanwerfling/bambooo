@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -13,7 +14,11 @@ export type TableStyleOptions = {
 /**
  * Table options
  */
-export type TableOptions = WidgetOptions & TableStyleOptions;
+export type TableOptions = WidgetOptions & TableStyleOptions & {
+    head?: ComponentContent|ComponentContent[];
+    body?: ComponentContent|ComponentContent[];
+    foot?: ComponentContent|ComponentContent[];
+};
 
 /**
  * Table object
@@ -79,6 +84,18 @@ export class Table extends Widget {
 
         this._thead = jQuery<HTMLTableSectionElement>('<thead />').appendTo(this._element);
         this._tbody = jQuery<HTMLTableSectionElement>('<tbody />').appendTo(this._element);
+
+        if (options.head !== undefined) {
+            Component.appendContentTo(this._thead, options.head);
+        }
+
+        if (options.body !== undefined) {
+            Component.appendContentTo(this._tbody, options.body);
+        }
+
+        if (options.foot !== undefined) {
+            Component.appendContentTo(this.getFoot(), options.foot);
+        }
     }
 
     /**

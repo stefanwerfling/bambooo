@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Card = exports.CardShape = exports.CardLine = exports.CardType = exports.CardBodyType = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * CardBodyType
@@ -117,6 +118,18 @@ class Card extends Widget_1.Widget {
         this.hideLoading();
         if (options.title !== undefined) {
             this.setTitle(options.title);
+        }
+        if (options.tools !== undefined) {
+            Component_1.Component.appendContentTo(this._tools, options.tools);
+        }
+        if (options.header !== undefined) {
+            Component_1.Component.appendContentTo(this._header, options.header);
+        }
+        if (options.body !== undefined) {
+            Component_1.Component.appendContentTo(this._body, options.body);
+        }
+        if (options.footer !== undefined) {
+            Component_1.Component.appendContentTo(this.getFooterElement(), options.footer);
         }
     }
     /**

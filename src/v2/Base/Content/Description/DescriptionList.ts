@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 import {DescriptionListEntry, DescriptionListEntryType} from './DescriptionListEntry';
 
@@ -10,10 +11,20 @@ export enum DescriptionListType {
 }
 
 /**
+ * An entry definition for the DescriptionList constructor
+ */
+export type DescriptionListEntryDefinition = {
+    label?: string|JQuery;
+    type?: DescriptionListEntryType;
+    content?: ComponentContent|ComponentContent[];
+};
+
+/**
  * DescriptionList options
  */
 export type DescriptionListOptions = WidgetOptions & {
     type?: DescriptionListType;
+    entries?: DescriptionListEntryDefinition[];
 };
 
 /**
@@ -47,6 +58,20 @@ export class DescriptionList extends Widget {
 
         if (this._type === DescriptionListType.horizontal) {
             this._element.addClass('row');
+        }
+
+        if (options.entries) {
+            for (const def of options.entries) {
+                const entry = this.createEntry(def.type ?? DescriptionListEntryType.none);
+
+                if (def.label !== undefined) {
+                    entry.setLabel(def.label);
+                }
+
+                if (def.content !== undefined) {
+                    Component.appendContentTo(entry.getElement(), def.content);
+                }
+            }
         }
     }
 

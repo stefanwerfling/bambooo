@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Table = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * Table object
@@ -52,6 +53,15 @@ class Table extends Widget_1.Widget {
         }
         this._thead = jQuery('<thead />').appendTo(this._element);
         this._tbody = jQuery('<tbody />').appendTo(this._element);
+        if (options.head !== undefined) {
+            Component_1.Component.appendContentTo(this._thead, options.head);
+        }
+        if (options.body !== undefined) {
+            Component_1.Component.appendContentTo(this._tbody, options.body);
+        }
+        if (options.foot !== undefined) {
+            Component_1.Component.appendContentTo(this.getFoot(), options.foot);
+        }
     }
     /**
      * Toggle a class based on a boolean

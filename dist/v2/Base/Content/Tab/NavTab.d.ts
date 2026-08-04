@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 import Event = JQuery.Event;
 /**
@@ -17,10 +18,19 @@ export type NavTabOnLoad = (event: Event, ui: {
     panel: JQuery;
 }) => void;
 /**
+ * A tab definition for the NavTab constructor
+ */
+export type NavTabDefinition = {
+    title: string | JQuery;
+    id?: string;
+    content?: ComponentContent | ComponentContent[];
+};
+/**
  * NavTab options
  */
 export type NavTabOptions = WidgetOptions & {
     navId?: string;
+    tabs?: NavTabDefinition[];
 };
 /**
  * NavTab object

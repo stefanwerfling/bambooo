@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * Table style options
@@ -11,7 +12,11 @@ export type TableStyleOptions = {
 /**
  * Table options
  */
-export type TableOptions = WidgetOptions & TableStyleOptions;
+export type TableOptions = WidgetOptions & TableStyleOptions & {
+    head?: ComponentContent | ComponentContent[];
+    body?: ComponentContent | ComponentContent[];
+    foot?: ComponentContent | ComponentContent[];
+};
 /**
  * Table object
  */

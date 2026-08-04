@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DescriptionList = exports.DescriptionListType = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 const DescriptionListEntry_1 = require("./DescriptionListEntry");
 /**
@@ -35,6 +36,17 @@ class DescriptionList extends Widget_1.Widget {
         this._type = options.type ?? DescriptionListType.none;
         if (this._type === DescriptionListType.horizontal) {
             this._element.addClass('row');
+        }
+        if (options.entries) {
+            for (const def of options.entries) {
+                const entry = this.createEntry(def.type ?? DescriptionListEntry_1.DescriptionListEntryType.none);
+                if (def.label !== undefined) {
+                    entry.setLabel(def.label);
+                }
+                if (def.content !== undefined) {
+                    Component_1.Component.appendContentTo(entry.getElement(), def.content);
+                }
+            }
         }
     }
     /**

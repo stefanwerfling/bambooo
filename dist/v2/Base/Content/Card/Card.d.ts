@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * CardBodyType
@@ -42,6 +43,10 @@ export type CardOptions = WidgetOptions & {
     cardLine?: CardLine;
     cardShape?: CardShape;
     title?: string | JQuery;
+    tools?: ComponentContent | ComponentContent[];
+    header?: ComponentContent | ComponentContent[];
+    body?: ComponentContent | ComponentContent[];
+    footer?: ComponentContent | ComponentContent[];
 };
 /**
  * Card object

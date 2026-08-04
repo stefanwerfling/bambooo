@@ -129,53 +129,45 @@ const demoForm = new Form({
 
 demoForm.appendTo('body');
 
-// Demo: v2 structure widgets (Batch 3) --------------------------------------------------------------------------------
+// Demo: v2 structure widgets (Batch 3) — declarative, fully nested constructors -------------------------------------
 
-const card = new Card({
+const usersCard = new Card({
     title: 'Users',
     cardType: CardType.primary,
-    bodyType: CardBodyType.none
+    bodyType: CardBodyType.none,
+    body: [
+        new Table({
+            striped: true,
+            head: new Tr({
+                children: [
+                    new Th({value: 'Name'}),
+                    new Th({value: 'Role'})
+                ]
+            }),
+            body: [
+                new Tr({children: [new Td({value: 'Alice'}), new Td({value: 'Administrator'})]}),
+                new Tr({children: [new Td({value: 'Bob'}), new Td({value: 'User'})]})
+            ]
+        }),
+        new Progressbar({
+            color: ProgressbarColor.blue,
+            percent: 70,
+            label: 'Loading'
+        }),
+        new DescriptionList({
+            type: DescriptionListType.horizontal,
+            entries: [
+                {label: 'Status', type: DescriptionListEntryType.col_4_8, content: 'Active'},
+                {label: 'Plan', type: DescriptionListEntryType.col_4_8, content: 'Pro'}
+            ]
+        }),
+        new NavTab({
+            tabs: [
+                {title: 'Tab A', content: 'Content A'},
+                {title: 'Tab B', content: 'Content B'}
+            ]
+        })
+    ]
 });
 
-// Table with a header row and two data rows
-const table = new Table({striped: true});
-
-new Tr({
-    children: [
-        new Th({value: 'Name'}),
-        new Th({value: 'Role'})
-    ]
-}).appendTo(table.getThead());
-
-for (const user of [{name: 'Alice', role: 'Administrator'}, {name: 'Bob', role: 'User'}]) {
-    new Tr({
-        children: [
-            new Td({value: user.name}),
-            new Td({value: user.role})
-        ]
-    }).appendTo(table.getTbody());
-}
-
-table.appendTo(card.getBodyElement());
-
-// Progressbar
-new Progressbar({
-    color: ProgressbarColor.blue,
-    percent: 70,
-    label: 'Loading'
-}).appendTo(card.getBodyElement());
-
-// Description list
-const descriptionList = new DescriptionList({type: DescriptionListType.horizontal});
-const statusEntry = descriptionList.createEntry(DescriptionListEntryType.col_4_8);
-statusEntry.setLabel('Status');
-statusEntry.getElement().append('Active');
-descriptionList.appendTo(card.getBodyElement());
-
-// Nav tabs
-const navTab = new NavTab();
-navTab.addTab('Tab A').body.append('Content A');
-navTab.addTab('Tab B').body.append('Content B');
-navTab.appendTo(card.getBodyElement());
-
-card.appendTo('body');
+usersCard.appendTo('body');

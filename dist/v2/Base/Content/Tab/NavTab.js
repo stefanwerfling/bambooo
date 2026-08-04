@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.NavTab = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * NavTab object
@@ -38,6 +39,14 @@ class NavTab extends Widget_1.Widget {
         const aId = options.navId ?? this._uniqId();
         this._nav = jQuery(`<ul class="nav nav-tabs" id="${aId}" role="tablist" />`).appendTo(this._element);
         this._body = jQuery(`<div class="tab-content" id="${aId}-tabContent" />`).appendTo(this._element);
+        if (options.tabs) {
+            for (const def of options.tabs) {
+                const tab = this.addTab(def.title, def.id);
+                if (def.content !== undefined) {
+                    Component_1.Component.appendContentTo(tab.body, def.content);
+                }
+            }
+        }
     }
     /**
      * addTab

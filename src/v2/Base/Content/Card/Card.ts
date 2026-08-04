@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -47,6 +48,10 @@ export type CardOptions = WidgetOptions & {
     cardLine?: CardLine;
     cardShape?: CardShape;
     title?: string|JQuery;
+    tools?: ComponentContent|ComponentContent[];
+    header?: ComponentContent|ComponentContent[];
+    body?: ComponentContent|ComponentContent[];
+    footer?: ComponentContent|ComponentContent[];
 };
 
 /**
@@ -147,6 +152,22 @@ export class Card extends Widget {
 
         if (options.title !== undefined) {
             this.setTitle(options.title);
+        }
+
+        if (options.tools !== undefined) {
+            Component.appendContentTo(this._tools, options.tools);
+        }
+
+        if (options.header !== undefined) {
+            Component.appendContentTo(this._header, options.header);
+        }
+
+        if (options.body !== undefined) {
+            Component.appendContentTo(this._body, options.body);
+        }
+
+        if (options.footer !== undefined) {
+            Component.appendContentTo(this.getFooterElement(), options.footer);
         }
     }
 
