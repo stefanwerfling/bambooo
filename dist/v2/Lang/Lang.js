@@ -44,14 +44,24 @@ class Lang {
      * @param {string} lang
      */
     static setStoreLangSelect(lang) {
-        localStorage.setItem('k_lang', lang);
+        try {
+            localStorage.setItem('k_lang', lang);
+        }
+        catch (e) {
+            // localStorage may be unavailable (private mode, blocked origin) — ignore.
+        }
     }
     /**
      * Return the current selected lang
      * @returns {string|null}
      */
     static getStoreLangSelect() {
-        return localStorage.getItem('k_lang');
+        try {
+            return localStorage.getItem('k_lang');
+        }
+        catch (e) {
+            return null;
+        }
     }
     /**
      * Add a lang define

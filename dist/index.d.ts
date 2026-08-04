@@ -206,7 +206,7 @@ export { NavbarLinkButtonFn as NavbarLinkButtonFn2, NavbarLinkButton as NavbarLi
 export { NavbarLinkFullsize as NavbarLinkFullsize2 } from './v2/Base/Navbar/NavbarLinkFullsize.js';
 export { ChangeLangClickFn as ChangeLangClickFn2, NavbarLinkLanguage as NavbarLinkLanguage2 } from './v2/Base/Navbar/NavbarLinkLanguage.js';
 export { SidebarLogoOptionTitle as SidebarLogoOptionTitle2, SidebarLogoOptionImage as SidebarLogoOptionImage2, SidebarLogoOptions as SidebarLogoOptions2, SidebarLogo as SidebarLogo2 } from './v2/Base/Sidebar/SidebarLogo.js';
-export { SidebarUserPanel as SidebarUserPanel2 } from './v2/Base/Sidebar/SidebarUserPanel.js';
+export { SidebarUserPanelClickFn as SidebarUserPanelClickFn2, SidebarUserPanelOptions as SidebarUserPanelOptions2, SidebarUserPanel as SidebarUserPanel2 } from './v2/Base/Sidebar/SidebarUserPanel.js';
 export { SidebarMenuOptions as SidebarMenuOptions2, SidebarMenu as SidebarMenu2 } from './v2/Base/Sidebar/SidebarMenu.js';
 export { SidebarMenuItemClickFn as SidebarMenuItemClickFn2, SidebarMenuItem as SidebarMenuItem2 } from './v2/Base/Sidebar/SidebarMenuItem.js';
 export { SidebarMenuItemBadge as SidebarMenuItemBadge2 } from './v2/Base/Sidebar/SidebarMenuItemBadge.js';

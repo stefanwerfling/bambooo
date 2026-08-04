@@ -10,6 +10,10 @@
 module.exports = {
     preset: 'ts-jest',
     testEnvironment: 'jsdom',
+    // Give jsdom a real origin so localStorage works (default about:blank throws).
+    testEnvironmentOptions: {
+        url: 'http://localhost/'
+    },
     rootDir: '.',
     roots: [
         '<rootDir>/test'

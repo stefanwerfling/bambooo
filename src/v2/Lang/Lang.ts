@@ -49,7 +49,11 @@ export class Lang {
      * @param {string} lang
      */
     public static setStoreLangSelect(lang: string): void {
-        localStorage.setItem('k_lang', lang);
+        try {
+            localStorage.setItem('k_lang', lang);
+        } catch (e) {
+            // localStorage may be unavailable (private mode, blocked origin) — ignore.
+        }
     }
 
     /**
@@ -57,7 +61,11 @@ export class Lang {
      * @returns {string|null}
      */
     public static getStoreLangSelect(): string|null {
-        return localStorage.getItem('k_lang');
+        try {
+            return localStorage.getItem('k_lang');
+        } catch (e) {
+            return null;
+        }
     }
 
     /**

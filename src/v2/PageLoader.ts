@@ -1,10 +1,14 @@
 import {IWrapper} from './Base/IWrapper.js';
-import {Wrapper, WrapperOptions} from './Base/Wrapper.js';
-import {BasePage} from './BasePage.js';
+import {NavbarLinkButton} from './Base/Navbar/NavbarLinkButton.js';
+import {NavbarLinkFullsize} from './Base/Navbar/NavbarLinkFullsize.js';
+import {ChangeLangClickFn, NavbarLinkLanguage} from './Base/Navbar/NavbarLinkLanguage.js';
+import {PageSideMenuEntry} from './Base/Sidebar/PageSideMenuEntry.js';
+import {SidebarMenuBuilder} from './Base/Sidebar/SidebarMenuBuilder.js';
+import {Wrapper} from './Base/Wrapper.js';
 import {IBasePage} from './IBasePage.js';
 import {IPageLoader} from './IPageLoader.js';
 import {ILang} from './Lang/ILang.js';
-import {HttpError} from './../Core/Net/Error/HttpError.js';
+import {Lang} from './Lang/Lang.js';
 
 /**
  * Page loader on event
@@ -22,13 +26,14 @@ export type PageLoaderOptions = {
         list: ILang[];
     };
     user?: {
-        onload: PageLoaderOnEvent;
-        onclickPage: typeof BasePage;
+        onload?: PageLoaderOnEvent;
     };
     navbar?: {
         fullsize?: boolean;
         logout?: PageLoaderOnEvent;
     };
+    menu?: PageSideMenuEntry<new () => IBasePage>[];
+    access?: (right?: string) => boolean|Promise<boolean>;
     wrapper?: IWrapper;
 };
 
@@ -40,12 +45,14 @@ export class PageLoader implements IPageLoader {
     /**
      * Instance of IPageLoader
      * @private
+     * @member {IPageLoader|null}
      */
-    private static _instance: IPageLoader | null = null;
+    private static _instance: IPageLoader|null = null;
 
     /**
-     * Return an instance from Pageloader
+     * Return an instance from the page loader
      * @param {PageLoaderOptions} opt
+     * @returns {IPageLoader}
      */
     public static getInstance(opt?: PageLoaderOptions): IPageLoader {
         if (PageLoader._instance === null) {
@@ -58,17 +65,34 @@ export class PageLoader implements IPageLoader {
     /**
      * Options
      * @protected
+     * @member {PageLoaderOptions}
      */
     protected _options: PageLoaderOptions;
 
     /**
      * Current loaded page object
      * @protected
+     * @member {IBasePage|null}
      */
-    protected _currentPage: IBasePage | null = null;
+    protected _currentPage: IBasePage|null = null;
+
+    /**
+     * Whether the navbar was already built
+     * @protected
+     * @member {boolean}
+     */
+    protected _navbarBuilt: boolean = false;
+
+    /**
+     * Whether the user was already loaded
+     * @protected
+     * @member {boolean}
+     */
+    protected _userLoaded: boolean = false;
 
     /**
      * Page loader constructor
+     * @param {PageLoaderOptions} opt
      */
     private constructor(opt?: PageLoaderOptions) {
         if (opt) {
@@ -81,6 +105,10 @@ export class PageLoader implements IPageLoader {
 
         if (!this._options.wrapper) {
             this._options.wrapper = new Wrapper();
+        }
+
+        if (this._options.lang) {
+            Lang.init(this._options.lang.list);
         }
     }
 
@@ -96,49 +124,142 @@ export class PageLoader implements IPageLoader {
         return this._options.wrapper;
     }
 
-    protected async _loadUser(page: IBasePage): Promise<void> {
+    /**
+     * Build the navbar (language dropdown, fullscreen toggle, logout). Runs once.
+     * @protected
+     * @returns {Promise<void>}
+     */
+    protected async _loadNavBar(): Promise<void> {
+        if (this._navbarBuilt) {
+            return;
+        }
 
-    }
-
-    protected async _loadNavBar(page: IBasePage): Promise<void> {
         const navbar = this.getWrapper().getNavbar();
 
-        if (navbar) {
-            const rightNavbar = navbar.getRightNavbar();
-
-            if (this._options.lang) {
-
-            }
+        if (!navbar) {
+            return;
         }
+
+        const right = navbar.getRightNavbar();
+
+        if (this._options.lang) {
+            const langLink = new NavbarLinkLanguage(right);
+
+            const changeLang: ChangeLangClickFn = (lang): void => {
+                Lang.setStoreLangSelect(lang.getCountryCode());
+                Lang.i().setCurrentLang(lang);
+                Lang.i().lAll();
+            };
+
+            for (const lang of this._options.lang.list) {
+                langLink.addLang(lang, changeLang);
+            }
+
+            const selected = Lang.getStoreLangSelect() ?? this._options.lang.default;
+            langLink.setActiv(selected, false);
+        }
+
+        if (this._options.navbar?.fullsize) {
+            // eslint-disable-next-line no-new
+            new NavbarLinkFullsize(right);
+        }
+
+        const logout = this._options.navbar?.logout;
+
+        if (logout) {
+            // eslint-disable-next-line no-new
+            new NavbarLinkButton(right, 'fa-sign-out-alt', (): void => {
+                logout(this);
+            });
+        }
+
+        this._navbarBuilt = true;
     }
 
+    /**
+     * Load the user (delegated to the injected user.onload callback). Runs once.
+     * @protected
+     * @returns {Promise<void>}
+     */
+    protected async _loadUser(): Promise<void> {
+        if (this._userLoaded) {
+            return;
+        }
+
+        if (this._options.user?.onload) {
+            this._options.user.onload(this);
+        }
+
+        this._userLoaded = true;
+    }
+
+    /**
+     * (Re)build the sidebar menu from the declarative menu list, marking the
+     * current page active.
+     * @param {IBasePage} page
+     * @protected
+     * @returns {Promise<void>}
+     */
+    protected async _loadSidemenu(page: IBasePage): Promise<void> {
+        const mainSidebar = this.getWrapper().getMainSidebar();
+
+        if (!mainSidebar) {
+            return;
+        }
+
+        const menu = mainSidebar.getSidebar().getMenu();
+
+        if (!menu) {
+            return;
+        }
+
+        menu.clear();
+
+        await SidebarMenuBuilder.build(menu, this._options.menu ?? [], {
+            access: this._options.access,
+            onNavigate: (entry): void => {
+                if (entry.ref) {
+                    this.load(new entry.ref()).then();
+                }
+            },
+            activeName: page.getName()
+        });
+    }
+
+    /**
+     * Load a page
+     * @param {IBasePage} page
+     * @returns {Promise<boolean>}
+     */
     public async load(page: IBasePage): Promise<boolean> {
         const preloader = this.getWrapper().getPreloader();
 
-        if (preloader) {
-            if (this._options.logo) {
-                preloader.setImage(this._options.logo, this._options.title);
-            }
-        }
-
-        const sidebar = this.getWrapper().getMainSidebar();
-
-        if (sidebar) {
-            sidebar.getLogo();
+        if (preloader && this._options.logo) {
+            preloader.setImage(this._options.logo, this._options.title);
         }
 
         try {
-            let error: Error|HttpError|null = null;
-
             if (this._currentPage) {
                 await this._currentPage.unloadContent();
             }
 
             page.setPageLoader(this);
-            await this._loadNavBar(page);
 
+            await this._loadNavBar();
+            await this._loadUser();
+            await this._loadSidemenu(page);
+
+            await page.loadContent();
+
+            if (preloader) {
+                preloader.readyLoad();
+            }
+
+            this._currentPage = page;
+
+            Lang.i().lAll();
         } catch (e) {
-
+            console.error(e);
         }
 
         return true;

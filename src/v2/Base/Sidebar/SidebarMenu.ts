@@ -68,6 +68,14 @@ export class SidebarMenu extends Widget {
     }
 
     /**
+     * Clear all menu items
+     */
+    public clear(): void {
+        this._ulElement.empty();
+        this._items = [];
+    }
+
+    /**
      * Get menu item by name
      * @param {string} name
      * @returns {SidebarMenuItem|null}

@@ -43,7 +43,7 @@ class Wrapper extends Widget_1.Widget {
         }
         childrens = [preloader, navbar, mainsidebar, ...childrens];
         options.children = childrens;
-        super(opt);
+        super(options);
     }
     /**
      * Return a preloader

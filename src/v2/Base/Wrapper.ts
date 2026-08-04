@@ -67,7 +67,7 @@ export class Wrapper extends Widget implements IWrapper {
 
         options.children = childrens;
 
-        super(opt);
+        super(options);
     }
 
     /**

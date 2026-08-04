@@ -41,6 +41,10 @@ export declare class SidebarMenu extends Widget {
      */
     addMenuItem(menuItem: SidebarMenuItem): void;
     /**
+     * Clear all menu items
+     */
+    clear(): void;
+    /**
      * Get menu item by name
      * @param {string} name
      * @returns {SidebarMenuItem|null}

@@ -53,6 +53,13 @@ class SidebarMenu extends Widget_1.Widget {
         this._items.push(menuItem);
     }
     /**
+     * Clear all menu items
+     */
+    clear() {
+        this._ulElement.empty();
+        this._items = [];
+    }
+    /**
      * Get menu item by name
      * @param {string} name
      * @returns {SidebarMenuItem|null}
