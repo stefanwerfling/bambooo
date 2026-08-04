@@ -21,7 +21,7 @@ export type NavTabOnLoad = (event: Event, ui: {
  * A tab definition for the NavTab constructor
  */
 export type NavTabDefinition = {
-    title: string | JQuery;
+    title: ComponentContent;
     id?: string;
     content?: ComponentContent | ComponentContent[];
 };
@@ -65,7 +65,7 @@ export declare class NavTab extends Widget {
      * @param {string} id
      * @returns {NavTabElements}
      */
-    addTab(title: string | JQuery, id?: string): NavTabElements;
+    addTab(title: ComponentContent, id?: string): NavTabElements;
     /**
      * setTabSelect
      * @param {number} index

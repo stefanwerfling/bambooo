@@ -1,3 +1,5 @@
+import {Card} from '../../../src/v2/Base/Content/Card/Card';
+import {FormGroup} from '../../../src/v2/Base/Content/Form/FormGroup';
 import {ILang} from '../../../src/v2/Lang/ILang';
 import {Lang} from '../../../src/v2/Lang/Lang';
 import {LangText} from '../../../src/v2/Lang/LangText';
@@ -96,6 +98,18 @@ describe('LangText', (): void => {
         LangText.addLangText(target, 'plain');
         expect(target.text()).toBe('plain');
         expect(target.find('span[lang="1"]').length).toBe(0);
+    });
+
+    test('works as a widget label/title (setter accepts a LangText)', (): void => {
+        const group = new FormGroup({label: new LangText({text: 'Name'})});
+
+        expect(group.getLabelElement().find('span[lang="1"]').length).toBe(1);
+        expect(group.getLabelElement().text()).toBe('Name');
+
+        const card = new Card({title: new LangText({text: 'Users'})});
+
+        expect(card.getTitleElement().find('span[lang="1"]').length).toBe(1);
+        expect(card.getTitleElement().text()).toBe('Users');
     });
 
 });

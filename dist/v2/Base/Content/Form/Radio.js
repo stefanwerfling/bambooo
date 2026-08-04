@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Radio = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * Radio object
@@ -55,7 +56,7 @@ class Radio extends Widget_1.Widget {
      * @param {string|JQuery} label
      */
     setLabel(label) {
-        this._getLabel().empty().append(label);
+        Component_1.Component.appendContentTo(this._getLabel().empty(), label);
     }
     /**
      * getLabelElement

@@ -47,7 +47,7 @@ export type CardOptions = WidgetOptions & {
     cardType?: CardType;
     cardLine?: CardLine;
     cardShape?: CardShape;
-    title?: string|JQuery;
+    title?: ComponentContent;
     tools?: ComponentContent|ComponentContent[];
     header?: ComponentContent|ComponentContent[];
     body?: ComponentContent|ComponentContent[];
@@ -183,8 +183,8 @@ export class Card extends Widget {
      * setTitle
      * @param {string|JQuery} title
      */
-    public setTitle(title: string|JQuery): void {
-        this._title.empty().append(title);
+    public setTitle(title: ComponentContent): void {
+        Component.appendContentTo(this._title.empty(), title);
     }
 
     /**

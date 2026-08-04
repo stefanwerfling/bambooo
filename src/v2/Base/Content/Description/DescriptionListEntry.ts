@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -15,7 +16,7 @@ export enum DescriptionListEntryType {
 export type DescriptionListEntryOptions = WidgetOptions & {
     list: JQuery;
     type?: DescriptionListEntryType;
-    label?: string|JQuery;
+    label?: ComponentContent;
 };
 
 /**
@@ -74,8 +75,8 @@ export class DescriptionListEntry extends Widget {
      * Set the label
      * @param {string|JQuery} str
      */
-    public setLabel(str: string|JQuery): void {
-        this._label.empty().append(str);
+    public setLabel(str: ComponentContent): void {
+        Component.appendContentTo(this._label.empty(), str);
     }
 
 }

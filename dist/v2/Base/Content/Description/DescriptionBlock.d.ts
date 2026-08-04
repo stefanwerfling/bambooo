@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * DescriptionBlockBorder
@@ -14,8 +15,8 @@ export declare enum DescriptionBlockBorder {
  */
 export type DescriptionBlockOptions = WidgetOptions & {
     border?: DescriptionBlockBorder;
-    header?: string | JQuery;
-    text?: string | JQuery;
+    header?: ComponentContent;
+    text?: ComponentContent;
 };
 /**
  * DescriptionBlock object
@@ -42,12 +43,12 @@ export declare class DescriptionBlock extends Widget {
      * setHeader
      * @param {string|JQuery} str
      */
-    setHeader(str: string | JQuery): void;
+    setHeader(str: ComponentContent): void;
     /**
      * setText
      * @param {string|JQuery} str
      */
-    setText(str: string | JQuery): void;
+    setText(str: ComponentContent): void;
     /**
      * Get text element
      * @returns {JQuery<HTMLSpanElement>}

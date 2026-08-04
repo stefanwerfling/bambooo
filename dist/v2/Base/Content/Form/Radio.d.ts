@@ -1,4 +1,5 @@
 import { IReadOnly } from '../../../../Core/Interface/IReadOnly.js';
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * Radio options
@@ -6,7 +7,7 @@ import { Widget, WidgetOptions } from '../../Widget';
 export type RadioOptions = WidgetOptions & {
     radioName: string;
     radioValue: string;
-    label?: string | JQuery;
+    label?: ComponentContent;
     checked?: boolean;
 };
 /**
@@ -40,7 +41,7 @@ export declare class Radio extends Widget implements IReadOnly {
      * setLabel
      * @param {string|JQuery} label
      */
-    setLabel(label: string | JQuery): void;
+    setLabel(label: ComponentContent): void;
     /**
      * getLabelElement
      * @returns {JQuery<HTMLLabelElement>}

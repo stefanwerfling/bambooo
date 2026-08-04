@@ -7,6 +7,7 @@ exports.ModalDialog = exports.ModalDialogType = void 0;
 const mobile_detect_1 = __importDefault(require("mobile-detect"));
 const ButtonClass_1 = require("../Content/Button/ButtonClass");
 const ButtonDefault_1 = require("../Content/Button/ButtonDefault");
+const Component_1 = require("../Component");
 const Widget_1 = require("../Widget");
 /**
  * ModalDialogType
@@ -193,7 +194,7 @@ class ModalDialog extends Widget_1.Widget {
      * @param {string|JQuery} title
      */
     setTitle(title) {
-        this._header_title.empty().append(title);
+        Component_1.Component.appendContentTo(this._header_title.empty(), title);
     }
     /**
      * Get body

@@ -66,7 +66,7 @@ class NavTab extends Widget_1.Widget {
         const li = jQuery('<li class="nav-item" />').appendTo(this._nav);
         // Bootstrap 5 (AdminLTE 4) uses the `data-bs-*` attribute namespace.
         const etitle = jQuery(`<a class="nav-link ${activ}" id="${aId}-tab" data-bs-toggle="pill" data-bs-target="#${aId}-content" href="#${aId}-content" role="tab" aria-controls="${aId}-content" aria-selected="true"></a>`).appendTo(li);
-        etitle.append(title);
+        Component_1.Component.appendContentTo(etitle, title);
         const body = jQuery(`<div class="tab-pane fade ${activ} ${show}" id="${aId}-content" role="tabpanel" aria-labelledby="${aId}-tab"/>`).appendTo(this._body);
         return {
             id: aId,

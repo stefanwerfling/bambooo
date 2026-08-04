@@ -1,4 +1,5 @@
 import { IReadOnly } from '../../../../Core/Interface/IReadOnly.js';
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * CheckBoxClickFn
@@ -8,7 +9,7 @@ export type CheckBoxClickFn = () => void;
  * CheckBox options
  */
 export type CheckBoxOptions = WidgetOptions & {
-    label?: string | JQuery;
+    label?: ComponentContent;
     checked?: boolean;
     click?: CheckBoxClickFn;
 };
@@ -37,7 +38,7 @@ export declare class CheckBox extends Widget implements IReadOnly {
      * setLabel
      * @param {string|JQuery} label
      */
-    setLabel(label: string | JQuery): void;
+    setLabel(label: ComponentContent): void;
     /**
      * setReadOnly
      * @param {boolean} readonly

@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * Progressbar Style
@@ -23,7 +24,7 @@ export declare enum ProgressbarColor {
 export type ProgressbarOptions = WidgetOptions & {
     style?: ProgressbarStyle;
     color?: ProgressbarColor;
-    label?: string | JQuery | null;
+    label?: ComponentContent | null;
     percent?: number;
 };
 /**
@@ -58,7 +59,7 @@ export declare class Progressbar extends Widget {
      * @param {string|JQuery} label
      * @protected
      */
-    protected _createLabel(label: string | JQuery): void;
+    protected _createLabel(label: ComponentContent): void;
     /**
      * Set percent
      * @param {number} percent

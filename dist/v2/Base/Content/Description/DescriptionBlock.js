@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DescriptionBlock = exports.DescriptionBlockBorder = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * DescriptionBlockBorder
@@ -66,14 +67,14 @@ class DescriptionBlock extends Widget_1.Widget {
      * @param {string|JQuery} str
      */
     setHeader(str) {
-        this._h5.empty().append(str);
+        Component_1.Component.appendContentTo(this._h5.empty(), str);
     }
     /**
      * setText
      * @param {string|JQuery} str
      */
     setText(str) {
-        this._span.empty().append(str);
+        Component_1.Component.appendContentTo(this._span.empty(), str);
     }
     /**
      * Get text element

@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -26,7 +27,7 @@ export enum ProgressbarColor {
 export type ProgressbarOptions = WidgetOptions & {
     style?: ProgressbarStyle;
     color?: ProgressbarColor;
-    label?: string|JQuery|null;
+    label?: ComponentContent|null;
     percent?: number;
 };
 
@@ -96,12 +97,12 @@ export class Progressbar extends Widget {
      * @param {string|JQuery} label
      * @protected
      */
-    protected _createLabel(label: string|JQuery): void {
+    protected _createLabel(label: ComponentContent): void {
         this._labelPercent = jQuery<HTMLElement>('<small>').appendTo(this._element);
         this._labelPercent.append('0%');
 
         this._label = jQuery<HTMLElement>('<small>').appendTo(this._element);
-        this._label.append(label);
+        Component.appendContentTo(this._label, label);
     }
 
     /**

@@ -1,4 +1,5 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -10,7 +11,7 @@ export type SwitchChangeFn = (value: boolean) => void;
  * Switch options
  */
 export type SwitchOptions = WidgetOptions & {
-    label?: string|JQuery;
+    label?: ComponentContent;
     change?: SwitchChangeFn;
 };
 
@@ -74,8 +75,8 @@ export class Switch extends Widget implements IReadOnly {
      * setLabel
      * @param {string|JQuery} label
      */
-    public setLabel(label: string|JQuery): void {
-        this._label.empty().append(label);
+    public setLabel(label: ComponentContent): void {
+        Component.appendContentTo(this._label.empty(), label);
     }
 
     /**

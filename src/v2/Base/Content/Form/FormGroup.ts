@@ -1,10 +1,11 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
  * FormGroup options
  */
 export type FormGroupOptions = WidgetOptions & {
-    label?: string|JQuery;
+    label?: ComponentContent;
 };
 
 /**
@@ -66,8 +67,8 @@ export class FormGroup extends Widget {
      * setLabel
      * @param {string|JQuery} label
      */
-    public setLabel(label: string|JQuery): void {
-        this._getLabel().empty().append(label);
+    public setLabel(label: ComponentContent): void {
+        Component.appendContentTo(this._getLabel().empty(), label);
     }
 
     /**

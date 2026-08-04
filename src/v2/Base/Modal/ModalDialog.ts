@@ -2,7 +2,7 @@ import MobileDetect from 'mobile-detect';
 import {IReadOnly} from '../../../Core/Interface/IReadOnly.js';
 import {ButtonClass} from '../Content/Button/ButtonClass';
 import {ButtonDefault} from '../Content/Button/ButtonDefault';
-import {Component} from '../Component';
+import {Component, ComponentContent} from '../Component';
 import {Widget, WidgetOptions} from '../Widget';
 
 /**
@@ -34,7 +34,7 @@ type BsModalInstance = {
 export type ModalDialogOptions = WidgetOptions & {
     modalType?: ModalDialogType;
     backdrop?: boolean;
-    title?: string|JQuery;
+    title?: ComponentContent;
     target?: Component|JQuery|string;
 };
 
@@ -252,8 +252,8 @@ export class ModalDialog extends Widget implements IReadOnly {
      * Set title
      * @param {string|JQuery} title
      */
-    public setTitle(title: string|JQuery): void {
-        this._header_title.empty().append(title);
+    public setTitle(title: ComponentContent): void {
+        Component.appendContentTo(this._header_title.empty(), title);
     }
 
     /**

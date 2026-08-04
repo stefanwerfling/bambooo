@@ -24,7 +24,7 @@ export type NavTabOnLoad = (event: Event, ui: {
  * A tab definition for the NavTab constructor
  */
 export type NavTabDefinition = {
-    title: string|JQuery;
+    title: ComponentContent;
     id?: string;
     content?: ComponentContent|ComponentContent[];
 };
@@ -100,7 +100,7 @@ export class NavTab extends Widget {
      * @param {string} id
      * @returns {NavTabElements}
      */
-    public addTab(title: string|JQuery, id?: string): NavTabElements {
+    public addTab(title: ComponentContent, id?: string): NavTabElements {
         let activ = '';
         let show = '';
 
@@ -117,7 +117,7 @@ export class NavTab extends Widget {
         // Bootstrap 5 (AdminLTE 4) uses the `data-bs-*` attribute namespace.
         const etitle = jQuery<HTMLAnchorElement>(`<a class="nav-link ${activ}" id="${aId}-tab" data-bs-toggle="pill" data-bs-target="#${aId}-content" href="#${aId}-content" role="tab" aria-controls="${aId}-content" aria-selected="true"></a>`).appendTo(li);
 
-        etitle.append(title);
+        Component.appendContentTo(etitle, title);
 
         const body = jQuery<HTMLDivElement>(`<div class="tab-pane fade ${activ} ${show}" id="${aId}-content" role="tabpanel" aria-labelledby="${aId}-tab"/>`).appendTo(this._body);
 

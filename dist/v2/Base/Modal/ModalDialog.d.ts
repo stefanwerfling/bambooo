@@ -1,6 +1,6 @@
 import { IReadOnly } from '../../../Core/Interface/IReadOnly.js';
 import { ButtonDefault } from '../Content/Button/ButtonDefault';
-import { Component } from '../Component';
+import { Component, ComponentContent } from '../Component';
 import { Widget, WidgetOptions } from '../Widget';
 /**
  * ModalDialogType
@@ -28,7 +28,7 @@ type BsModalInstance = {
 export type ModalDialogOptions = WidgetOptions & {
     modalType?: ModalDialogType;
     backdrop?: boolean;
-    title?: string | JQuery;
+    title?: ComponentContent;
     target?: Component | JQuery | string;
 };
 /**
@@ -134,7 +134,7 @@ export declare class ModalDialog extends Widget implements IReadOnly {
      * Set title
      * @param {string|JQuery} title
      */
-    setTitle(title: string | JQuery): void;
+    setTitle(title: ComponentContent): void;
     /**
      * Get body
      * @returns {JQuery<HTMLDivElement>}

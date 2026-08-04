@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DescriptionListEntry = exports.DescriptionListEntryType = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * Description list entry type
@@ -57,7 +58,7 @@ class DescriptionListEntry extends Widget_1.Widget {
      * @param {string|JQuery} str
      */
     setLabel(str) {
-        this._label.empty().append(str);
+        Component_1.Component.appendContentTo(this._label.empty(), str);
     }
 }
 exports.DescriptionListEntry = DescriptionListEntry;

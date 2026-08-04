@@ -144,7 +144,7 @@ class Card extends Widget_1.Widget {
      * @param {string|JQuery} title
      */
     setTitle(title) {
-        this._title.empty().append(title);
+        Component_1.Component.appendContentTo(this._title.empty(), title);
     }
     /**
      * getHeaderElement
