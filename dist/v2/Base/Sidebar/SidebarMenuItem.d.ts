@@ -1,0 +1,99 @@
+import { ComponentContent } from '../Component';
+import { SidebarMenu } from './SidebarMenu';
+import { SidebarMenuTree } from './SidebarMenuTree';
+/**
+ * Type sidebar menu item click fn
+ */
+export type SidebarMenuItemClickFn = (event: JQuery.ClickEvent) => void;
+/**
+ * SidebarMenuItem
+ */
+export declare class SidebarMenuItem {
+    /**
+     * li element
+     * @private
+     * @member {JQuery}
+     */
+    private readonly _liElement;
+    /**
+     * a element
+     * @private
+     * @member {JQuery}
+     */
+    private readonly _aElement;
+    /**
+     * i element
+     * @private
+     * @member {JQuery}
+     */
+    private readonly _iElement;
+    /**
+     * p element
+     * @private
+     * @member {JQuery}
+     */
+    private readonly _pElement;
+    /**
+     * Name
+     * @private
+     * @member {string}
+     */
+    private _name;
+    /**
+     * Icon class
+     * @private
+     * @member {string}
+     */
+    private _iconClass;
+    /**
+     * Constructor
+     * @param {SidebarMenu|SidebarMenuTree} sidebar
+     * @param {boolean} isSubItem
+     */
+    constructor(sidebar: SidebarMenu | SidebarMenuTree, isSubItem?: boolean);
+    /**
+     * setSymbolColor
+     * @param {string} acolor
+     */
+    setSymbolColor(acolor: string): void;
+    /**
+     * setActiv
+     * @param {boolean} activ
+     */
+    setActiv(activ: boolean): void;
+    /**
+     * setIconClass
+     * @param {string} iconClass
+     */
+    setIconClass(iconClass: string): void;
+    /**
+     * setTitle
+     * @param {ComponentContent} title
+     */
+    setTitle(title: ComponentContent): void;
+    /**
+     * setClick
+     * @param {SidebarMenuItemClickFn} onClickFn
+     */
+    setClick(onClickFn: SidebarMenuItemClickFn): void;
+    /**
+     * getLiElement
+     * @returns {JQuery}
+     */
+    getLiElement(): JQuery;
+    /**
+     * getPElement
+     * @returns {JQuery}
+     */
+    getPElement(): JQuery;
+    /**
+     * setName
+     * @param {string} name
+     */
+    setName(name: string): void;
+    /**
+     * getName
+     * @returns {string}
+     */
+    getName(): string;
+}

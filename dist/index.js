@@ -6,7 +6,7 @@ exports.SortOrder = exports.Progressbar = exports.ProgressbarColor = exports.Pro
 exports.Badge2 = exports.BadgeType2 = exports.Widget2 = exports.Component2 = exports.UtilRedirect = exports.UtilNumber = exports.UtilShorname = exports.UtilDownload = exports.UtilAvatarGenerator = exports.UtilColor = exports.SearchWidget = exports.CollectionCardWidget = exports.CollectionWidget = exports.CollectionWidgetOnUpdateEvent = exports.Beep = exports.SidebarUserPanel = exports.SidebarMenuTree = exports.SidebarMenuItemBadge = exports.SidebarMenuItem = exports.SidebarMenu = exports.SidebarLogo = exports.Sidebar = exports.RightNavbar = exports.NavbarLinkLanguage = exports.NavbarLinkFullsize = exports.NavbarLinkButton = exports.LeftNavbarPushmenu = exports.LeftNavbarLink = exports.LeftNavbar = exports.ModalDialogType = exports.ModalDialog = exports.Lang = exports.LangText2 = exports.LangText = exports.TooltipInfo = exports.Tooltip = exports.TextAlignment = exports.Text = exports.StrongText = exports.PTextType = exports.PText = exports.HeadText = exports.TableWrapper = exports.Tr = exports.Th = exports.Td = exports.Table = exports.NavTab = exports.StepperLinear = exports.SortingColumn = void 0;
 exports.CardShape2 = exports.CardLine2 = exports.CardType2 = exports.CardBodyType2 = exports.FileUpload2 = exports.Summernote2 = exports.Multiple2 = exports.ButtonMenu2 = exports.ButtonMenuPosition2 = exports.SwitchTimer2 = exports.RadioInput2 = exports.FormGroupButton2 = exports.BlockButton2 = exports.BlockButtonType2 = exports.Radio2 = exports.CheckBox2 = exports.Switch2 = exports.Textarea2 = exports.Select2 = exports.Input2 = exports.InputType2 = exports.FormRow2 = exports.FormRowColType2 = exports.FormGroup2 = exports.Form2 = exports.ButtonDefault2 = exports.ButtonDefaultPosition2 = exports.ButtonDefaultType2 = exports.Button2 = exports.ButtonShape2 = exports.ButtonType2 = exports.ButtonClass2 = exports.StrongText2 = exports.PText2 = exports.PTextType2 = exports.HeadText2 = exports.Text2 = exports.TextAlignment2 = exports.ImageCoin2 = exports.Image2 = exports.ImageType2 = exports.ImageArt2 = exports.Icon2 = exports.IconFa2 = exports.Circle2 = exports.CircleColor2 = exports.Caret2 = exports.CaretType2 = exports.Callout2 = exports.CalloutType2 = void 0;
 exports.LangText2V2 = exports.LangTextV2 = exports.Lang2 = exports.SearchWidget2 = exports.CollectionCardWidget2 = exports.CollectionWidget2 = exports.CollectionWidgetOnUpdateEvent2 = exports.DialogError2 = exports.DialogInfo2 = exports.DialogConfirm2 = exports.ButtonShowMore2 = exports.ModalDialog2 = exports.ModalDialogType2 = exports.LineChartInteractiv2 = exports.SparkLine2 = exports.PieChart2 = exports.LineChart2 = exports.ButtonGroup2 = exports.ButtonBorderless2 = exports.TooltipInfo2 = exports.Tooltip2 = exports.SortingColumn2 = exports.SortOrder2 = exports.SmallBox2 = exports.SmallBoxBg2 = exports.InfoBox2 = exports.InfoBoxMb2 = exports.InfoBoxBg2 = exports.ArrowSimple2 = exports.ArrowSimpleDirection2 = exports.KanbanBoard2 = exports.KanbanCard2 = exports.KanbanEntryCard2 = exports.StepperLinear2 = exports.Progressbar2 = exports.ProgressbarColor2 = exports.ProgressbarStyle2 = exports.NavTab2 = exports.DescriptionBlock2 = exports.DescriptionBlockBorder2 = exports.DescriptionListEntry2 = exports.DescriptionListEntryType2 = exports.DescriptionList2 = exports.DescriptionListType2 = exports.TableWrapper2 = exports.Th2 = exports.Td2 = exports.Tr2 = exports.Table2 = exports.Card2 = void 0;
-exports.Beep2 = exports.UtilAvatarGenerator2 = exports.UtilDownload2 = exports.UtilRedirect2 = exports.UtilShorname2 = exports.UtilNumber2 = exports.UtilColor2 = void 0;
+exports.PageLoader2 = exports.BasePage2 = exports.Wrapper2 = exports.MainSidebar2 = exports.Sidebar2 = exports.SidebarMenuTree2 = exports.SidebarMenuItemBadge2 = exports.SidebarMenuItem2 = exports.SidebarMenu2 = exports.SidebarUserPanel2 = exports.SidebarLogo2 = exports.Navbar2 = exports.NavbarPosition2 = exports.NavbarPositionType2 = exports.Preloader2 = exports.Beep2 = exports.UtilAvatarGenerator2 = exports.UtilDownload2 = exports.UtilRedirect2 = exports.UtilShorname2 = exports.UtilNumber2 = exports.UtilColor2 = void 0;
 // ## Net --------------------------------------------------------------------------------------------------------------
 var HttpError_js_1 = require("./Core/Net/Error/HttpError.js");
 Object.defineProperty(exports, "HttpError", { enumerable: true, get: function () { return HttpError_js_1.HttpError; } });
@@ -513,3 +513,32 @@ Object.defineProperty(exports, "UtilAvatarGenerator2", { enumerable: true, get: 
 // ## Sound
 var Beep_js_2 = require("./v2/Base/Sound/Beep.js");
 Object.defineProperty(exports, "Beep2", { enumerable: true, get: function () { return Beep_js_2.Beep; } });
+var Preloader_js_2 = require("./v2/Base/Preloader.js");
+Object.defineProperty(exports, "Preloader2", { enumerable: true, get: function () { return Preloader_js_2.Preloader; } });
+var NavbarPosition_js_1 = require("./v2/Base/Navbar/NavbarPosition.js");
+Object.defineProperty(exports, "NavbarPositionType2", { enumerable: true, get: function () { return NavbarPosition_js_1.NavbarPositionType; } });
+Object.defineProperty(exports, "NavbarPosition2", { enumerable: true, get: function () { return NavbarPosition_js_1.NavbarPosition; } });
+var Navbar_js_2 = require("./v2/Base/Navbar/Navbar.js");
+Object.defineProperty(exports, "Navbar2", { enumerable: true, get: function () { return Navbar_js_2.Navbar; } });
+var SidebarLogo_js_2 = require("./v2/Base/Sidebar/SidebarLogo.js");
+Object.defineProperty(exports, "SidebarLogo2", { enumerable: true, get: function () { return SidebarLogo_js_2.SidebarLogo; } });
+var SidebarUserPanel_js_2 = require("./v2/Base/Sidebar/SidebarUserPanel.js");
+Object.defineProperty(exports, "SidebarUserPanel2", { enumerable: true, get: function () { return SidebarUserPanel_js_2.SidebarUserPanel; } });
+var SidebarMenu_js_2 = require("./v2/Base/Sidebar/SidebarMenu.js");
+Object.defineProperty(exports, "SidebarMenu2", { enumerable: true, get: function () { return SidebarMenu_js_2.SidebarMenu; } });
+var SidebarMenuItem_js_2 = require("./v2/Base/Sidebar/SidebarMenuItem.js");
+Object.defineProperty(exports, "SidebarMenuItem2", { enumerable: true, get: function () { return SidebarMenuItem_js_2.SidebarMenuItem; } });
+var SidebarMenuItemBadge_js_2 = require("./v2/Base/Sidebar/SidebarMenuItemBadge.js");
+Object.defineProperty(exports, "SidebarMenuItemBadge2", { enumerable: true, get: function () { return SidebarMenuItemBadge_js_2.SidebarMenuItemBadge; } });
+var SidebarMenuTree_js_2 = require("./v2/Base/Sidebar/SidebarMenuTree.js");
+Object.defineProperty(exports, "SidebarMenuTree2", { enumerable: true, get: function () { return SidebarMenuTree_js_2.SidebarMenuTree; } });
+var Sidebar_js_2 = require("./v2/Base/Sidebar/Sidebar.js");
+Object.defineProperty(exports, "Sidebar2", { enumerable: true, get: function () { return Sidebar_js_2.Sidebar; } });
+var MainSidebar_js_2 = require("./v2/Base/MainSidebar.js");
+Object.defineProperty(exports, "MainSidebar2", { enumerable: true, get: function () { return MainSidebar_js_2.MainSidebar; } });
+var Wrapper_js_2 = require("./v2/Base/Wrapper.js");
+Object.defineProperty(exports, "Wrapper2", { enumerable: true, get: function () { return Wrapper_js_2.Wrapper; } });
+var BasePage_js_1 = require("./v2/BasePage.js");
+Object.defineProperty(exports, "BasePage2", { enumerable: true, get: function () { return BasePage_js_1.BasePage; } });
+var PageLoader_js_1 = require("./v2/PageLoader.js");
+Object.defineProperty(exports, "PageLoader2", { enumerable: true, get: function () { return PageLoader_js_1.PageLoader; } });
