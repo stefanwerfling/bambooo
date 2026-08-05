@@ -146,6 +146,7 @@ export { ButtonMenuPosition as ButtonMenuPosition2, ButtonMenuOptions as ButtonM
 export { MultipleOptions as MultipleOptions2, Multiple as Multiple2 } from './v2/Base/Content/Form/Multiple.js';
 export { SummernoteOptions as SummernoteOptions2, Summernote as Summernote2 } from './v2/Base/Content/Form/Summernote.js';
 export { FileUploadOptions as FileUploadOptions2, FileUpload as FileUpload2 } from './v2/Base/Content/Form/FileUpload.js';
+export { InputGroupOptions as InputGroupOptions2, InputGroup as InputGroup2 } from './v2/Base/Content/Form/InputGroup.js';
 export { CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLine2, CardShape as CardShape2, CardOptions as CardOptions2, Card as Card2 } from './v2/Base/Content/Card/Card.js';
 export { EntityEditModalOptions as EntityEditModalOptions2, EntityEditModal as EntityEditModal2 } from './v2/Base/Content/Crud/EntityEditModal.js';
 export { CrudTableColumn as CrudTableColumn2, CrudTableRowAction as CrudTableRowAction2, CrudTableOptions as CrudTableOptions2, CrudTable as CrudTable2 } from './v2/Base/Content/Crud/CrudTable.js';
@@ -197,6 +198,7 @@ export { UtilShorname as UtilShorname2 } from './v2/Base/Utils/UtilShorname.js';
 export { UtilRedirect as UtilRedirect2 } from './v2/Base/Utils/UtilRedirect.js';
 export { UtilDownload as UtilDownload2 } from './v2/Base/Utils/UtilDownload.js';
 export { UtilAvatarGenerator as UtilAvatarGenerator2 } from './v2/Base/Utils/UtilAvatarGenerator.js';
+export { LocalStorageStoreValidateFn as LocalStorageStoreValidateFn2, LocalStorageStoreListener as LocalStorageStoreListener2, LocalStorageStore as LocalStorageStore2 } from './v2/Base/Utils/LocalStorageStore.js';
 export { BeepOptions as BeepOptions2, Beep as Beep2 } from './v2/Base/Sound/Beep.js';
 export { IWrapper as IWrapper2 } from './v2/Base/IWrapper.js';
 export { IPreloader as IPreloader2 } from './v2/Base/IPreloader.js';
