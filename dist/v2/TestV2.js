@@ -39,6 +39,8 @@ const ImageRegionSelectDialog_1 = require("./Base/Content/Image/ImageRegionSelec
 const PlaceholderInput_1 = require("./Base/Content/Placeholder/PlaceholderInput");
 const PlaceholderTextarea_1 = require("./Base/Content/Placeholder/PlaceholderTextarea");
 const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
+const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
+const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -447,3 +449,25 @@ new DropzoneUpload_1.DropzoneUpload({
         console.log('Uploaded:', files.length, 'file(s)');
     }
 }).appendTo(uploadRow);
+const imageFieldRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+new ImageSelect_1.ImageSelect({
+    imageUrl: (value) => `/files/${value}`,
+    entries: [
+        { name: 'front', description: 'Vorne' },
+        { name: 'back', description: 'Hinten' }
+    ],
+    onRequestImage: (_entry, accept) => {
+        const dialog = new ImageDialog_1.ImageDialog({
+            upload: {
+                url: '/upload',
+                validateResponse: (r) => typeof r === 'object' && r !== null && 'fileunid' in r
+            },
+            extractValue: (r) => r.fileunid,
+            onFinish: (value) => accept(value)
+        });
+        dialog.show();
+    },
+    onUploadFinish: (entry, value) => {
+        console.log('Image set:', entry.getName(), '=', value);
+    }
+}).appendTo(imageFieldRow);

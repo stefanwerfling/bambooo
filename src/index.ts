@@ -324,6 +324,9 @@ export {CameraCaptureFn as CameraCaptureFn2, CameraCaptureWidgetOptions as Camer
 
 // ## Content - Image (region selector)
 export {ImageRegion as ImageRegion2, ImageRegionSelectResult as ImageRegionSelectResult2, ImageRegionConfirmFn as ImageRegionConfirmFn2, ImageRegionSelectDialogOptions as ImageRegionSelectDialogOptions2, ImageRegionSelectDialog as ImageRegionSelectDialog2} from './v2/Base/Content/Image/ImageRegionSelectDialog.js';
+export {ImageSelectEntryDescription as ImageSelectEntryDescription2, ImageSelectEntry as ImageSelectEntry2} from './v2/Base/Content/Image/ImageSelectEntry.js';
+export {ImageSelectImageUrlFn as ImageSelectImageUrlFn2, ImageSelectRequestFn as ImageSelectRequestFn2, ImageSelectUploadFinishFn as ImageSelectUploadFinishFn2, ImageSelectDeleteFn as ImageSelectDeleteFn2, ImageSelectLabels as ImageSelectLabels2, ImageSelectOptions as ImageSelectOptions2, ImageSelect as ImageSelect2} from './v2/Base/Content/Image/ImageSelect.js';
+export {ImageDialogOnFinishFn as ImageDialogOnFinishFn2, ImageDialogExtractValueFn as ImageDialogExtractValueFn2, ImageDialogOptions as ImageDialogOptions2, ImageDialog as ImageDialog2} from './v2/Base/Content/Image/ImageDialog.js';
 
 // ## Content - Placeholder (template token editors)
 export {PlaceholderEntry as PlaceholderEntry2, PlaceholderGroup as PlaceholderGroup2, PlaceholderPickerOnPickFn as PlaceholderPickerOnPickFn2, PlaceholderPickerOnRemoveFn as PlaceholderPickerOnRemoveFn2, PlaceholderPickerDialogOptions as PlaceholderPickerDialogOptions2, PlaceholderPickerDialog as PlaceholderPickerDialog2} from './v2/Base/Content/Placeholder/PlaceholderPickerDialog.js';

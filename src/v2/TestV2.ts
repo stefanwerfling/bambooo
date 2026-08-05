@@ -38,6 +38,8 @@ import {PlaceholderInput} from './Base/Content/Placeholder/PlaceholderInput';
 import {PlaceholderTextarea} from './Base/Content/Placeholder/PlaceholderTextarea';
 import {PlaceholderGroup} from './Base/Content/Placeholder/PlaceholderPickerDialog';
 import {DropzoneUpload} from './Base/Content/Upload/DropzoneUpload';
+import {ImageSelect} from './Base/Content/Image/ImageSelect';
+import {ImageDialog} from './Base/Content/Image/ImageDialog';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -543,3 +545,32 @@ new DropzoneUpload<UploadResp>({
         console.log('Uploaded:', files.length, 'file(s)');
     }
 }).appendTo(uploadRow);
+
+// Demo: v2 Image-field family — ImageSelect wired to ImageDialog (upload/camera) ----------------------------------
+
+type FileResp = {fileunid: string};
+
+const imageFieldRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+
+new ImageSelect({
+    imageUrl: (value): string => `/files/${value}`,
+    entries: [
+        {name: 'front', description: 'Vorne'},
+        {name: 'back', description: 'Hinten'}
+    ],
+    onRequestImage: (_entry, accept): void => {
+        const dialog = new ImageDialog<FileResp>({
+            upload: {
+                url: '/upload',
+                validateResponse: (r): r is FileResp => typeof r === 'object' && r !== null && 'fileunid' in r
+            },
+            extractValue: (r): string => r.fileunid,
+            onFinish: (value): void => accept(value)
+        });
+
+        dialog.show();
+    },
+    onUploadFinish: (entry, value): void => {
+        console.log('Image set:', entry.getName(), '=', value);
+    }
+}).appendTo(imageFieldRow);
