@@ -37,6 +37,7 @@ import {ImageRegionSelectDialog} from './Base/Content/Image/ImageRegionSelectDia
 import {PlaceholderInput} from './Base/Content/Placeholder/PlaceholderInput';
 import {PlaceholderTextarea} from './Base/Content/Placeholder/PlaceholderTextarea';
 import {PlaceholderGroup} from './Base/Content/Placeholder/PlaceholderPickerDialog';
+import {DropzoneUpload} from './Base/Content/Upload/DropzoneUpload';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -523,3 +524,22 @@ new PlaceholderTextarea({
     charCountMax: 160,
     charCountLabel: 'Zeichen'
 }).appendTo(placeholderRow);
+
+// Demo: v2 DropzoneUpload — drag-drop uploader (dropzone) ---------------------------------------------------------
+
+type UploadResp = {filename: string};
+
+const uploadRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+
+new DropzoneUpload<UploadResp>({
+    url: '/upload',
+    fileLimit: 3,
+    maxFileSizeMB: 25,
+    acceptedFiles: 'image/*,.pdf',
+    dropHint: 'Dateien hier ablegen oder klicken',
+    maxFilesText: 'Max {n} Dateien · bis {size} MB',
+    validateResponse: (r): r is UploadResp => typeof r === 'object' && r !== null && 'filename' in r,
+    onFinish: (files): void => {
+        console.log('Uploaded:', files.length, 'file(s)');
+    }
+}).appendTo(uploadRow);

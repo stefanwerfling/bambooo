@@ -38,6 +38,7 @@ const CameraCaptureWidget_1 = require("./Base/Content/Camera/CameraCaptureWidget
 const ImageRegionSelectDialog_1 = require("./Base/Content/Image/ImageRegionSelectDialog");
 const PlaceholderInput_1 = require("./Base/Content/Placeholder/PlaceholderInput");
 const PlaceholderTextarea_1 = require("./Base/Content/Placeholder/PlaceholderTextarea");
+const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -433,3 +434,16 @@ new PlaceholderTextarea_1.PlaceholderTextarea({
     charCountMax: 160,
     charCountLabel: 'Zeichen'
 }).appendTo(placeholderRow);
+const uploadRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+new DropzoneUpload_1.DropzoneUpload({
+    url: '/upload',
+    fileLimit: 3,
+    maxFileSizeMB: 25,
+    acceptedFiles: 'image/*,.pdf',
+    dropHint: 'Dateien hier ablegen oder klicken',
+    maxFilesText: 'Max {n} Dateien · bis {size} MB',
+    validateResponse: (r) => typeof r === 'object' && r !== null && 'filename' in r,
+    onFinish: (files) => {
+        console.log('Uploaded:', files.length, 'file(s)');
+    }
+}).appendTo(uploadRow);
