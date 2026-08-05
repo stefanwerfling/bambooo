@@ -36,7 +36,10 @@ class KanbanBoard extends Widget_1.Widget {
             height: '100%'
         });
         const heightPercent = options.heightPercent ?? 100;
-        this._container = jQuery(`<div class="container-fluid h-${heightPercent}" />`).appendTo(this._element);
+        // Lay the kanban cards out as horizontal columns. AdminLTE 3 shipped
+        // the `.kanban` layout CSS; AdminLTE 4 dropped it, so the board styles
+        // itself via Bootstrap 5 flex utilities instead.
+        this._container = jQuery(`<div class="container-fluid h-${heightPercent} d-flex flex-row align-items-start gap-3 overflow-auto" />`).appendTo(this._element);
         if (options.cards !== undefined) {
             for (const card of options.cards) {
                 const kanbanCard = this.createKanbanCard(card.title, card.cardType);

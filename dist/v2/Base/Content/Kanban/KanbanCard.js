@@ -18,11 +18,20 @@ class KanbanCard extends Card_1.Card {
         }
         options.bodyType = Card_1.CardBodyType.none;
         options.cardLine = Card_1.CardLine.none;
-        options.cardShape = Card_1.CardShape.row;
         if (options.cardType === undefined) {
             options.cardType = Card_1.CardType.secondary;
         }
+        // Each kanban card is a column in the board's horizontal flex row —
+        // share the available width equally, with a sensible minimum.
+        if (!options.class) {
+            options.class = [];
+        }
+        if (!Array.isArray(options.class)) {
+            options.class = [options.class];
+        }
+        options.class = options.class.concat(['flex-fill']);
         super(options);
+        this._element.css('min-width', '280px');
         if (options.entries !== undefined) {
             for (const entry of options.entries) {
                 this.createEntry(entry.title, entry.cardType);

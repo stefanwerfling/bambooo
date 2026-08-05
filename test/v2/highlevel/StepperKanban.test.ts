@@ -48,7 +48,8 @@ describe('Kanban', (): void => {
         const card = board.createKanbanCard('To Do');
 
         expect(card.getElement().hasClass('card')).toBe(true);
-        expect(card.getElement().hasClass('card-row')).toBe(true);
+        // Kanban columns share the board's horizontal flex row equally.
+        expect(card.getElement().hasClass('flex-fill')).toBe(true);
         expect(card.getTitleElement().text()).toBe('To Do');
     });
 

@@ -1,4 +1,4 @@
-import {Card, CardBodyType, CardLine, CardOptions, CardShape, CardType} from '../Card/Card';
+import {Card, CardBodyType, CardLine, CardOptions, CardType} from '../Card/Card';
 import {KanbanEntryCard} from './KanbanEntryCard';
 
 /**
@@ -31,13 +31,26 @@ export class KanbanCard extends Card {
 
         options.bodyType = CardBodyType.none;
         options.cardLine = CardLine.none;
-        options.cardShape = CardShape.row;
 
         if (options.cardType === undefined) {
             options.cardType = CardType.secondary;
         }
 
+        // Each kanban card is a column in the board's horizontal flex row —
+        // share the available width equally, with a sensible minimum.
+        if (!options.class) {
+            options.class = [];
+        }
+
+        if (!Array.isArray(options.class)) {
+            options.class = [options.class];
+        }
+
+        options.class = options.class.concat(['flex-fill']);
+
         super(options);
+
+        this._element.css('min-width', '280px');
 
         if (options.entries !== undefined) {
             for (const entry of options.entries) {
