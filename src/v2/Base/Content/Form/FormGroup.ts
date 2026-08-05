@@ -41,7 +41,9 @@ export class FormGroup extends Widget {
             options.class = [options.class];
         }
 
-        options.class = ['form-group'].concat(options.class);
+        // Bootstrap 5 removed the `.form-group` bottom margin, so add `mb-3`
+        // to keep vertical breathing room between form rows.
+        options.class = ['form-group', 'mb-3'].concat(options.class);
 
         super(options);
 
@@ -57,7 +59,7 @@ export class FormGroup extends Widget {
      */
     protected _getLabel(): JQuery<HTMLLabelElement> {
         if (this._label === null) {
-            this._label = jQuery<HTMLLabelElement>('<label/>').prependTo(this._element);
+            this._label = jQuery<HTMLLabelElement>('<label class="form-label"/>').prependTo(this._element);
         }
 
         return this._label;
