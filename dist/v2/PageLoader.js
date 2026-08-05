@@ -177,16 +177,18 @@ class PageLoader {
             if (this._currentPage) {
                 await this._currentPage.unloadContent();
             }
+            // The shell has a single shared content area — clear the previous
+            // page's content + header title before the next page renders (so
+            // pages don't overlap and a stale title doesn't linger). Done
+            // before setPageLoader so a title buffered in the page constructor
+            // (flushed by setPageLoader) still survives.
+            const contentWrapper = this.getWrapper().getContentWrapper();
+            contentWrapper.getContent().empty();
+            contentWrapper.getContentHeader().setTitle('');
             page.setPageLoader(this);
             await this._loadNavBar();
             await this._loadUser();
             await this._loadSidemenu(page);
-            // The shell has a single shared content area — clear the previous
-            // page's content + header title before the next page renders, so
-            // pages don't overlap and a stale title doesn't linger.
-            const contentWrapper = this.getWrapper().getContentWrapper();
-            contentWrapper.getContent().empty();
-            contentWrapper.getContentHeader().setTitle('');
             await page.loadContent();
             if (preloader) {
                 preloader.readyLoad();
