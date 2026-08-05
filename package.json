@@ -40,6 +40,7 @@
     "npm-check-updates": "^18.0.1",
     "ol": "^10.10.0",
     "ol-layerswitcher": "^4.1.2",
+    "pdfjs-dist": "^6.2.108",
     "ts-jest": "^29.4.12",
     "typescript": "^5.7.3"
   },
@@ -84,6 +85,9 @@
       "optional": true
     },
     "dropzone": {
+      "optional": true
+    },
+    "pdfjs-dist": {
       "optional": true
     }
   }

@@ -41,6 +41,7 @@ const PlaceholderTextarea_1 = require("./Base/Content/Placeholder/PlaceholderTex
 const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
 const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
 const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
+const PDFDialog_1 = require("./Base/Content/PDF/PDFDialog");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -471,3 +472,19 @@ new ImageSelect_1.ImageSelect({
         console.log('Image set:', entry.getName(), '=', value);
     }
 }).appendTo(imageFieldRow);
+// Demo: v2 PDFDialog — modal PDF viewer (pdfjs-dist) --------------------------------------------------------------
+const pdfRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+const pdfBtn = new ButtonDefault_1.ButtonDefault({
+    title: 'PDF öffnen',
+    icon: 'fa-file-pdf',
+    btnClass: ButtonClass_1.ButtonClass.default
+});
+pdfBtn.appendTo(pdfRow);
+pdfBtn.setOnClickFn(() => {
+    const dialog = new PDFDialog_1.PDFDialog({
+        // Serve the worker yourself (webpack-includable, no CDN).
+        workerSrc: '../node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
+        url: '/sample.pdf'
+    });
+    dialog.show();
+});

@@ -338,6 +338,9 @@ export {PlaceholderSummernoteOptions as PlaceholderSummernoteOptions2, Placehold
 export {DropzoneUploadOnSendingFn as DropzoneUploadOnSendingFn2, DropzoneUploadOnFinishFn as DropzoneUploadOnFinishFn2, DropzoneUploadValidateFn as DropzoneUploadValidateFn2, DropzoneUploadOptions as DropzoneUploadOptions2, DropzoneUpload as DropzoneUpload2} from './v2/Base/Content/Upload/DropzoneUpload.js';
 export {DropzoneUploadDialogOptions as DropzoneUploadDialogOptions2, DropzoneUploadDialog as DropzoneUploadDialog2} from './v2/Base/Content/Upload/DropzoneUploadDialog.js';
 
+// ## Content - PDF (viewer; requires the `pdfjs-dist` peer dependency)
+export {PDFDialogPageLabelFn as PDFDialogPageLabelFn2, PDFDialogOptions as PDFDialogOptions2, PDFDialog as PDFDialog2} from './v2/Base/Content/PDF/PDFDialog.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';
