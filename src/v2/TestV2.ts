@@ -30,6 +30,7 @@ import {FilterToolbar} from './Base/Content/Filter/FilterToolbar';
 import {PickerInput} from './Base/Content/Form/PickerInput';
 import {InfoDialogLink} from './Base/Content/Dialog/InfoDialogLink';
 import {DateRangeButton} from './Base/Content/Form/DateRangeButton';
+import {CountrySelectMapWidget} from './Base/Map/CountrySelectMapWidget';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -394,3 +395,18 @@ new DateRangeButton({
         console.log('DateRange:', start ? start.format('YYYY-MM-DD') : null, '-', end ? end.format('YYYY-MM-DD') : null);
     }
 }).appendTo(dateRow);
+
+// Demo: v2 CountrySelectMapWidget — multi-country selection (jsvectormap) --------------------------------------------
+
+const countryRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+
+const countryMap = new CountrySelectMapWidget({
+    height: 500,
+    selected: ['DE', 'FR'],
+    onSelected: (selected): void => {
+        console.log('Selected countries:', selected.join(', '));
+    }
+});
+
+countryMap.appendTo(countryRow);
+countryMap.update();
