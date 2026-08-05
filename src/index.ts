@@ -325,6 +325,12 @@ export {CameraCaptureFn as CameraCaptureFn2, CameraCaptureWidgetOptions as Camer
 // ## Content - Image (region selector)
 export {ImageRegion as ImageRegion2, ImageRegionSelectResult as ImageRegionSelectResult2, ImageRegionConfirmFn as ImageRegionConfirmFn2, ImageRegionSelectDialogOptions as ImageRegionSelectDialogOptions2, ImageRegionSelectDialog as ImageRegionSelectDialog2} from './v2/Base/Content/Image/ImageRegionSelectDialog.js';
 
+// ## Content - Placeholder (template token editors)
+export {PlaceholderEntry as PlaceholderEntry2, PlaceholderGroup as PlaceholderGroup2, PlaceholderPickerOnPickFn as PlaceholderPickerOnPickFn2, PlaceholderPickerOnRemoveFn as PlaceholderPickerOnRemoveFn2, PlaceholderPickerDialogOptions as PlaceholderPickerDialogOptions2, PlaceholderPickerDialog as PlaceholderPickerDialog2} from './v2/Base/Content/Placeholder/PlaceholderPickerDialog.js';
+export {PlaceholderInputOptions as PlaceholderInputOptions2, PlaceholderInput as PlaceholderInput2} from './v2/Base/Content/Placeholder/PlaceholderInput.js';
+export {PlaceholderTextareaOptions as PlaceholderTextareaOptions2, PlaceholderTextarea as PlaceholderTextarea2} from './v2/Base/Content/Placeholder/PlaceholderTextarea.js';
+export {PlaceholderSummernoteOptions as PlaceholderSummernoteOptions2, PlaceholderSummernote as PlaceholderSummernote2} from './v2/Base/Content/Placeholder/PlaceholderSummernote.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';

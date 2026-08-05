@@ -34,6 +34,9 @@ import {CountrySelectMapWidget} from './Base/Map/CountrySelectMapWidget';
 import {ContextMenu} from './Base/Content/ContextMenu/ContextMenu';
 import {CameraCaptureWidget} from './Base/Content/Camera/CameraCaptureWidget';
 import {ImageRegionSelectDialog} from './Base/Content/Image/ImageRegionSelectDialog';
+import {PlaceholderInput} from './Base/Content/Placeholder/PlaceholderInput';
+import {PlaceholderTextarea} from './Base/Content/Placeholder/PlaceholderTextarea';
+import {PlaceholderGroup} from './Base/Content/Placeholder/PlaceholderPickerDialog';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -481,3 +484,42 @@ regionBtn.setOnClickFn((): void => {
 
     dialog.show();
 });
+
+// Demo: v2 Placeholder family — insert {key} tokens via a picker --------------------------------------------------
+
+const placeholderRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+
+const placeholderGroups: PlaceholderGroup[] = [
+    {
+        key: 'customer',
+        label: 'Kunde',
+        placeholders: [
+            {key: 'customer_name', label: 'Name', example: 'Max Mustermann'},
+            {key: 'customer_email', label: 'E-Mail', example: 'max@example.com'}
+        ]
+    },
+    {
+        key: 'order',
+        label: 'Bestellung',
+        placeholders: [
+            {key: 'order_id', label: 'Nummer', example: '4711'},
+            {key: 'order_total', label: 'Summe', example: '€ 99,00'}
+        ]
+    }
+];
+
+jQuery('<label class="form-label">Betreff</label>').appendTo(placeholderRow);
+new PlaceholderInput({
+    groups: placeholderGroups,
+    placeholder: 'Betreff mit {customer_name} …'
+}).appendTo(placeholderRow);
+
+jQuery('<label class="form-label mt-3">Nachricht</label>').appendTo(placeholderRow);
+new PlaceholderTextarea({
+    groups: placeholderGroups,
+    placeholder: 'Nachricht …',
+    rows: 4,
+    charCount: true,
+    charCountMax: 160,
+    charCountLabel: 'Zeichen'
+}).appendTo(placeholderRow);

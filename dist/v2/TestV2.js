@@ -36,6 +36,8 @@ const CountrySelectMapWidget_1 = require("./Base/Map/CountrySelectMapWidget");
 const ContextMenu_1 = require("./Base/Content/ContextMenu/ContextMenu");
 const CameraCaptureWidget_1 = require("./Base/Content/Camera/CameraCaptureWidget");
 const ImageRegionSelectDialog_1 = require("./Base/Content/Image/ImageRegionSelectDialog");
+const PlaceholderInput_1 = require("./Base/Content/Placeholder/PlaceholderInput");
+const PlaceholderTextarea_1 = require("./Base/Content/Placeholder/PlaceholderTextarea");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -397,3 +399,37 @@ regionBtn.setOnClickFn(() => {
     });
     dialog.show();
 });
+// Demo: v2 Placeholder family — insert {key} tokens via a picker --------------------------------------------------
+const placeholderRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+const placeholderGroups = [
+    {
+        key: 'customer',
+        label: 'Kunde',
+        placeholders: [
+            { key: 'customer_name', label: 'Name', example: 'Max Mustermann' },
+            { key: 'customer_email', label: 'E-Mail', example: 'max@example.com' }
+        ]
+    },
+    {
+        key: 'order',
+        label: 'Bestellung',
+        placeholders: [
+            { key: 'order_id', label: 'Nummer', example: '4711' },
+            { key: 'order_total', label: 'Summe', example: '€ 99,00' }
+        ]
+    }
+];
+jQuery('<label class="form-label">Betreff</label>').appendTo(placeholderRow);
+new PlaceholderInput_1.PlaceholderInput({
+    groups: placeholderGroups,
+    placeholder: 'Betreff mit {customer_name} …'
+}).appendTo(placeholderRow);
+jQuery('<label class="form-label mt-3">Nachricht</label>').appendTo(placeholderRow);
+new PlaceholderTextarea_1.PlaceholderTextarea({
+    groups: placeholderGroups,
+    placeholder: 'Nachricht …',
+    rows: 4,
+    charCount: true,
+    charCountMax: 160,
+    charCountLabel: 'Zeichen'
+}).appendTo(placeholderRow);
