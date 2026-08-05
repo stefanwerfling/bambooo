@@ -192,6 +192,7 @@ export { ButtonShowMoreOptions as ButtonShowMoreOptions2, ButtonShowMore as Butt
 export { DialogConfirmClickFn as DialogConfirmClickFn2, DialogConfirmOptions as DialogConfirmOptions2, DialogConfirm as DialogConfirm2 } from './v2/Base/Content/Dialog/DialogConfirm.js';
 export { DialogInfoClickFn as DialogInfoClickFn2, DialogInfoOnContent as DialogInfoOnContent2, DialogInfoOptions as DialogInfoOptions2, DialogInfo as DialogInfo2 } from './v2/Base/Content/Dialog/DialogInfo.js';
 export { DialogErrorCallFunc as DialogErrorCallFunc2, DialogErrorParsed as DialogErrorParsed2, DialogErrorParseException as DialogErrorParseException2, DialogError as DialogError2 } from './v2/Base/Content/Dialog/DialogError.js';
+export { InfoDialogContent as InfoDialogContent2, InfoDialogLinkOptions as InfoDialogLinkOptions2, InfoDialogLink as InfoDialogLink2 } from './v2/Base/Content/Dialog/InfoDialogLink.js';
 export { ICollectionEntryWidget as ICollectionEntryWidget2 } from './v2/Base/Widget/Collection/CollectionEntryWidget.js';
 export { CollectionWidgetOnUpdateEvent as CollectionWidgetOnUpdateEvent2, CollectionWidgetOnUpdate as CollectionWidgetOnUpdate2, CollectionWidgetOptions as CollectionWidgetOptions2, CollectionWidget as CollectionWidget2 } from './v2/Base/Widget/Collection/CollectionWidget.js';
 export { CollectionCardWidgetOptions as CollectionCardWidgetOptions2, CollectionCardWidget as CollectionCardWidget2 } from './v2/Base/Widget/Collection/CollectionCardWidget.js';

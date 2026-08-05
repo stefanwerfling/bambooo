@@ -28,6 +28,7 @@ import {MarkerLayer} from './Base/Map/MarkerLayer';
 import {RangeFilter} from './Base/Content/Filter/RangeFilter';
 import {FilterToolbar} from './Base/Content/Filter/FilterToolbar';
 import {PickerInput} from './Base/Content/Form/PickerInput';
+import {InfoDialogLink} from './Base/Content/Dialog/InfoDialogLink';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -370,3 +371,14 @@ const picker = new PickerInput<LatLon>({
 });
 
 picker.appendTo(pickerRow);
+
+// Demo: v2 InfoDialogLink — make an element open an info dialog on click --------------------------------------------
+
+const infoRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+const infoIcon = jQuery('<span>Framework info <i class="fa fa-info-circle text-info"></i></span>').appendTo(infoRow);
+
+InfoDialogLink.attach(infoIcon, {
+    title: 'About bambooo',
+    hint: 'Click for more information',
+    content: (): string => '<p>bambooo — an AdminLTE TypeScript framework. This dialog was opened via <code>InfoDialogLink.attach</code>.</p>'
+});

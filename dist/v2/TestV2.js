@@ -30,6 +30,7 @@ const MarkerLayer_1 = require("./Base/Map/MarkerLayer");
 const RangeFilter_1 = require("./Base/Content/Filter/RangeFilter");
 const FilterToolbar_1 = require("./Base/Content/Filter/FilterToolbar");
 const PickerInput_1 = require("./Base/Content/Form/PickerInput");
+const InfoDialogLink_1 = require("./Base/Content/Dialog/InfoDialogLink");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -311,3 +312,11 @@ const picker = new PickerInput_1.PickerInput({
     }
 });
 picker.appendTo(pickerRow);
+// Demo: v2 InfoDialogLink — make an element open an info dialog on click --------------------------------------------
+const infoRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+const infoIcon = jQuery('<span>Framework info <i class="fa fa-info-circle text-info"></i></span>').appendTo(infoRow);
+InfoDialogLink_1.InfoDialogLink.attach(infoIcon, {
+    title: 'About bambooo',
+    hint: 'Click for more information',
+    content: () => '<p>bambooo — an AdminLTE TypeScript framework. This dialog was opened via <code>InfoDialogLink.attach</code>.</p>'
+});

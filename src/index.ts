@@ -328,6 +328,7 @@ export {ButtonShowMoreOptions as ButtonShowMoreOptions2, ButtonShowMore as Butto
 export {DialogConfirmClickFn as DialogConfirmClickFn2, DialogConfirmOptions as DialogConfirmOptions2, DialogConfirm as DialogConfirm2} from './v2/Base/Content/Dialog/DialogConfirm.js';
 export {DialogInfoClickFn as DialogInfoClickFn2, DialogInfoOnContent as DialogInfoOnContent2, DialogInfoOptions as DialogInfoOptions2, DialogInfo as DialogInfo2} from './v2/Base/Content/Dialog/DialogInfo.js';
 export {DialogErrorCallFunc as DialogErrorCallFunc2, DialogErrorParsed as DialogErrorParsed2, DialogErrorParseException as DialogErrorParseException2, DialogError as DialogError2} from './v2/Base/Content/Dialog/DialogError.js';
+export {InfoDialogContent as InfoDialogContent2, InfoDialogLinkOptions as InfoDialogLinkOptions2, InfoDialogLink as InfoDialogLink2} from './v2/Base/Content/Dialog/InfoDialogLink.js';
 
 // ## Widget - Collection
 export {ICollectionEntryWidget as ICollectionEntryWidget2} from './v2/Base/Widget/Collection/CollectionEntryWidget.js';
