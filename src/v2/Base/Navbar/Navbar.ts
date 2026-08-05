@@ -28,6 +28,14 @@ export class Navbar extends Widget {
     protected _right: NavbarPosition|null = null;
 
     /**
+     * Navbar page-actions (left, after the sidebar toggle) — a per-page area
+     * that the page loader clears on every page change, so pages can add their
+     * own action buttons without them accumulating across navigations.
+     * @protected
+     */
+    protected _pageActions: NavbarPosition|null = null;
+
+    /**
      * Constructor
      * @param {NavbarOptions} opt
      */
@@ -98,6 +106,33 @@ export class Navbar extends Widget {
      */
     public getLeftNavbar(): NavbarPosition {
         return this._left;
+    }
+
+    /**
+     * Return the page-actions Navbar position (left, created and appended
+     * lazily). Cleared per page by {@link clearPageActions}.
+     * @returns {NavbarPosition}
+     */
+    public getPageActionNavbar(): NavbarPosition {
+        if (this._pageActions === null) {
+            this._pageActions = new NavbarPosition({
+                postionType: NavbarPositionType.left
+            });
+
+            this._children.push(this._pageActions);
+            this.append(this._pageActions);
+        }
+
+        return this._pageActions;
+    }
+
+    /**
+     * Remove all page-specific action items from the navbar.
+     */
+    public clearPageActions(): void {
+        if (this._pageActions !== null) {
+            this._pageActions.getElement().empty();
+        }
     }
 
     /**

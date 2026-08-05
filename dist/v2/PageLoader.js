@@ -189,6 +189,9 @@ class PageLoader {
             await this._loadNavBar();
             await this._loadUser();
             await this._loadSidemenu(page);
+            // Drop the previous page's navbar action buttons before the new
+            // page (re)adds its own in loadContent.
+            this.getWrapper().getNavbar()?.clearPageActions();
             await page.loadContent();
             if (preloader) {
                 preloader.readyLoad();
