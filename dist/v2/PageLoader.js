@@ -107,7 +107,9 @@ class PageLoader {
                 langLink.addLang(lang, changeLang);
             }
             const selected = Lang_js_1.Lang.getStoreLangSelect() ?? this._options.lang.default;
-            langLink.setActiv(selected, false);
+            // triggerClick=true so the stored language is actually applied
+            // (setCurrentLang + lAll), not just highlighted on the flag.
+            langLink.setActiv(selected, true);
         }
         if (this._options.navbar?.fullsize) {
             // eslint-disable-next-line no-new

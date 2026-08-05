@@ -156,7 +156,9 @@ export class PageLoader implements IPageLoader {
             }
 
             const selected = Lang.getStoreLangSelect() ?? this._options.lang.default;
-            langLink.setActiv(selected, false);
+            // triggerClick=true so the stored language is actually applied
+            // (setCurrentLang + lAll), not just highlighted on the flag.
+            langLink.setActiv(selected, true);
         }
 
         if (this._options.navbar?.fullsize) {
