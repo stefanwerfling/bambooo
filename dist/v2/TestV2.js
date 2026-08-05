@@ -28,6 +28,7 @@ const BaseMap_1 = require("./Base/Map/BaseMap");
 const TileMapLayer_1 = require("./Base/Map/TileMapLayer");
 const RangeFilter_1 = require("./Base/Content/Filter/RangeFilter");
 const FilterToolbar_1 = require("./Base/Content/Filter/FilterToolbar");
+const PickerInput_1 = require("./Base/Content/Form/PickerInput");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -277,3 +278,22 @@ const toolbar = new FilterToolbar_1.FilterToolbar({
 });
 toolbar.appendTo(filterRow);
 resultList.appendTo(filterRow);
+const pickerRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+let demoCounter = 0;
+const picker = new PickerInput_1.PickerInput({
+    name: 'position',
+    buttonIcon: 'fa-map-marker-alt',
+    buttonTitle: 'Pick a position',
+    value: { lat: 47.739, lon: 11.030 },
+    format: (v) => v === null ? '-' : `${v.lat.toFixed(3)}, ${v.lon.toFixed(3)}`,
+    onRequest: (current, accept) => {
+        // A real picker would open a map dialog; here we just nudge the value.
+        demoCounter++;
+        const base = current ?? { lat: 0, lon: 0 };
+        accept({ lat: base.lat + demoCounter, lon: base.lon + demoCounter });
+    },
+    onChange: (value) => {
+        console.log('PickerInput value:', JSON.stringify(value));
+    }
+});
+picker.appendTo(pickerRow);

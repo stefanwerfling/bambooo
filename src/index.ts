@@ -245,6 +245,8 @@ export {MultipleOptions as MultipleOptions2, Multiple as Multiple2} from './v2/B
 export {SummernoteOptions as SummernoteOptions2, Summernote as Summernote2} from './v2/Base/Content/Form/Summernote.js';
 export {FileUploadOptions as FileUploadOptions2, FileUpload as FileUpload2} from './v2/Base/Content/Form/FileUpload.js';
 export {InputGroupOptions as InputGroupOptions2, InputGroup as InputGroup2} from './v2/Base/Content/Form/InputGroup.js';
+export {TypedValueFormatFn as TypedValueFormatFn2, TypedValueChangeFn as TypedValueChangeFn2, TypedValueInputOptions as TypedValueInputOptions2, TypedValueInput as TypedValueInput2} from './v2/Base/Content/Form/TypedValueInput.js';
+export {PickerAcceptFn as PickerAcceptFn2, PickerRequestFn as PickerRequestFn2, PickerInputOptions as PickerInputOptions2, PickerInput as PickerInput2} from './v2/Base/Content/Form/PickerInput.js';
 
 // ## Content - Card
 export {CardBodyType as CardBodyType2, CardType as CardType2, CardLine as CardLine2, CardShape as CardShape2, CardOptions as CardOptions2, Card as Card2} from './v2/Base/Content/Card/Card.js';

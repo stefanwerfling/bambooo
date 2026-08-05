@@ -26,6 +26,7 @@ import {BaseMap} from './Base/Map/BaseMap';
 import {TileMapLayer} from './Base/Map/TileMapLayer';
 import {RangeFilter} from './Base/Content/Filter/RangeFilter';
 import {FilterToolbar} from './Base/Content/Filter/FilterToolbar';
+import {PickerInput} from './Base/Content/Form/PickerInput';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -325,3 +326,30 @@ const toolbar = new FilterToolbar<DemoTrack>({
 
 toolbar.appendTo(filterRow);
 resultList.appendTo(filterRow);
+
+// Demo: v2 PickerInput — read-only typed display + picker button ----------------------------------------------------
+
+type LatLon = {lat: number; lon: number};
+
+const pickerRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+
+let demoCounter = 0;
+
+const picker = new PickerInput<LatLon>({
+    name: 'position',
+    buttonIcon: 'fa-map-marker-alt',
+    buttonTitle: 'Pick a position',
+    value: {lat: 47.739, lon: 11.030},
+    format: (v): string => v === null ? '-' : `${v.lat.toFixed(3)}, ${v.lon.toFixed(3)}`,
+    onRequest: (current, accept): void => {
+        // A real picker would open a map dialog; here we just nudge the value.
+        demoCounter++;
+        const base = current ?? {lat: 0, lon: 0};
+        accept({lat: base.lat + demoCounter, lon: base.lon + demoCounter});
+    },
+    onChange: (value): void => {
+        console.log('PickerInput value:', JSON.stringify(value));
+    }
+});
+
+picker.appendTo(pickerRow);
