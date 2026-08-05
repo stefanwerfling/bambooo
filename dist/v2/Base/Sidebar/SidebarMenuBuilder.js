@@ -33,7 +33,12 @@ class SidebarMenuBuilder {
             if (entry.icon) {
                 menuItem.setIconClass(entry.icon);
             }
-            if (onNavigate) {
+            const hasChildren = Boolean(entry.items && entry.items.length > 0);
+            // A parent with children toggles its treeview submenu (handled by
+            // AdminLTE 4's `data-lte-toggle="treeview"` click delegation);
+            // attaching a navigate handler here would swallow that toggle. Only
+            // leaf entries navigate.
+            if (onNavigate && !hasChildren) {
                 menuItem.setClick(() => {
                     onNavigate(entry);
                 });

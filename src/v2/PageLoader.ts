@@ -249,6 +249,13 @@ export class PageLoader implements IPageLoader {
             await this._loadUser();
             await this._loadSidemenu(page);
 
+            // The shell has a single shared content area — clear the previous
+            // page's content + header title before the next page renders, so
+            // pages don't overlap and a stale title doesn't linger.
+            const contentWrapper = this.getWrapper().getContentWrapper();
+            contentWrapper.getContent().empty();
+            contentWrapper.getContentHeader().setTitle('');
+
             await page.loadContent();
 
             if (preloader) {
