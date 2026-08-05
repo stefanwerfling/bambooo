@@ -176,6 +176,7 @@ export { LineChartOptions as LineChartOptions2, LineChart as LineChart2 } from '
 export { PieChartOptions as PieChartOptions2, PieChart as PieChart2 } from './v2/Base/Content/Charts/PieChart.js';
 export { SparkLineOptions as SparkLineOptions2, SparkLine as SparkLine2 } from './v2/Base/Content/Charts/SparkLine.js';
 export { LineChartInteractivOptions as LineChartInteractivOptions2, LineChartInteractiv as LineChartInteractiv2 } from './v2/Base/Content/Charts/LineChartInteractiv.js';
+export { SvgLineChartPadding as SvgLineChartPadding2, SvgLineChartFormatFn as SvgLineChartFormatFn2, SvgLineChartOptions as SvgLineChartOptions2, SvgLineChart as SvgLineChart2 } from './v2/Base/Content/Charts/SvgLineChart.js';
 export { ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2 } from './v2/Base/Modal/ModalDialog.js';
 export { ButtonShowMoreOptions as ButtonShowMoreOptions2, ButtonShowMore as ButtonShowMore2 } from './v2/Base/Content/Button/ButtonShowMore.js';
 export { DialogConfirmClickFn as DialogConfirmClickFn2, DialogConfirmOptions as DialogConfirmOptions2, DialogConfirm as DialogConfirm2 } from './v2/Base/Content/Dialog/DialogConfirm.js';
