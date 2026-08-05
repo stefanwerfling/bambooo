@@ -28,7 +28,7 @@ class Select extends Widget_1.Widget {
         if (!Array.isArray(options.class)) {
             options.class = [options.class];
         }
-        options.class = ['custom-select', 'form-control-border', 'border-width-2'].concat(options.class);
+        options.class = ['form-select'].concat(options.class);
         super(options);
         // set empty function
         this.setChangeFn(options.change ?? (() => { }));

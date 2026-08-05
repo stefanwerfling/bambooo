@@ -114,7 +114,7 @@ export class Input extends Widget implements IReadOnly {
             }
 
             options.element = jQuery<HTMLInputElement>(`<input type="${ttype}" placeholder="">`);
-            options.class = ['form-control', 'form-control-border', 'border-width-2'].concat(options.class);
+            options.class = ['form-control'].concat(options.class);
         }
 
         super(options);
@@ -126,7 +126,7 @@ export class Input extends Widget implements IReadOnly {
             const tid = options.id ?? `input${this._uniqId()}`;
 
             this._input = jQuery<HTMLInputElement>(
-                '<input type="text" class="form-control form-control-border border-width-2 datetimepicker-input" placeholder="">'
+                '<input type="text" class="form-control datetimepicker-input" placeholder="">'
             ).appendTo(this._element);
 
             this._input.attr('id', tid);

@@ -11,7 +11,6 @@ describe('Input', (): void => {
         expect(input.getElement().is('input')).toBe(true);
         expect(input.getElement().attr('type')).toBe('text');
         expect(input.getElement().hasClass('form-control')).toBe(true);
-        expect(input.getElement().hasClass('form-control-border')).toBe(true);
     });
 
     test('sets and returns the value', (): void => {

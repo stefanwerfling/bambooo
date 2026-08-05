@@ -78,14 +78,14 @@ class Input extends Widget_1.Widget {
                 ttype = `${InputType.text}`;
             }
             options.element = jQuery(`<input type="${ttype}" placeholder="">`);
-            options.class = ['form-control', 'form-control-border', 'border-width-2'].concat(options.class);
+            options.class = ['form-control'].concat(options.class);
         }
         super(options);
         this._type = type;
         this._typeOptions = options.typeOptions ?? {};
         if (useInputGroup) {
             const tid = options.id ?? `input${this._uniqId()}`;
-            this._input = jQuery('<input type="text" class="form-control form-control-border border-width-2 datetimepicker-input" placeholder="">').appendTo(this._element);
+            this._input = jQuery('<input type="text" class="form-control datetimepicker-input" placeholder="">').appendTo(this._element);
             this._input.attr('id', tid);
             this._input.attr('data-target', `#${tid}`);
             this._element.attr('id', `${tid}g`);

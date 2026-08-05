@@ -58,7 +58,7 @@ export class Select extends Widget implements IReadOnly {
             options.class = [options.class];
         }
 
-        options.class = ['custom-select', 'form-control-border', 'border-width-2'].concat(options.class);
+        options.class = ['form-select'].concat(options.class);
 
         super(options);
 
