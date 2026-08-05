@@ -49,11 +49,10 @@ export class Navbar extends Widget {
         }
 
         options.class = [
-            'main-header',
+            'app-header',
             'navbar',
             'navbar-expand',
-            'navbar-white',
-            'navbar-light'
+            'bg-body'
         ].concat(options.class);
 
         let left = options.left;
@@ -85,6 +84,8 @@ export class Navbar extends Widget {
         super(options);
 
         this._left = left;
+
+        jQuery('<li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button"><i class="fas fa-bars"></i></a></li>').prependTo(left.getElement());
 
         if (right) {
             this._right = right;

@@ -12,7 +12,7 @@ describe('SidebarMenu', (): void => {
         const menu = new SidebarMenu();
 
         expect(menu.getElement().is('nav')).toBe(true);
-        expect(menu.getUlElement().hasClass('nav-sidebar')).toBe(true);
+        expect(menu.getUlElement().hasClass('sidebar-menu')).toBe(true);
     });
 
     test('adds items with title/icon/active and name lookup', (): void => {

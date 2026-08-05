@@ -76,7 +76,7 @@ describe('App shell infra getters', (): void => {
 
         const right = navbar.getRightNavbar();
         expect(right.getElement().hasClass('navbar-nav')).toBe(true);
-        expect(right.getElement().hasClass('ml-auto')).toBe(true);
+        expect(right.getElement().hasClass('ms-auto')).toBe(true);
         expect(navbar.getRightNavbar()).toBe(right);
     });
 

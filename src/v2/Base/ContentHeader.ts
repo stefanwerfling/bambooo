@@ -28,7 +28,7 @@ export class ContentHeader {
         if (element) {
             this._element = element;
         } else {
-            this._element = jQuery('.content-header');
+            this._element = jQuery('.app-content-header');
         }
 
         this._element.append(

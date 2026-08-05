@@ -1,5 +1,5 @@
 /**
- * Content (adopts the AdminLTE .content-wrapper and adds a container-fluid)
+ * Content (adopts the AdminLTE .app-content and adds a container-fluid)
  */
 export class Content {
 
@@ -25,7 +25,7 @@ export class Content {
         if (element) {
             this._element = element;
         } else {
-            this._element = jQuery<HTMLElement>('.content-wrapper');
+            this._element = jQuery<HTMLElement>('.app-content');
         }
 
         if (this._element.length === 0) {

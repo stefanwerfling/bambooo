@@ -25,9 +25,9 @@ class MainSidebar extends Widget_1.Widget {
             options.class = [options.class];
         }
         options.class = [
-            'main-sidebar',
-            'sidebar-dark-primary',
-            'elevation-4',
+            'app-sidebar',
+            'bg-body-secondary',
+            'shadow',
         ].concat(options.class);
         let childrens = options.children;
         if (!childrens) {
@@ -40,6 +40,7 @@ class MainSidebar extends Widget_1.Widget {
             childrens.push(options.sidebar);
         }
         super(options);
+        this._element.attr('data-bs-theme', 'dark');
     }
     /**
      * Return the Sidebar logo object

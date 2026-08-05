@@ -57,7 +57,7 @@ class FakePage implements IBasePage {
 describe('PageLoader', (): void => {
 
     test('load() builds navbar + sidemenu, loads user and the page', async(): Promise<void> => {
-        document.body.innerHTML = '<div class="wrapper"></div>';
+        document.body.innerHTML = '<div class="app-wrapper"></div>';
 
         const wrapper = new Wrapper();
 
@@ -105,7 +105,7 @@ describe('PageLoader', (): void => {
         // navbar right: language dropdown + fullscreen + logout button
         const right = wrapper.getNavbar()!.getRightNavbar();
         expect(right.getElement().find('a[data-bs-toggle="dropdown"]').length).toBe(1);
-        expect(right.getElement().find('[data-widget="fullscreen"]').length).toBe(1);
+        expect(right.getElement().find('[data-lte-toggle="fullscreen"]').length).toBe(1);
 
         // logout wiring
         right.getElement().find('a.nav-link').last().trigger('click');
@@ -113,7 +113,7 @@ describe('PageLoader', (): void => {
 
         // navbar is built only once across loads
         await loader.load(new FakePage());
-        expect(right.getElement().find('[data-widget="fullscreen"]').length).toBe(1);
+        expect(right.getElement().find('[data-lte-toggle="fullscreen"]').length).toBe(1);
     });
 
 });

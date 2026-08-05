@@ -42,7 +42,7 @@ export class SidebarLogo extends Widget {
             options = opt;
         }
 
-        options.element = jQuery('<a href="#"/>');
+        options.element = jQuery('<div class="sidebar-brand"/>');
 
         if (!options.class) {
             options.class = [];
@@ -52,18 +52,16 @@ export class SidebarLogo extends Widget {
             options.class = [options.class];
         }
 
-        options.class = [
-            'brand-link'
-        ].concat(options.class);
-
         super(options);
 
+        const link = jQuery('<a href="#" class="brand-link"/>').appendTo(this._element);
+
         if (options.image) {
-            this._element.append(this._createChildImage(options.image));
+            link.append(this._createChildImage(options.image));
         }
 
         if (options.title) {
-            this._element.append(this._createChildTitle(options.title));
+            link.append(this._createChildTitle(options.title));
         }
     }
 
@@ -81,7 +79,7 @@ export class SidebarLogo extends Widget {
             img.attr('alt', option.alt);
         }
 
-        img.addClass('brand-image img-circle elevation-3');
+        img.addClass('brand-image opacity-75 shadow');
 
         if (option.class) {
             for (const aClass of option.class) {
@@ -107,7 +105,7 @@ export class SidebarLogo extends Widget {
      * @protected
      */
     protected _createChildTitle(option: SidebarLogoOptionTitle): JQuery {
-        const span = jQuery('<span class="brand-text font-weight-light" />');
+        const span = jQuery('<span class="brand-text fw-light" />');
 
         span.append(`${option.text}`);
 

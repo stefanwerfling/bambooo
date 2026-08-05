@@ -28,7 +28,7 @@ class ContentHeader {
             this._element = element;
         }
         else {
-            this._element = jQuery('.content-header');
+            this._element = jQuery('.app-content-header');
         }
         this._element.append('      <div class="container-fluid">\n' +
             '        <div class="row mb-2">\n' +

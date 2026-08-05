@@ -99,6 +99,18 @@ class SidebarMenuItem {
         }
     }
     /**
+     * setMenuOpen — mark the item's treeview as open (AdminLTE 4 .menu-open)
+     * @param {boolean} open
+     */
+    setMenuOpen(open) {
+        if (open) {
+            this._liElement.addClass('menu-open');
+        }
+        else {
+            this._liElement.removeClass('menu-open');
+        }
+    }
+    /**
      * setIconClass
      * @param {string} iconClass
      */

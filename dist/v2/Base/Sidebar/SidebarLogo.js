@@ -15,22 +15,20 @@ class SidebarLogo extends Widget_1.Widget {
         if (opt) {
             options = opt;
         }
-        options.element = jQuery('<a href="#"/>');
+        options.element = jQuery('<div class="sidebar-brand"/>');
         if (!options.class) {
             options.class = [];
         }
         if (!Array.isArray(options.class)) {
             options.class = [options.class];
         }
-        options.class = [
-            'brand-link'
-        ].concat(options.class);
         super(options);
+        const link = jQuery('<a href="#" class="brand-link"/>').appendTo(this._element);
         if (options.image) {
-            this._element.append(this._createChildImage(options.image));
+            link.append(this._createChildImage(options.image));
         }
         if (options.title) {
-            this._element.append(this._createChildTitle(options.title));
+            link.append(this._createChildTitle(options.title));
         }
     }
     /**
@@ -44,7 +42,7 @@ class SidebarLogo extends Widget_1.Widget {
         if (option.alt) {
             img.attr('alt', option.alt);
         }
-        img.addClass('brand-image img-circle elevation-3');
+        img.addClass('brand-image opacity-75 shadow');
         if (option.class) {
             for (const aClass of option.class) {
                 img.addClass(aClass);
@@ -67,7 +65,7 @@ class SidebarLogo extends Widget_1.Widget {
      * @protected
      */
     _createChildTitle(option) {
-        const span = jQuery('<span class="brand-text font-weight-light" />');
+        const span = jQuery('<span class="brand-text fw-light" />');
         span.append(`${option.text}`);
         if (option.class) {
             for (const aClass of option.class) {

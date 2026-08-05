@@ -28,8 +28,8 @@ describe('Page structure', (): void => {
         const el = jQuery('<div/>');
         const wrapper = new ContentWrapper(el);
 
-        expect(el.children('.content-header').length).toBe(1);
-        expect(el.children('section.content').length).toBe(1);
+        expect(el.children('.app-content-header').length).toBe(1);
+        expect(el.children('.app-content').length).toBe(1);
 
         wrapper.getContentHeader().setTitle('Dashboard');
         expect(el.find('#ch_title h1').text()).toBe('Dashboard');

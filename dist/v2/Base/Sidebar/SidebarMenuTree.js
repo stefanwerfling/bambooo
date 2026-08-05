@@ -24,8 +24,8 @@ class SidebarMenuTree {
     constructor(sidebarMenuItem) {
         const pelement = jQuery(sidebarMenuItem.getPElement());
         pelement.find('i').remove();
-        pelement.append(jQuery('<i class="fas fa-angle-left right" />'));
-        this._ulElement = jQuery('<ul class="nav nav-treeview" style="display: block;" />').appendTo(sidebarMenuItem.getLiElement());
+        pelement.append(jQuery('<i class="nav-arrow fas fa-angle-right" />'));
+        this._ulElement = jQuery('<ul class="nav nav-treeview" />').appendTo(sidebarMenuItem.getLiElement());
     }
     /**
      * Get ul element

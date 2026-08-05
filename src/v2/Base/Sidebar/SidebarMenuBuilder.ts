@@ -107,6 +107,10 @@ export class SidebarMenuBuilder {
             if (activeName !== undefined && (activeName === entry.name || isSubActive)) {
                 menuItem.setActiv(true);
             }
+
+            if (isSubActive) {
+                menuItem.setMenuOpen(true);
+            }
         }
 
         menu.initTreeview();

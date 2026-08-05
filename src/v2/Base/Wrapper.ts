@@ -45,7 +45,7 @@ export class Wrapper extends Widget implements IWrapper {
         }
 
         if (!options.element) {
-            options.element = jQuery('.wrapper');
+            options.element = jQuery('.app-wrapper');
         }
 
         if (options.element.length === 0) {
@@ -78,7 +78,7 @@ export class Wrapper extends Widget implements IWrapper {
             mainsidebar = new MainSidebar();
         }
 
-        const contentWrapperEl = jQuery<HTMLDivElement>('<div class="content-wrapper"/>');
+        const contentWrapperEl = jQuery('<main class="app-main"/>') as JQuery<HTMLDivElement>;
 
         childrens = [preloader, navbar, mainsidebar, contentWrapperEl, ...childrens];
 

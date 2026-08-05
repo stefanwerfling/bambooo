@@ -32,7 +32,7 @@ class Wrapper extends Widget_1.Widget {
             options = opt;
         }
         if (!options.element) {
-            options.element = jQuery('.wrapper');
+            options.element = jQuery('.app-wrapper');
         }
         if (options.element.length === 0) {
             throw Error('Wrapper element not found!');
@@ -54,7 +54,7 @@ class Wrapper extends Widget_1.Widget {
         if (!mainsidebar) {
             mainsidebar = new MainSidebar_1.MainSidebar();
         }
-        const contentWrapperEl = jQuery('<div class="content-wrapper"/>');
+        const contentWrapperEl = jQuery('<main class="app-main"/>');
         childrens = [preloader, navbar, mainsidebar, contentWrapperEl, ...childrens];
         options.children = childrens;
         super(options);

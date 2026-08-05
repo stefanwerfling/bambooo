@@ -98,6 +98,11 @@ export declare class SidebarMenuItem {
      */
     setActiv(activ: boolean): void;
     /**
+     * setMenuOpen — mark the item's treeview as open (AdminLTE 4 .menu-open)
+     * @param {boolean} open
+     */
+    setMenuOpen(open: boolean): void;
+    /**
      * setIconClass
      * @param {string} iconClass
      */

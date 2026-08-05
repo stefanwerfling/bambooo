@@ -60,7 +60,7 @@ class NameModal extends EntityEditModal<Entry, SaveReq> {
 describe('CrudListPage', (): void => {
 
     test('renders the list and runs the add/edit/delete flow', async(): Promise<void> => {
-        document.body.innerHTML = '<div class="wrapper"></div>';
+        document.body.innerHTML = '<div class="app-wrapper"></div>';
 
         const wrapper = new Wrapper();
         const loader = PageLoader.getInstance({wrapper});
@@ -85,7 +85,7 @@ describe('CrudListPage', (): void => {
 
         await loader.load(page);
 
-        const content = jQuery('.content-wrapper section.content .container-fluid');
+        const content = jQuery('.app-main .app-content .container-fluid');
 
         // table + add button + edit/delete actions
         expect(content.find('.card table tbody tr').length).toBe(2);

@@ -29,7 +29,7 @@ class SidebarMenu extends Widget_1.Widget {
         }
         options.element = jQuery('<nav class="mt-2" />');
         super(options);
-        this._ulElement = jQuery('<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false" />').appendTo(this._element);
+        this._ulElement = jQuery('<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation" data-accordion="false" id="navigation" />').appendTo(this._element);
         if (options.items !== undefined) {
             for (const item of options.items) {
                 this.addMenuItem(item);
@@ -81,13 +81,7 @@ class SidebarMenu extends Widget_1.Widget {
      * initTreeview
      */
     initTreeview() {
-        const oscontent = this._element.parent().find('.os-content');
-        if (oscontent.length > 0) {
-            this._element.detach().appendTo(oscontent);
-        }
-        if (typeof this._ulElement.Treeview === 'function') {
-            this._ulElement.Treeview();
-        }
+        // AdminLTE 4 wires treeview via document-level data-lte-toggle delegation; nothing to init.
     }
 }
 exports.SidebarMenu = SidebarMenu;

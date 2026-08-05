@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Content = void 0;
 /**
- * Content (adopts the AdminLTE .content-wrapper and adds a container-fluid)
+ * Content (adopts the AdminLTE .app-content and adds a container-fluid)
  */
 class Content {
     /**
@@ -26,7 +26,7 @@ class Content {
             this._element = element;
         }
         else {
-            this._element = jQuery('.content-wrapper');
+            this._element = jQuery('.app-content');
         }
         if (this._element.length === 0) {
             throw Error('content element not found!');

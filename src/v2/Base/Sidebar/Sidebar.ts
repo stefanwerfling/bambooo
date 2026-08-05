@@ -37,7 +37,7 @@ export class Sidebar extends Widget {
         }
 
         options.class = [
-            'sidebar',
+            'sidebar-wrapper',
         ].concat(options.class);
 
         let childrens = options.children;

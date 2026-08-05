@@ -41,7 +41,7 @@ export class NavbarPosition extends Widget {
 
         if (opt?.postionType && opt.postionType === NavbarPositionType.right) {
             options.class = [
-                'ml-auto'
+                'ms-auto'
             ].concat(options.class);
         }
 

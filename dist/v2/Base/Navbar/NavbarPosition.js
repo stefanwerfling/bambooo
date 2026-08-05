@@ -33,7 +33,7 @@ class NavbarPosition extends Widget_1.Widget {
         ].concat(options.class);
         if (opt?.postionType && opt.postionType === NavbarPositionType.right) {
             options.class = [
-                'ml-auto'
+                'ms-auto'
             ].concat(options.class);
         }
         super(options);

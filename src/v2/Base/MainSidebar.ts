@@ -37,9 +37,9 @@ export class MainSidebar extends Widget {
         }
 
         options.class = [
-            'main-sidebar',
-            'sidebar-dark-primary',
-            'elevation-4',
+            'app-sidebar',
+            'bg-body-secondary',
+            'shadow',
         ].concat(options.class);
 
         let childrens = options.children;
@@ -57,6 +57,8 @@ export class MainSidebar extends Widget {
         }
 
         super(options);
+
+        this._element.attr('data-bs-theme', 'dark');
     }
 
     /**

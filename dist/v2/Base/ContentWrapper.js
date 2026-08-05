@@ -34,14 +34,14 @@ class ContentWrapper {
             this._element = element;
         }
         else {
-            this._element = jQuery('.content-wrapper');
+            this._element = jQuery('.app-main');
         }
         if (this._element.length === 0) {
             throw Error('content wrapper element not found!');
         }
-        const ch = jQuery('<div class="content-header" />').appendTo(this._element);
+        const ch = jQuery('<div class="app-content-header" />').appendTo(this._element);
         this._contentHeader = new ContentHeader_1.ContentHeader(ch);
-        const c = jQuery('<section class="content" />').appendTo(this._element);
+        const c = jQuery('<div class="app-content" />').appendTo(this._element);
         this._content = new Content_1.Content(c);
     }
     /**

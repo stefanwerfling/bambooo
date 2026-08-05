@@ -25,7 +25,7 @@ class Sidebar extends Widget_1.Widget {
             options.class = [options.class];
         }
         options.class = [
-            'sidebar',
+            'sidebar-wrapper',
         ].concat(options.class);
         let childrens = options.children;
         if (!childrens) {

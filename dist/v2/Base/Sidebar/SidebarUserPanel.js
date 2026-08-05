@@ -34,7 +34,7 @@ class SidebarUserPanel extends Widget_1.Widget {
         if (!Array.isArray(options.class)) {
             options.class = [options.class];
         }
-        options.class = ['user-panel', 'mt-3', 'pb-3', 'mb-3', 'd-flex'].concat(options.class);
+        options.class = ['user-panel', 'p-3', 'd-flex', 'align-items-center'].concat(options.class);
         super(options);
         if (options.image !== undefined) {
             this._image = options.image;
@@ -69,7 +69,7 @@ class SidebarUserPanel extends Widget_1.Widget {
     render() {
         this._element.empty();
         if (this._image !== '') {
-            this._element.append(`<div class="image"><img src="${this._image}" class="img-circle elevation-2" alt="User Image"></div>`);
+            this._element.append(`<div class="image"><img src="${this._image}" class="rounded-circle shadow-sm" alt="User Image"></div>`);
         }
         this._element.append(`<div class="info"><a href="#" class="d-block">${this._username}</a></div>`);
     }

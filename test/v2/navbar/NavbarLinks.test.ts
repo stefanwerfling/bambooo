@@ -58,7 +58,7 @@ describe('Navbar links', (): void => {
         new NavbarLinkFullsize(pos);
         new LeftNavbarPushmenu(pos);
 
-        expect(pos.getElement().find('[data-widget="fullscreen"]').length).toBe(1);
+        expect(pos.getElement().find('[data-lte-toggle="fullscreen"]').length).toBe(1);
         expect(pos.getElement().find('[data-widget="pushmenu"]').length).toBe(1);
     });
 

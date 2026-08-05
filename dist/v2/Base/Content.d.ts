@@ -1,5 +1,5 @@
 /**
- * Content (adopts the AdminLTE .content-wrapper and adds a container-fluid)
+ * Content (adopts the AdminLTE .app-content and adds a container-fluid)
  */
 export declare class Content {
     /**
