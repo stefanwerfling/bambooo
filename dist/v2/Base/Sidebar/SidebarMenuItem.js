@@ -46,8 +46,9 @@ class SidebarMenuItem {
      * Constructor
      * @param {SidebarMenu|SidebarMenuTree} sidebar
      * @param {boolean} isSubItem
+     * @param {SidebarMenuItemOptions} opt
      */
-    constructor(sidebar, isSubItem = false) {
+    constructor(sidebar, isSubItem = false, opt) {
         this._liElement = jQuery('<li class="nav-item" />').appendTo(sidebar.getUlElement());
         this._aElement = jQuery('<a href="#" class="nav-link" />').appendTo(this._liElement);
         this._iElement = jQuery('<i />').appendTo(this._aElement);
@@ -59,6 +60,24 @@ class SidebarMenuItem {
             });
         }
         sidebar.addMenuItem(this);
+        if (opt?.name !== undefined) {
+            this.setName(opt.name);
+        }
+        if (opt?.title !== undefined) {
+            this.setTitle(opt.title);
+        }
+        if (opt?.iconClass !== undefined) {
+            this.setIconClass(opt.iconClass);
+        }
+        if (opt?.symbolColor !== undefined) {
+            this.setSymbolColor(opt.symbolColor);
+        }
+        if (opt?.active !== undefined) {
+            this.setActiv(opt.active);
+        }
+        if (opt?.click !== undefined) {
+            this.setClick(opt.click);
+        }
     }
     /**
      * setSymbolColor

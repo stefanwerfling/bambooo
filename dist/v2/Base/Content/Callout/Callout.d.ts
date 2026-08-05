@@ -15,6 +15,11 @@ export declare enum CalloutType {
 export type CalloutOptions = WidgetOptions & {
     type?: CalloutType;
     title?: string;
+    /**
+     * content appended into the callout body
+     * @member {JQuery|string}
+     */
+    body?: JQuery | string;
 };
 /**
  * Callout object

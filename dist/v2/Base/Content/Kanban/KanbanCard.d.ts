@@ -3,7 +3,16 @@ import { KanbanEntryCard } from './KanbanEntryCard';
 /**
  * KanbanCard options
  */
-export type KanbanCardOptions = CardOptions;
+export type KanbanCardOptions = CardOptions & {
+    /**
+     * entries created inside the kanban card
+     * @member {{title: string|JQuery; cardType?: CardType}[]}
+     */
+    entries?: {
+        title: string | JQuery;
+        cardType?: CardType;
+    }[];
+};
 /**
  * KanbanCard object
  */

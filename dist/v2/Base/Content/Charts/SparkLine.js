@@ -41,6 +41,12 @@ class SparkLine extends Widget_1.Widget {
         if (options.width !== undefined) {
             this._width = options.width;
         }
+        if (options.data !== undefined) {
+            for (const value of options.data) {
+                this.addData(value);
+            }
+            this.print();
+        }
     }
     /**
      * Add a data value

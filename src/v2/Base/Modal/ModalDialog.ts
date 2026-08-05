@@ -36,6 +36,54 @@ export type ModalDialogOptions = WidgetOptions & {
     backdrop?: boolean;
     title?: ComponentContent;
     target?: Component|JQuery|string;
+
+    /**
+     * body content appended into the modal body
+     * @member {ComponentContent|ComponentContent[]}
+     */
+    body?: ComponentContent|ComponentContent[];
+
+    /**
+     * footer content appended into the modal footer
+     * @member {ComponentContent|ComponentContent[]}
+     */
+    footer?: ComponentContent|ComponentContent[];
+
+    /**
+     * add a close button on the footer
+     * @member {{title?: string}}
+     */
+    buttonClose?: {title?: string};
+
+    /**
+     * add a save button on the footer
+     * @member {{title?: string; showLoading?: boolean}}
+     */
+    buttonSave?: {title?: string; showLoading?: boolean};
+
+    /**
+     * on close event
+     * @member {ModalDialogEventFn}
+     */
+    onClose?: ModalDialogEventFn;
+
+    /**
+     * on save event
+     * @member {ModalDialogEventFn}
+     */
+    onSave?: ModalDialogEventFn;
+
+    /**
+     * on hidden event
+     * @member {ModalDialogEventFn}
+     */
+    onHidden?: ModalDialogEventFn;
+
+    /**
+     * set the dialog read only
+     * @member {boolean}
+     */
+    readOnly?: boolean;
 };
 
 /**
@@ -219,6 +267,38 @@ export class ModalDialog extends Widget implements IReadOnly {
 
         if (options.title !== undefined) {
             this.setTitle(options.title);
+        }
+
+        if (options.body !== undefined) {
+            Component.appendContentTo(this.getBody(), options.body);
+        }
+
+        if (options.footer !== undefined) {
+            Component.appendContentTo(this.getFooter(), options.footer);
+        }
+
+        if (options.buttonClose !== undefined) {
+            this.addButtonClose(options.buttonClose.title);
+        }
+
+        if (options.buttonSave !== undefined) {
+            this.addButtonSave(options.buttonSave.title, options.buttonSave.showLoading);
+        }
+
+        if (options.onClose !== undefined) {
+            this.setOnClose(options.onClose);
+        }
+
+        if (options.onSave !== undefined) {
+            this.setOnSave(options.onSave);
+        }
+
+        if (options.onHidden !== undefined) {
+            this.setOnHidden(options.onHidden);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
         }
 
         this.appendTo(options.target ?? 'body');

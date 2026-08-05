@@ -69,6 +69,21 @@ class SmallBox extends Widget_1.Widget {
         this._pElement = jQuery('<p />').appendTo(this._innerElement);
         this._iconElement = jQuery('<div class="icon" />').appendTo(this._element);
         this._footerElement = jQuery('<a href="#" class="small-box-footer"/>').appendTo(this._element);
+        if (options.h3Text !== undefined) {
+            this.setH3Text(options.h3Text);
+        }
+        if (options.h3Sup !== undefined) {
+            this.setH3Sup(options.h3Sup);
+        }
+        if (options.text !== undefined) {
+            this.setText(options.text);
+        }
+        if (options.footTextLink !== undefined) {
+            this.setFootTextLink(options.footTextLink);
+        }
+        if (options.icon !== undefined) {
+            this.setIcon(options.icon);
+        }
     }
     /**
      * Set box background

@@ -47,6 +47,12 @@ class NavTab extends Widget_1.Widget {
                 }
             }
         }
+        if (options.onLoad !== undefined) {
+            this.setOnLoad(options.onLoad);
+        }
+        if (options.selectedTab !== undefined) {
+            this.setTabSelect(options.selectedTab);
+        }
     }
     /**
      * addTab

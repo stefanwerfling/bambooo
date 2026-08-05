@@ -34,6 +34,8 @@ export type ButtonOptions = WidgetOptions & {
     btnClass?: ButtonClass;
     shape?: ButtonShape|string;
     click?: ButtonClickFn;
+    clickEnable?: boolean;
+    disabled?: boolean;
 };
 
 /**
@@ -101,6 +103,14 @@ export class Button extends Widget {
 
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
+        }
+
+        if (options.clickEnable !== undefined) {
+            this.setClickEnable(options.clickEnable);
+        }
+
+        if (options.disabled !== undefined) {
+            this.setDisabled(options.disabled);
         }
     }
 

@@ -46,6 +46,9 @@ class CheckBox extends Widget_1.Widget {
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
         }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * setLabel

@@ -20,6 +20,16 @@ export type ButtonMenuOptions = WidgetOptions & {
     shape?: ButtonShape | string;
     position?: ButtonMenuPosition;
     title?: ComponentContent;
+    /**
+     * menu items added to the dropdown (a divider item adds a divider)
+     * @member {{title?: ComponentContent; click?: ButtonClickFn; icon?: IconFa|string; divider?: boolean}[]}
+     */
+    items?: {
+        title?: ComponentContent;
+        click?: ButtonClickFn;
+        icon?: IconFa | string;
+        divider?: boolean;
+    }[];
 };
 /**
  * ButtonMenu object (a button that opens a Bootstrap 5 dropdown menu)

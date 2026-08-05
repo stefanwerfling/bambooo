@@ -7,6 +7,7 @@ export type TextareaOptions = WidgetOptions & {
     placeholder?: string;
     rows?: number;
     value?: string;
+    readOnly?: boolean;
 };
 /**
  * Textarea form element.

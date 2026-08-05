@@ -5,7 +5,12 @@ import {SelectOption} from './Select';
 /**
  * Multiple options
  */
-export type MultipleOptions = WidgetOptions;
+export type MultipleOptions = WidgetOptions & {
+    limit?: number;
+    values?: SelectOption[];
+    value?: string[];
+    readOnly?: boolean;
+};
 
 /**
  * Multiple (select2 multi-select wrapper)
@@ -33,6 +38,24 @@ export class Multiple extends Widget implements IReadOnly {
         options.element = jQuery<HTMLSelectElement>('<select class="select2bs4" multiple="multiple" data-placeholder="Select a State" style="width: 100%;" />');
 
         super(options);
+
+        if (options.limit !== undefined) {
+            this.setLimit(options.limit);
+        }
+
+        if (options.values !== undefined) {
+            for (const aoption of options.values) {
+                this.addValue(aoption);
+            }
+        }
+
+        if (options.value !== undefined) {
+            this.setValue(options.value);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
 
     /**

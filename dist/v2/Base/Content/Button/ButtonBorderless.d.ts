@@ -7,6 +7,7 @@ export type ButtonBorderlessOptions = WidgetOptions & {
     title?: string;
     icon?: string;
     click?: ButtonDefaultClickFn;
+    clickEnable?: boolean;
 };
 /**
  * ButtonBorderless object

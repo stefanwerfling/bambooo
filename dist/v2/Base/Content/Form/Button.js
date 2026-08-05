@@ -73,6 +73,12 @@ class Button extends Widget_1.Widget {
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
         }
+        if (options.clickEnable !== undefined) {
+            this.setClickEnable(options.clickEnable);
+        }
+        if (options.disabled !== undefined) {
+            this.setDisabled(options.disabled);
+        }
     }
     /**
      * setOnClickFn

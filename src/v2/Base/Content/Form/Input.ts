@@ -43,6 +43,7 @@ export type InputOptions = WidgetOptions & {
     placeholder?: string;
     value?: string;
     typeOptions?: InputTypeOptions;
+    readOnly?: boolean;
 };
 
 /**
@@ -233,6 +234,10 @@ export class Input extends Widget implements IReadOnly {
 
         if (options.value !== undefined) {
             this.setValue(options.value);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
         }
     }
 

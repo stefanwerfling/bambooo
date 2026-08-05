@@ -13,6 +13,21 @@ export type DialogInfoOnContent = (dialog: DialogInfo) => Promise<void>;
  */
 export type DialogInfoOptions = ModalDialogOptions & {
     buttonType?: ButtonClass;
+    /**
+     * message content
+     * @member {JQuery|string}
+     */
+    message?: JQuery | string;
+    /**
+     * ok click function
+     * @member {DialogInfoClickFn}
+     */
+    clickOk?: DialogInfoClickFn;
+    /**
+     * ok button title
+     * @member {string}
+     */
+    buttonOkTitle?: string;
 };
 /**
  * DialogInfo object

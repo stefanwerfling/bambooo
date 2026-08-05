@@ -21,6 +21,8 @@ export type SelectChangeFn = (value: string) => void;
 export type SelectOptions = WidgetOptions & {
     values?: SelectOption[];
     change?: SelectChangeFn;
+    selectedValue?: string;
+    readOnly?: boolean;
 };
 
 /**
@@ -65,6 +67,14 @@ export class Select extends Widget implements IReadOnly {
 
         if (options.values !== undefined) {
             this.setValues(options.values);
+        }
+
+        if (options.selectedValue !== undefined) {
+            this.setSelectedValue(options.selectedValue);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
         }
     }
 

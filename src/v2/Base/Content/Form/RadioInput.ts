@@ -15,6 +15,8 @@ export type RadioInputOptions = WidgetOptions & {
     nameInput: string;
     inputValue?: string;
     checked?: boolean;
+    clickRadio?: RadioInputClickFn;
+    readOnly?: boolean;
 };
 
 /**
@@ -62,6 +64,14 @@ export class RadioInput extends Widget implements IReadOnly {
         this._input = jQuery<HTMLInputElement>(`<input type="text" class="form-control" name="${
             options.nameInput
         }" value="${inputValue}">`).appendTo(this._element);
+
+        if (options.clickRadio !== undefined) {
+            this.setOnClickFnRadio(options.clickRadio);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
 
     /**

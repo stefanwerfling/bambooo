@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.InfoBox = exports.InfoBoxMb = exports.InfoBoxBg = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 const Icon_1 = require("../Icon/Icon");
 /**
@@ -70,6 +71,15 @@ class InfoBox extends Widget_1.Widget {
         }
         options.class = classes.concat(options.class);
         super(options);
+        if (options.icon !== undefined) {
+            this.setIcon(options.icon, options.iconBg ?? InfoBoxBg.none);
+        }
+        if (options.text !== undefined) {
+            Component_1.Component.appendContentTo(this.getTextElement(), options.text);
+        }
+        if (options.number !== undefined) {
+            Component_1.Component.appendContentTo(this.getNumberElement(), options.number);
+        }
     }
     /**
      * setIcon

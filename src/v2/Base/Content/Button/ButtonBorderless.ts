@@ -8,6 +8,7 @@ export type ButtonBorderlessOptions = WidgetOptions & {
     title?: string;
     icon?: string;
     click?: ButtonDefaultClickFn;
+    clickEnable?: boolean;
 };
 
 /**
@@ -55,6 +56,10 @@ export class ButtonBorderless extends Widget {
 
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
+        }
+
+        if (options.clickEnable !== undefined) {
+            this.setClickEnable(options.clickEnable);
         }
     }
 

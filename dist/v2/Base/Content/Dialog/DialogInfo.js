@@ -43,6 +43,15 @@ class DialogInfo extends ModalDialog_1.ModalDialog {
                 this._okFn(event, this);
             }
         });
+        if (options.message !== undefined) {
+            this.setMessage(options.message);
+        }
+        if (options.clickOk !== undefined) {
+            this.setClickOk(options.clickOk);
+        }
+        if (options.buttonOkTitle !== undefined) {
+            this.setButtonOkTitle(options.buttonOkTitle);
+        }
     }
     /**
      * setMessage

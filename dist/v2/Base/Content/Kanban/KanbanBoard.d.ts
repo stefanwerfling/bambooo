@@ -6,6 +6,18 @@ import { KanbanCard } from './KanbanCard';
  */
 export type KanbanBoardOptions = WidgetOptions & {
     heightPercent?: number;
+    /**
+     * kanban cards created on the board (entries nested per card)
+     * @member {{title: string|JQuery; cardType?: CardType; entries?: {title: string|JQuery; cardType?: CardType}[]}[]}
+     */
+    cards?: {
+        title: string | JQuery;
+        cardType?: CardType;
+        entries?: {
+            title: string | JQuery;
+            cardType?: CardType;
+        }[];
+    }[];
 };
 /**
  * Kanban Board

@@ -14,9 +14,13 @@ class SidebarMenuItemBadge {
     /**
      * Constructor
      * @param {SidebarMenuItem} sidebarMenuItem
+     * @param {SidebarMenuItemBadgeOptions} opt
      */
-    constructor(sidebarMenuItem) {
+    constructor(sidebarMenuItem, opt) {
         this._span = jQuery('<span class="badge badge-info right" />').appendTo(sidebarMenuItem.getPElement());
+        if (opt?.content !== undefined) {
+            this.setContent(opt.content);
+        }
     }
     /**
      * Set content

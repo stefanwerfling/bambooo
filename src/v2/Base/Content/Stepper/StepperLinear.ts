@@ -1,4 +1,5 @@
 import Stepper from 'bs-stepper';
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -9,7 +10,26 @@ export type StepperLinearStepEventFn = (indexStep: number) => void;
 /**
  * StepperLinear options
  */
-export type StepperLinearOptions = WidgetOptions;
+export type StepperLinearOptions = WidgetOptions & {
+
+    /**
+     * steps added to the stepper
+     * @member {{label: string|JQuery; content?: ComponentContent|ComponentContent[]}[]}
+     */
+    steps?: {label: string|JQuery; content?: ComponentContent|ComponentContent[]}[];
+
+    /**
+     * step event (action by next/prev to step)
+     * @member {StepperLinearStepEventFn}
+     */
+    stepEvent?: StepperLinearStepEventFn;
+
+    /**
+     * automatically load (init) the stepper after construction
+     * @member {boolean}
+     */
+    autoLoad?: boolean;
+};
 
 /**
  * Stepper linear
@@ -64,6 +84,28 @@ export class StepperLinear extends Widget {
 
         this._header = jQuery<HTMLDivElement>('<div class="bs-stepper-header" role="tablist" />').appendTo(this._element);
         this._content = jQuery<HTMLDivElement>('<div class="bs-stepper-content" />').appendTo(this._element);
+
+        if (options.steps !== undefined) {
+            let stepNumber = 1;
+
+            for (const step of options.steps) {
+                const content = this.addStep(step.label, stepNumber);
+
+                if (step.content !== undefined) {
+                    Component.appendContentTo(content, step.content);
+                }
+
+                stepNumber++;
+            }
+        }
+
+        if (options.stepEvent !== undefined) {
+            this.setStepEvent(options.stepEvent);
+        }
+
+        if (options.autoLoad) {
+            this.load();
+        }
     }
 
     /**

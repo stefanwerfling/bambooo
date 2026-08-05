@@ -10,6 +10,7 @@ export type RadioOptions = WidgetOptions & {
     radioValue: string;
     label?: ComponentContent;
     checked?: boolean;
+    readOnly?: boolean;
 };
 
 /**
@@ -63,6 +64,10 @@ export class Radio extends Widget implements IReadOnly {
         }
 
         this.setChecked(options.checked ?? false);
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
 
     /**

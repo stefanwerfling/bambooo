@@ -18,6 +18,7 @@ export type BlockButtonClickFn = () => void;
  */
 export type BlockButtonOptions = WidgetOptions & {
     blockType?: BlockButtonType;
+    click?: BlockButtonClickFn;
 };
 /**
  * BlockButton object

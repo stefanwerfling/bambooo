@@ -43,6 +43,9 @@ class SidebarUserPanel extends Widget_1.Widget {
             this._username = options.username;
         }
         this.render();
+        if (options.onClick !== undefined) {
+            this.setOnClickFn(options.onClick);
+        }
     }
     /**
      * setImage

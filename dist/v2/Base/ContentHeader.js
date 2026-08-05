@@ -21,8 +21,9 @@ class ContentHeader {
     /**
      * Constructor
      * @param {JQuery} element
+     * @param {ComponentContent} title
      */
-    constructor(element) {
+    constructor(element, title) {
         if (element) {
             this._element = element;
         }
@@ -37,6 +38,9 @@ class ContentHeader {
             '          </div><!-- /.col -->\n' +
             '        </div><!-- /.row -->\n' +
             '      </div><!-- /.container-fluid -->');
+        if (title !== undefined) {
+            this.setTitle(title);
+        }
     }
     /**
      * Return the element

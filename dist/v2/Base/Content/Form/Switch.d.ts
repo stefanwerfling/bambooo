@@ -11,6 +11,8 @@ export type SwitchChangeFn = (value: boolean) => void;
 export type SwitchOptions = WidgetOptions & {
     label?: ComponentContent;
     change?: SwitchChangeFn;
+    enable?: boolean;
+    readOnly?: boolean;
 };
 /**
  * Switch object

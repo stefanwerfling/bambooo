@@ -14,6 +14,7 @@ export type CheckBoxOptions = WidgetOptions & {
     label?: ComponentContent;
     checked?: boolean;
     click?: CheckBoxClickFn;
+    readOnly?: boolean;
 };
 
 /**
@@ -71,6 +72,10 @@ export class CheckBox extends Widget implements IReadOnly {
 
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
         }
     }
 

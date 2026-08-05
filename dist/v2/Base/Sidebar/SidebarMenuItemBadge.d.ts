@@ -1,5 +1,15 @@
 import { SidebarMenuItem } from './SidebarMenuItem';
 /**
+ * SidebarMenuItemBadge options
+ */
+export type SidebarMenuItemBadgeOptions = {
+    /**
+     * Badge content
+     * @member {string|JQuery}
+     */
+    content?: string | JQuery;
+};
+/**
  * Sidebar menu item badge
  */
 export declare class SidebarMenuItemBadge {
@@ -12,8 +22,9 @@ export declare class SidebarMenuItemBadge {
     /**
      * Constructor
      * @param {SidebarMenuItem} sidebarMenuItem
+     * @param {SidebarMenuItemBadgeOptions} opt
      */
-    constructor(sidebarMenuItem: SidebarMenuItem);
+    constructor(sidebarMenuItem: SidebarMenuItem, opt?: SidebarMenuItemBadgeOptions);
     /**
      * Set content
      * @param {string|JQuery} content

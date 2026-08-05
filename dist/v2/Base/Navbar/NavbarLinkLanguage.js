@@ -26,12 +26,21 @@ class NavbarLinkLanguage {
     /**
      * Constructor
      * @param {NavbarPosition} navbarPosition
+     * @param {NavbarLinkLanguageOptions} opt
      */
-    constructor(navbarPosition) {
+    constructor(navbarPosition, opt) {
         this._element = jQuery('<li class="nav-item" />').appendTo(navbarPosition.getElement());
         // Bootstrap 5: data-bs-toggle + dropdown-menu-end
         this._a = jQuery('<a class="nav-link" data-bs-toggle="dropdown" href="#" />').appendTo(this._element);
         this._menu = jQuery('<div class="dropdown-menu dropdown-menu-end p-0" />').appendTo(this._element);
+        if (opt?.langs !== undefined) {
+            for (const entry of opt.langs) {
+                this.addLang(entry.lang, entry.click);
+            }
+        }
+        if (opt?.active !== undefined) {
+            this.setActiv(opt.active, false);
+        }
     }
     /**
      * addLang

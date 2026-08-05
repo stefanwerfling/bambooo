@@ -16,6 +16,12 @@ type FlotPlot = {
 export type LineChartInteractivOptions = WidgetOptions & {
     height?: number;
     totalPoints?: number;
+
+    /**
+     * Initial data series
+     * @member {number[]}
+     */
+    data?: number[];
 };
 
 /**
@@ -112,6 +118,10 @@ export class LineChartInteractiv extends Widget {
             );
         } else {
             console.log('LineChartInteractiv: jQuery.plot (Flot) not found!');
+        }
+
+        if (options.data !== undefined) {
+            this.updateData(options.data);
         }
     }
 

@@ -24,6 +24,8 @@ const Table_1 = require("./Base/Content/Table/Table");
 const Td_1 = require("./Base/Content/Table/Td");
 const Th_1 = require("./Base/Content/Table/Th");
 const Tr_1 = require("./Base/Content/Table/Tr");
+const BaseMap_1 = require("./Base/Map/BaseMap");
+const TileMapLayer_1 = require("./Base/Map/TileMapLayer");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -182,12 +184,25 @@ new ButtonDefault_1.ButtonDefault({
         stepper.next();
     }
 }).appendTo(stepperNav);
-const board = new KanbanBoard_1.KanbanBoard({ heightPercent: 100 });
-const todo = board.createKanbanCard('To Do');
-todo.createEntry('Design the API');
-todo.createEntry('Write the tests');
-const doing = board.createKanbanCard('Doing');
-doing.createEntry('Port Batch 4');
+// Fully declarative: columns and their entries nested through the constructor.
+const board = new KanbanBoard_1.KanbanBoard({
+    heightPercent: 100,
+    cards: [
+        {
+            title: 'To Do',
+            entries: [
+                { title: 'Design the API' },
+                { title: 'Write the tests' }
+            ]
+        },
+        {
+            title: 'Doing',
+            entries: [
+                { title: 'Port Batch 4' }
+            ]
+        }
+    ]
+});
 board.appendTo('body');
 // Demo: v2 Modal (Batch 4b) — button opens a confirm dialog ---------------------------------------------------------
 const modalRow = jQuery('<div style="margin: 8px 0;"></div>').appendTo('body');
@@ -205,3 +220,20 @@ new ButtonDefault_1.ButtonDefault({
         });
     }
 }).appendTo(modalRow);
+// Demo: v2 Map (OpenLayers) — fully declarative, layers nested via constructor --------------------------------------
+const mapRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+const map = new BaseMap_1.BaseMap({
+    height: 400,
+    initialCenterLonLat: [11.030, 47.739],
+    initialZoom: 4,
+    layers: [
+        new TileMapLayer_1.TileMapLayer({
+            name: 'osm',
+            title: 'OpenStreetMap',
+            base: true
+        })
+    ]
+});
+map.appendTo(mapRow);
+// OL needs a size recalculation once the container is in the DOM.
+map.updateSize();

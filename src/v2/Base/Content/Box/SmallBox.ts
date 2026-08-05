@@ -15,6 +15,36 @@ export enum SmallBoxBg {
  */
 export type SmallBoxOptions = WidgetOptions & {
     bg?: SmallBoxBg;
+
+    /**
+     * h3 text
+     * @member {string}
+     */
+    h3Text?: string;
+
+    /**
+     * h3 sup text
+     * @member {string}
+     */
+    h3Sup?: string;
+
+    /**
+     * paragraph text
+     * @member {string}
+     */
+    text?: string;
+
+    /**
+     * footer link text
+     * @member {string}
+     */
+    footTextLink?: string;
+
+    /**
+     * icon class
+     * @member {string}
+     */
+    icon?: string;
 };
 
 /**
@@ -86,6 +116,26 @@ export class SmallBox extends Widget {
         this._pElement = jQuery<HTMLElement>('<p />').appendTo(this._innerElement);
         this._iconElement = jQuery<HTMLDivElement>('<div class="icon" />').appendTo(this._element);
         this._footerElement = jQuery<HTMLAnchorElement>('<a href="#" class="small-box-footer"/>').appendTo(this._element);
+
+        if (options.h3Text !== undefined) {
+            this.setH3Text(options.h3Text);
+        }
+
+        if (options.h3Sup !== undefined) {
+            this.setH3Sup(options.h3Sup);
+        }
+
+        if (options.text !== undefined) {
+            this.setText(options.text);
+        }
+
+        if (options.footTextLink !== undefined) {
+            this.setFootTextLink(options.footTextLink);
+        }
+
+        if (options.icon !== undefined) {
+            this.setIcon(options.icon);
+        }
     }
 
     /**

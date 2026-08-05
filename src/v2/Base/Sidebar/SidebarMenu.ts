@@ -4,7 +4,14 @@ import {SidebarMenuItem} from './SidebarMenuItem';
 /**
  * SidebarMenu options
  */
-export type SidebarMenuOptions = WidgetOptions;
+export type SidebarMenuOptions = WidgetOptions & {
+
+    /**
+     * Initial menu items
+     * @member {SidebarMenuItem[]}
+     */
+    items?: SidebarMenuItem[];
+};
 
 /**
  * SidebarMenu object (the sidebar nav + treeview list)
@@ -41,6 +48,12 @@ export class SidebarMenu extends Widget {
         super(options);
 
         this._ulElement = jQuery('<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false" />').appendTo(this._element);
+
+        if (options.items !== undefined) {
+            for (const item of options.items) {
+                this.addMenuItem(item);
+            }
+        }
     }
 
     /**

@@ -13,6 +13,8 @@ export type SwitchChangeFn = (value: boolean) => void;
 export type SwitchOptions = WidgetOptions & {
     label?: ComponentContent;
     change?: SwitchChangeFn;
+    enable?: boolean;
+    readOnly?: boolean;
 };
 
 /**
@@ -68,6 +70,14 @@ export class Switch extends Widget implements IReadOnly {
 
         if (options.change !== undefined) {
             this.setChangeFn(options.change);
+        }
+
+        if (options.enable !== undefined) {
+            this.setEnable(options.enable);
+        }
+
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
         }
     }
 

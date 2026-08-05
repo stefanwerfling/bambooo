@@ -4,7 +4,9 @@ import {Textarea, TextareaOptions} from './Textarea';
 /**
  * Summernote options
  */
-export type SummernoteOptions = TextareaOptions;
+export type SummernoteOptions = TextareaOptions & {
+    enable?: boolean;
+};
 
 /**
  * Summernote (WYSIWYG editor over a Textarea, uses the global summernote plugin)
@@ -26,6 +28,10 @@ export class Summernote extends Textarea implements IReadOnly {
         super(opt);
 
         this.create(false);
+
+        if (opt?.enable !== undefined) {
+            this.setEnable(opt.enable);
+        }
     }
 
     /**

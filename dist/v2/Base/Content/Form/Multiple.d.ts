@@ -4,7 +4,12 @@ import { SelectOption } from './Select';
 /**
  * Multiple options
  */
-export type MultipleOptions = WidgetOptions;
+export type MultipleOptions = WidgetOptions & {
+    limit?: number;
+    values?: SelectOption[];
+    value?: string[];
+    readOnly?: boolean;
+};
 /**
  * Multiple (select2 multi-select wrapper)
  */

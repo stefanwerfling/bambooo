@@ -6,6 +6,41 @@ import { SidebarMenuTree } from './SidebarMenuTree';
  */
 export type SidebarMenuItemClickFn = (event: JQuery.ClickEvent) => void;
 /**
+ * SidebarMenuItem options
+ */
+export type SidebarMenuItemOptions = {
+    /**
+     * Name
+     * @member {string}
+     */
+    name?: string;
+    /**
+     * Title
+     * @member {ComponentContent}
+     */
+    title?: ComponentContent;
+    /**
+     * Icon class
+     * @member {string}
+     */
+    iconClass?: string;
+    /**
+     * Symbol color
+     * @member {string}
+     */
+    symbolColor?: string;
+    /**
+     * Active state
+     * @member {boolean}
+     */
+    active?: boolean;
+    /**
+     * On click callback
+     * @member {SidebarMenuItemClickFn}
+     */
+    click?: SidebarMenuItemClickFn;
+};
+/**
  * SidebarMenuItem
  */
 export declare class SidebarMenuItem {
@@ -49,8 +84,9 @@ export declare class SidebarMenuItem {
      * Constructor
      * @param {SidebarMenu|SidebarMenuTree} sidebar
      * @param {boolean} isSubItem
+     * @param {SidebarMenuItemOptions} opt
      */
-    constructor(sidebar: SidebarMenu | SidebarMenuTree, isSubItem?: boolean);
+    constructor(sidebar: SidebarMenu | SidebarMenuTree, isSubItem?: boolean, opt?: SidebarMenuItemOptions);
     /**
      * setSymbolColor
      * @param {string} acolor

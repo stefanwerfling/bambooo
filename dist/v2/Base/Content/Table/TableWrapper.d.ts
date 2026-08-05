@@ -13,8 +13,18 @@ export type TableRowRenderer<T> = (table: Table, item: T) => void;
 /**
  * TableWrapper options
  */
-export type TableWrapperOptions = WidgetOptions & {
+export type TableWrapperOptions<T> = WidgetOptions & {
     tableOptions?: TableStyleOptions;
+    /**
+     * Data loader for the table data source
+     * @member {TableDataLoader<T>}
+     */
+    loader?: TableDataLoader<T>;
+    /**
+     * Row renderer for the table data source
+     * @member {TableRowRenderer<T>}
+     */
+    renderer?: TableRowRenderer<T>;
 };
 /**
  * TableWrapper object
@@ -71,9 +81,9 @@ export declare class TableWrapper<T> extends Widget {
     protected _renderer?: TableRowRenderer<T>;
     /**
      * Constructor
-     * @param {TableWrapperOptions} opt
+     * @param {TableWrapperOptions<T>} opt
      */
-    constructor(opt?: TableWrapperOptions);
+    constructor(opt?: TableWrapperOptions<T>);
     /**
      * Init observer
      * @protected

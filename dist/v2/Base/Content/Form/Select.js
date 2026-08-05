@@ -35,6 +35,12 @@ class Select extends Widget_1.Widget {
         if (options.values !== undefined) {
             this.setValues(options.values);
         }
+        if (options.selectedValue !== undefined) {
+            this.setSelectedValue(options.selectedValue);
+        }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * setValues

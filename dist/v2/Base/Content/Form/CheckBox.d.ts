@@ -12,6 +12,7 @@ export type CheckBoxOptions = WidgetOptions & {
     label?: ComponentContent;
     checked?: boolean;
     click?: CheckBoxClickFn;
+    readOnly?: boolean;
 };
 /**
  * CheckBox object

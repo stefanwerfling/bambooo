@@ -10,6 +10,7 @@ export type SwitchTimeoutFn = () => void;
  */
 export type SwitchTimerOptions = SwitchOptions & {
     timeoutSec: number;
+    timeoutFn?: SwitchTimeoutFn;
 };
 
 /**
@@ -69,6 +70,10 @@ export class SwitchTimer extends Switch {
                 this._stopInterval();
             }
         });
+
+        if (opt.timeoutFn !== undefined) {
+            this.setTimeoutFn(opt.timeoutFn);
+        }
     }
 
     /**

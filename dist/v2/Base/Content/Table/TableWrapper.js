@@ -58,7 +58,7 @@ class TableWrapper extends Widget_1.Widget {
     _renderer;
     /**
      * Constructor
-     * @param {TableWrapperOptions} opt
+     * @param {TableWrapperOptions<T>} opt
      */
     constructor(opt) {
         let options = {};
@@ -78,6 +78,9 @@ class TableWrapper extends Widget_1.Widget {
         this._table.appendTo(this._element);
         this._sentinel = jQuery('<div class="table-sentinel" style="height:1px"></div>').appendTo(this._element);
         this._initObserver();
+        if (options.loader !== undefined && options.renderer !== undefined) {
+            this.setDataSource(options.loader, options.renderer);
+        }
     }
     /**
      * Init observer

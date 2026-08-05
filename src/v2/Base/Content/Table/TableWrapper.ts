@@ -16,8 +16,20 @@ export type TableRowRenderer<T> = (table: Table, item: T) => void;
 /**
  * TableWrapper options
  */
-export type TableWrapperOptions = WidgetOptions & {
+export type TableWrapperOptions<T> = WidgetOptions & {
     tableOptions?: TableStyleOptions;
+
+    /**
+     * Data loader for the table data source
+     * @member {TableDataLoader<T>}
+     */
+    loader?: TableDataLoader<T>;
+
+    /**
+     * Row renderer for the table data source
+     * @member {TableRowRenderer<T>}
+     */
+    renderer?: TableRowRenderer<T>;
 };
 
 /**
@@ -84,10 +96,10 @@ export class TableWrapper<T> extends Widget {
 
     /**
      * Constructor
-     * @param {TableWrapperOptions} opt
+     * @param {TableWrapperOptions<T>} opt
      */
-    public constructor(opt?: TableWrapperOptions) {
-        let options: TableWrapperOptions = {};
+    public constructor(opt?: TableWrapperOptions<T>) {
+        let options: TableWrapperOptions<T> = {};
 
         if (opt) {
             options = opt;
@@ -113,6 +125,10 @@ export class TableWrapper<T> extends Widget {
         this._sentinel = jQuery<HTMLDivElement>('<div class="table-sentinel" style="height:1px"></div>').appendTo(this._element);
 
         this._initObserver();
+
+        if (options.loader !== undefined && options.renderer !== undefined) {
+            this.setDataSource(options.loader, options.renderer);
+        }
     }
 
     /**

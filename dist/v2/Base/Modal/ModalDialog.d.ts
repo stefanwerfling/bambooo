@@ -30,6 +30,51 @@ export type ModalDialogOptions = WidgetOptions & {
     backdrop?: boolean;
     title?: ComponentContent;
     target?: Component | JQuery | string;
+    /**
+     * body content appended into the modal body
+     * @member {ComponentContent|ComponentContent[]}
+     */
+    body?: ComponentContent | ComponentContent[];
+    /**
+     * footer content appended into the modal footer
+     * @member {ComponentContent|ComponentContent[]}
+     */
+    footer?: ComponentContent | ComponentContent[];
+    /**
+     * add a close button on the footer
+     * @member {{title?: string}}
+     */
+    buttonClose?: {
+        title?: string;
+    };
+    /**
+     * add a save button on the footer
+     * @member {{title?: string; showLoading?: boolean}}
+     */
+    buttonSave?: {
+        title?: string;
+        showLoading?: boolean;
+    };
+    /**
+     * on close event
+     * @member {ModalDialogEventFn}
+     */
+    onClose?: ModalDialogEventFn;
+    /**
+     * on save event
+     * @member {ModalDialogEventFn}
+     */
+    onSave?: ModalDialogEventFn;
+    /**
+     * on hidden event
+     * @member {ModalDialogEventFn}
+     */
+    onHidden?: ModalDialogEventFn;
+    /**
+     * set the dialog read only
+     * @member {boolean}
+     */
+    readOnly?: boolean;
 };
 /**
  * ModalDialog object

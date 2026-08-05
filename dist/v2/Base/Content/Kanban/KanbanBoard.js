@@ -37,6 +37,16 @@ class KanbanBoard extends Widget_1.Widget {
         });
         const heightPercent = options.heightPercent ?? 100;
         this._container = jQuery(`<div class="container-fluid h-${heightPercent}" />`).appendTo(this._element);
+        if (options.cards !== undefined) {
+            for (const card of options.cards) {
+                const kanbanCard = this.createKanbanCard(card.title, card.cardType);
+                if (card.entries !== undefined) {
+                    for (const entry of card.entries) {
+                        kanbanCard.createEntry(entry.title, entry.cardType);
+                    }
+                }
+            }
+        }
     }
     /**
      * Create a Kanban card

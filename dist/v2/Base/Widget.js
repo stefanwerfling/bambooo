@@ -30,6 +30,14 @@ class Widget extends Component_1.Component {
             if (opt.class) {
                 this.setClass(opt.class);
             }
+            if (opt.visible !== undefined) {
+                if (opt.visible) {
+                    this.show();
+                }
+                else {
+                    this.hide();
+                }
+            }
         }
     }
     /**

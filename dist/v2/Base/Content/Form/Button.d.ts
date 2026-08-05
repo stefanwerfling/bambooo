@@ -30,6 +30,8 @@ export type ButtonOptions = WidgetOptions & {
     btnClass?: ButtonClass;
     shape?: ButtonShape | string;
     click?: ButtonClickFn;
+    clickEnable?: boolean;
+    disabled?: boolean;
 };
 /**
  * Button object

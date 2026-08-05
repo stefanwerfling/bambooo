@@ -7,7 +7,7 @@ import {NavbarPosition, NavbarPositionType} from './NavbarPosition';
  */
 export type NavbarOptions = WidgetOptions & {
     left?: NavbarPosition;
-    right?: NavbarPosition
+    right?: NavbarPosition;
 };
 
 /**
@@ -64,6 +64,8 @@ export class Navbar extends Widget {
             });
         }
 
+        const right = options.right;
+
         let children: (Component|JQuery|string|ComponentChildrenFunc)[] = [];
 
         if (options.children) {
@@ -72,6 +74,10 @@ export class Navbar extends Widget {
 
         const baseChildren: (Component|JQuery|string|ComponentChildrenFunc)[] = [left];
 
+        if (right) {
+            baseChildren.push(right);
+        }
+
         children = baseChildren.concat(children);
 
         options.children = children;
@@ -79,6 +85,10 @@ export class Navbar extends Widget {
         super(options);
 
         this._left = left;
+
+        if (right) {
+            this._right = right;
+        }
     }
 
     /**

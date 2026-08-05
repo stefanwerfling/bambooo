@@ -13,6 +13,8 @@ export type RadioInputOptions = WidgetOptions & {
     nameInput: string;
     inputValue?: string;
     checked?: boolean;
+    clickRadio?: RadioInputClickFn;
+    readOnly?: boolean;
 };
 /**
  * RadioInput object

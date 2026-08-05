@@ -5,6 +5,11 @@ import { Widget, WidgetOptions } from '../../Widget';
 export type SparkLineOptions = WidgetOptions & {
     height?: number;
     width?: number;
+    /**
+     * Initial data values
+     * @member {number[]}
+     */
+    data?: number[];
 };
 /**
  * SparkLine (uses the global Sparkline library)

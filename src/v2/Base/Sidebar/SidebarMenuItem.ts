@@ -8,6 +8,48 @@ import {SidebarMenuTree} from './SidebarMenuTree';
 export type SidebarMenuItemClickFn = (event: JQuery.ClickEvent) => void;
 
 /**
+ * SidebarMenuItem options
+ */
+export type SidebarMenuItemOptions = {
+
+    /**
+     * Name
+     * @member {string}
+     */
+    name?: string;
+
+    /**
+     * Title
+     * @member {ComponentContent}
+     */
+    title?: ComponentContent;
+
+    /**
+     * Icon class
+     * @member {string}
+     */
+    iconClass?: string;
+
+    /**
+     * Symbol color
+     * @member {string}
+     */
+    symbolColor?: string;
+
+    /**
+     * Active state
+     * @member {boolean}
+     */
+    active?: boolean;
+
+    /**
+     * On click callback
+     * @member {SidebarMenuItemClickFn}
+     */
+    click?: SidebarMenuItemClickFn;
+};
+
+/**
  * SidebarMenuItem
  */
 export class SidebarMenuItem {
@@ -58,8 +100,9 @@ export class SidebarMenuItem {
      * Constructor
      * @param {SidebarMenu|SidebarMenuTree} sidebar
      * @param {boolean} isSubItem
+     * @param {SidebarMenuItemOptions} opt
      */
-    public constructor(sidebar: SidebarMenu|SidebarMenuTree, isSubItem: boolean = false) {
+    public constructor(sidebar: SidebarMenu|SidebarMenuTree, isSubItem: boolean = false, opt?: SidebarMenuItemOptions) {
         this._liElement = jQuery('<li class="nav-item" />').appendTo(sidebar.getUlElement());
         this._aElement = jQuery('<a href="#" class="nav-link" />').appendTo(this._liElement);
         this._iElement = jQuery('<i />').appendTo(this._aElement);
@@ -73,6 +116,30 @@ export class SidebarMenuItem {
         }
 
         sidebar.addMenuItem(this);
+
+        if (opt?.name !== undefined) {
+            this.setName(opt.name);
+        }
+
+        if (opt?.title !== undefined) {
+            this.setTitle(opt.title);
+        }
+
+        if (opt?.iconClass !== undefined) {
+            this.setIconClass(opt.iconClass);
+        }
+
+        if (opt?.symbolColor !== undefined) {
+            this.setSymbolColor(opt.symbolColor);
+        }
+
+        if (opt?.active !== undefined) {
+            this.setActiv(opt.active);
+        }
+
+        if (opt?.click !== undefined) {
+            this.setClick(opt.click);
+        }
     }
 
     /**

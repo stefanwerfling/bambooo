@@ -39,6 +39,9 @@ class ButtonBorderless extends Widget_1.Widget {
         if (options.click !== undefined) {
             this.setOnClickFn(options.click);
         }
+        if (options.clickEnable !== undefined) {
+            this.setClickEnable(options.clickEnable);
+        }
     }
     /**
      * Set value

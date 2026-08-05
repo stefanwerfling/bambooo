@@ -7,6 +7,12 @@ import {KanbanCard} from './KanbanCard';
  */
 export type KanbanBoardOptions = WidgetOptions & {
     heightPercent?: number;
+
+    /**
+     * kanban cards created on the board (entries nested per card)
+     * @member {{title: string|JQuery; cardType?: CardType; entries?: {title: string|JQuery; cardType?: CardType}[]}[]}
+     */
+    cards?: {title: string|JQuery; cardType?: CardType; entries?: {title: string|JQuery; cardType?: CardType}[]}[];
 };
 
 /**
@@ -52,6 +58,18 @@ export class KanbanBoard extends Widget {
 
         const heightPercent = options.heightPercent ?? 100;
         this._container = jQuery<HTMLDivElement>(`<div class="container-fluid h-${heightPercent}" />`).appendTo(this._element);
+
+        if (options.cards !== undefined) {
+            for (const card of options.cards) {
+                const kanbanCard = this.createKanbanCard(card.title, card.cardType);
+
+                if (card.entries !== undefined) {
+                    for (const entry of card.entries) {
+                        kanbanCard.createEntry(entry.title, entry.cardType);
+                    }
+                }
+            }
+        }
     }
 
     /**

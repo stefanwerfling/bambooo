@@ -52,6 +52,9 @@ class SwitchTimer extends Switch_1.Switch {
                 this._stopInterval();
             }
         });
+        if (opt.timeoutFn !== undefined) {
+            this.setTimeoutFn(opt.timeoutFn);
+        }
     }
     /**
      * Start the interval

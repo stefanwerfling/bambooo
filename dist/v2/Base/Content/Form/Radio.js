@@ -39,6 +39,9 @@ class Radio extends Widget_1.Widget {
             this.setLabel(options.label);
         }
         this.setChecked(options.checked ?? false);
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * Create the label object element

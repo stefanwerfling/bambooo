@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.StepperLinear = void 0;
 const bs_stepper_1 = __importDefault(require("bs-stepper"));
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * Stepper linear
@@ -48,6 +49,22 @@ class StepperLinear extends Widget_1.Widget {
         super(options);
         this._header = jQuery('<div class="bs-stepper-header" role="tablist" />').appendTo(this._element);
         this._content = jQuery('<div class="bs-stepper-content" />').appendTo(this._element);
+        if (options.steps !== undefined) {
+            let stepNumber = 1;
+            for (const step of options.steps) {
+                const content = this.addStep(step.label, stepNumber);
+                if (step.content !== undefined) {
+                    Component_1.Component.appendContentTo(content, step.content);
+                }
+                stepNumber++;
+            }
+        }
+        if (options.stepEvent !== undefined) {
+            this.setStepEvent(options.stepEvent);
+        }
+        if (options.autoLoad) {
+            this.load();
+        }
     }
     /**
      * Add a step

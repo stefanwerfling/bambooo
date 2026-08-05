@@ -13,6 +13,31 @@ export declare enum SmallBoxBg {
  */
 export type SmallBoxOptions = WidgetOptions & {
     bg?: SmallBoxBg;
+    /**
+     * h3 text
+     * @member {string}
+     */
+    h3Text?: string;
+    /**
+     * h3 sup text
+     * @member {string}
+     */
+    h3Sup?: string;
+    /**
+     * paragraph text
+     * @member {string}
+     */
+    text?: string;
+    /**
+     * footer link text
+     * @member {string}
+     */
+    footTextLink?: string;
+    /**
+     * icon class
+     * @member {string}
+     */
+    icon?: string;
 };
 /**
  * SmallBox object

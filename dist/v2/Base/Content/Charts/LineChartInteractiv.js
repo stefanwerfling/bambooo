@@ -81,6 +81,9 @@ class LineChartInteractiv extends Widget_1.Widget {
         else {
             console.log('LineChartInteractiv: jQuery.plot (Flot) not found!');
         }
+        if (options.data !== undefined) {
+            this.updateData(options.data);
+        }
     }
     /**
      * Apply the size

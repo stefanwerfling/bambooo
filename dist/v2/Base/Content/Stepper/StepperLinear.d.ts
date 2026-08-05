@@ -1,4 +1,5 @@
 import Stepper from 'bs-stepper';
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * Event step event (action by next/prev to step)
@@ -7,7 +8,26 @@ export type StepperLinearStepEventFn = (indexStep: number) => void;
 /**
  * StepperLinear options
  */
-export type StepperLinearOptions = WidgetOptions;
+export type StepperLinearOptions = WidgetOptions & {
+    /**
+     * steps added to the stepper
+     * @member {{label: string|JQuery; content?: ComponentContent|ComponentContent[]}[]}
+     */
+    steps?: {
+        label: string | JQuery;
+        content?: ComponentContent | ComponentContent[];
+    }[];
+    /**
+     * step event (action by next/prev to step)
+     * @member {StepperLinearStepEventFn}
+     */
+    stepEvent?: StepperLinearStepEventFn;
+    /**
+     * automatically load (init) the stepper after construction
+     * @member {boolean}
+     */
+    autoLoad?: boolean;
+};
 /**
  * Stepper linear
  */

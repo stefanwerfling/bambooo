@@ -131,6 +131,9 @@ class Card extends Widget_1.Widget {
         if (options.footer !== undefined) {
             Component_1.Component.appendContentTo(this.getFooterElement(), options.footer);
         }
+        if (options.headerVisible === false) {
+            this.hideHeader();
+        }
     }
     /**
      * getMainElement

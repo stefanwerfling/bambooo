@@ -3,7 +3,13 @@ import { SidebarMenuItem } from './SidebarMenuItem';
 /**
  * SidebarMenu options
  */
-export type SidebarMenuOptions = WidgetOptions;
+export type SidebarMenuOptions = WidgetOptions & {
+    /**
+     * Initial menu items
+     * @member {SidebarMenuItem[]}
+     */
+    items?: SidebarMenuItem[];
+};
 /**
  * SidebarMenu object (the sidebar nav + treeview list)
  */

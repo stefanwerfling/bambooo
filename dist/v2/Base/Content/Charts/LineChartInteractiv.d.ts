@@ -14,6 +14,11 @@ type FlotPlot = {
 export type LineChartInteractivOptions = WidgetOptions & {
     height?: number;
     totalPoints?: number;
+    /**
+     * Initial data series
+     * @member {number[]}
+     */
+    data?: number[];
 };
 /**
  * LineChartInteractiv (uses the global jQuery.plot / Flot library)

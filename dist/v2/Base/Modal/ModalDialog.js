@@ -168,6 +168,30 @@ class ModalDialog extends Widget_1.Widget {
         if (options.title !== undefined) {
             this.setTitle(options.title);
         }
+        if (options.body !== undefined) {
+            Component_1.Component.appendContentTo(this.getBody(), options.body);
+        }
+        if (options.footer !== undefined) {
+            Component_1.Component.appendContentTo(this.getFooter(), options.footer);
+        }
+        if (options.buttonClose !== undefined) {
+            this.addButtonClose(options.buttonClose.title);
+        }
+        if (options.buttonSave !== undefined) {
+            this.addButtonSave(options.buttonSave.title, options.buttonSave.showLoading);
+        }
+        if (options.onClose !== undefined) {
+            this.setOnClose(options.onClose);
+        }
+        if (options.onSave !== undefined) {
+            this.setOnSave(options.onSave);
+        }
+        if (options.onHidden !== undefined) {
+            this.setOnHidden(options.onHidden);
+        }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
         this.appendTo(options.target ?? 'body');
     }
     /**

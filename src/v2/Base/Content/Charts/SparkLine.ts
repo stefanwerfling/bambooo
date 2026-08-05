@@ -14,6 +14,12 @@ type SparklineCtor = new (element: HTMLElement, options: object) => {
 export type SparkLineOptions = WidgetOptions & {
     height?: number;
     width?: number;
+
+    /**
+     * Initial data values
+     * @member {number[]}
+     */
+    data?: number[];
 };
 
 /**
@@ -63,6 +69,14 @@ export class SparkLine extends Widget {
 
         if (options.width !== undefined) {
             this._width = options.width;
+        }
+
+        if (options.data !== undefined) {
+            for (const value of options.data) {
+                this.addData(value);
+            }
+
+            this.print();
         }
     }
 

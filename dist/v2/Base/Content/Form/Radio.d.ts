@@ -9,6 +9,7 @@ export type RadioOptions = WidgetOptions & {
     radioValue: string;
     label?: ComponentContent;
     checked?: boolean;
+    readOnly?: boolean;
 };
 /**
  * Radio object

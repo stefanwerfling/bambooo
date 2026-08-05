@@ -52,6 +52,12 @@ export type CardOptions = WidgetOptions & {
     header?: ComponentContent|ComponentContent[];
     body?: ComponentContent|ComponentContent[];
     footer?: ComponentContent|ComponentContent[];
+
+    /**
+     * whether the card header is visible (false hides it)
+     * @member {boolean}
+     */
+    headerVisible?: boolean;
 };
 
 /**
@@ -168,6 +174,10 @@ export class Card extends Widget {
 
         if (options.footer !== undefined) {
             Component.appendContentTo(this.getFooterElement(), options.footer);
+        }
+
+        if (options.headerVisible === false) {
+            this.hideHeader();
         }
     }
 

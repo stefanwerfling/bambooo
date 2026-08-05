@@ -46,6 +46,45 @@ class SearchWidget extends Widget_1.Widget {
         super(options);
         this._select = jQuery('<select class="select2bs4" multiple="multiple" style="width: 100%;">').appendTo(this._element);
         this._updateSelect();
+        if (options.placeholder !== undefined) {
+            this.setPlaceholder(options.placeholder);
+        }
+        if (options.data !== undefined) {
+            this.setData(options.data);
+        }
+        if (options.requestUrl !== undefined) {
+            this.setRequestUrl(options.requestUrl);
+        }
+        if (options.requestTransport !== undefined) {
+            this.setRequestTransport(options.requestTransport);
+        }
+        if (options.allowClear !== undefined) {
+            this.setAllowClear(options.allowClear);
+        }
+        if (options.maximumSelectionLength !== undefined) {
+            this.setMaximumSelectionLength(options.maximumSelectionLength);
+        }
+        if (options.onTemplateResult !== undefined) {
+            this.setOnTemplateResult(options.onTemplateResult);
+        }
+        if (options.onTemplateSelection !== undefined) {
+            this.setOnTemplateSelection(options.onTemplateSelection);
+        }
+        if (options.onSelect !== undefined) {
+            this.setOnSelect(options.onSelect);
+        }
+        if (options.onUnselect !== undefined) {
+            this.setOnUnselect(options.onUnselect);
+        }
+        if (options.onSelecting !== undefined) {
+            this.setOnSelecting(options.onSelecting);
+        }
+        if (options.value !== undefined) {
+            this.setValue(options.value);
+        }
+        if (options.values !== undefined) {
+            this.setValues(options.values);
+        }
     }
     /**
      * Set read only

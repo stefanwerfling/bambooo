@@ -4,7 +4,14 @@ import {KanbanEntryCard} from './KanbanEntryCard';
 /**
  * KanbanCard options
  */
-export type KanbanCardOptions = CardOptions;
+export type KanbanCardOptions = CardOptions & {
+
+    /**
+     * entries created inside the kanban card
+     * @member {{title: string|JQuery; cardType?: CardType}[]}
+     */
+    entries?: {title: string|JQuery; cardType?: CardType}[];
+};
 
 /**
  * KanbanCard object
@@ -31,6 +38,12 @@ export class KanbanCard extends Card {
         }
 
         super(options);
+
+        if (options.entries !== undefined) {
+            for (const entry of options.entries) {
+                this.createEntry(entry.title, entry.cardType);
+            }
+        }
     }
 
     /**

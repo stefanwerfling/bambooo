@@ -306,6 +306,11 @@ export {SparkLineOptions as SparkLineOptions2, SparkLine as SparkLine2} from './
 export {LineChartInteractivOptions as LineChartInteractivOptions2, LineChartInteractiv as LineChartInteractiv2} from './v2/Base/Content/Charts/LineChartInteractiv.js';
 export {SvgLineChartPadding as SvgLineChartPadding2, SvgLineChartFormatFn as SvgLineChartFormatFn2, SvgLineChartOptions as SvgLineChartOptions2, SvgLineChart as SvgLineChart2} from './v2/Base/Content/Charts/SvgLineChart.js';
 
+// ## Content - Map (optional; requires the `ol` peer dependency)
+export {MapLayerOptions as MapLayerOptions2, MapLayer as MapLayer2} from './v2/Base/Map/MapLayer.js';
+export {BaseMapLoadOptions as BaseMapLoadOptions2, BaseMapOptions as BaseMapOptions2, BaseMap as BaseMap2} from './v2/Base/Map/BaseMap.js';
+export {TileMapLayerOptions as TileMapLayerOptions2, TileMapLayer as TileMapLayer2} from './v2/Base/Map/TileMapLayer.js';
+
 // ## Modal
 export {ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2} from './v2/Base/Modal/ModalDialog.js';
 
@@ -355,12 +360,12 @@ export {LeftNavbarLinkFn as LeftNavbarLinkFn2, LeftNavbarLink as LeftNavbarLink2
 export {LeftNavbarPushmenu as LeftNavbarPushmenu2} from './v2/Base/Navbar/LeftNavbarPushmenu.js';
 export {NavbarLinkButtonFn as NavbarLinkButtonFn2, NavbarLinkButton as NavbarLinkButton2} from './v2/Base/Navbar/NavbarLinkButton.js';
 export {NavbarLinkFullsize as NavbarLinkFullsize2} from './v2/Base/Navbar/NavbarLinkFullsize.js';
-export {ChangeLangClickFn as ChangeLangClickFn2, NavbarLinkLanguage as NavbarLinkLanguage2} from './v2/Base/Navbar/NavbarLinkLanguage.js';
+export {ChangeLangClickFn as ChangeLangClickFn2, NavbarLinkLanguageOptions as NavbarLinkLanguageOptions2, NavbarLinkLanguage as NavbarLinkLanguage2} from './v2/Base/Navbar/NavbarLinkLanguage.js';
 export {SidebarLogoOptionTitle as SidebarLogoOptionTitle2, SidebarLogoOptionImage as SidebarLogoOptionImage2, SidebarLogoOptions as SidebarLogoOptions2, SidebarLogo as SidebarLogo2} from './v2/Base/Sidebar/SidebarLogo.js';
 export {SidebarUserPanelClickFn as SidebarUserPanelClickFn2, SidebarUserPanelOptions as SidebarUserPanelOptions2, SidebarUserPanel as SidebarUserPanel2} from './v2/Base/Sidebar/SidebarUserPanel.js';
 export {SidebarMenuOptions as SidebarMenuOptions2, SidebarMenu as SidebarMenu2} from './v2/Base/Sidebar/SidebarMenu.js';
-export {SidebarMenuItemClickFn as SidebarMenuItemClickFn2, SidebarMenuItem as SidebarMenuItem2} from './v2/Base/Sidebar/SidebarMenuItem.js';
-export {SidebarMenuItemBadge as SidebarMenuItemBadge2} from './v2/Base/Sidebar/SidebarMenuItemBadge.js';
+export {SidebarMenuItemClickFn as SidebarMenuItemClickFn2, SidebarMenuItemOptions as SidebarMenuItemOptions2, SidebarMenuItem as SidebarMenuItem2} from './v2/Base/Sidebar/SidebarMenuItem.js';
+export {SidebarMenuItemBadgeOptions as SidebarMenuItemBadgeOptions2, SidebarMenuItemBadge as SidebarMenuItemBadge2} from './v2/Base/Sidebar/SidebarMenuItemBadge.js';
 export {SidebarMenuTree as SidebarMenuTree2} from './v2/Base/Sidebar/SidebarMenuTree.js';
 export {PageSideMenuEntry as PageSideMenuEntry2} from './v2/Base/Sidebar/PageSideMenuEntry.js';
 export {SidebarMenuBuilderAccessFn as SidebarMenuBuilderAccessFn2, SidebarMenuBuilderNavigateFn as SidebarMenuBuilderNavigateFn2, SidebarMenuBuilderOptions as SidebarMenuBuilderOptions2, SidebarMenuBuilder as SidebarMenuBuilder2} from './v2/Base/Sidebar/SidebarMenuBuilder.js';

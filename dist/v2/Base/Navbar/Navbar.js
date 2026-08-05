@@ -46,15 +46,22 @@ class Navbar extends Widget_1.Widget {
                 postionType: NavbarPosition_1.NavbarPositionType.left
             });
         }
+        const right = options.right;
         let children = [];
         if (options.children) {
             children = options.children;
         }
         const baseChildren = [left];
+        if (right) {
+            baseChildren.push(right);
+        }
         children = baseChildren.concat(children);
         options.children = children;
         super(options);
         this._left = left;
+        if (right) {
+            this._right = right;
+        }
     }
     /**
      * Return the left Navbar position

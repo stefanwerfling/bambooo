@@ -3,7 +3,9 @@ import { Textarea, TextareaOptions } from './Textarea';
 /**
  * Summernote options
  */
-export type SummernoteOptions = TextareaOptions;
+export type SummernoteOptions = TextareaOptions & {
+    enable?: boolean;
+};
 /**
  * Summernote (WYSIWYG editor over a Textarea, uses the global summernote plugin)
  */

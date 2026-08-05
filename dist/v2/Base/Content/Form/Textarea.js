@@ -31,6 +31,9 @@ class Textarea extends Widget_1.Widget {
         if (options.value !== undefined) {
             this.setValue(options.value);
         }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * Set the placeholder.

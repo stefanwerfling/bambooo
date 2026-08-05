@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 import {Icon, IconFa} from '../Icon/Icon';
 
@@ -26,6 +27,30 @@ export enum InfoBoxMb {
 export type InfoBoxOptions = WidgetOptions & {
     bg?: InfoBoxBg;
     mb?: InfoBoxMb;
+
+    /**
+     * info box icon
+     * @member {IconFa}
+     */
+    icon?: IconFa;
+
+    /**
+     * info box icon background
+     * @member {InfoBoxBg}
+     */
+    iconBg?: InfoBoxBg;
+
+    /**
+     * info box text content
+     * @member {ComponentContent}
+     */
+    text?: ComponentContent;
+
+    /**
+     * info box number content
+     * @member {ComponentContent}
+     */
+    number?: ComponentContent;
 };
 
 /**
@@ -88,6 +113,18 @@ export class InfoBox extends Widget {
         options.class = classes.concat(options.class);
 
         super(options);
+
+        if (options.icon !== undefined) {
+            this.setIcon(options.icon, options.iconBg ?? InfoBoxBg.none);
+        }
+
+        if (options.text !== undefined) {
+            Component.appendContentTo(this.getTextElement(), options.text);
+        }
+
+        if (options.number !== undefined) {
+            Component.appendContentTo(this.getNumberElement(), options.number);
+        }
     }
 
     /**

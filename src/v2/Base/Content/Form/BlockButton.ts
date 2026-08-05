@@ -21,6 +21,7 @@ export type BlockButtonClickFn = () => void;
  */
 export type BlockButtonOptions = WidgetOptions & {
     blockType?: BlockButtonType;
+    click?: BlockButtonClickFn;
 };
 
 /**
@@ -77,6 +78,10 @@ export class BlockButton extends Widget {
         options.class = classes.concat(options.class);
 
         super(options);
+
+        if (options.click !== undefined) {
+            this.setOnClickFn(options.click);
+        }
     }
 
     /**

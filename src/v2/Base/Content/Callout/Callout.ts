@@ -17,6 +17,12 @@ export enum CalloutType {
 export type CalloutOptions = WidgetOptions & {
     type?: CalloutType;
     title?: string;
+
+    /**
+     * content appended into the callout body
+     * @member {JQuery|string}
+     */
+    body?: JQuery|string;
 };
 
 /**
@@ -73,6 +79,10 @@ export class Callout extends Widget {
 
         if (options.title !== undefined) {
             this.setTitle(options.title);
+        }
+
+        if (options.body !== undefined) {
+            this.addBody(options.body);
         }
     }
 

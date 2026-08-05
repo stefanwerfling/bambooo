@@ -11,6 +11,12 @@ export type SidebarUserPanelClickFn = () => void;
 export type SidebarUserPanelOptions = WidgetOptions & {
     image?: string;
     username?: string;
+
+    /**
+     * On click callback
+     * @member {SidebarUserPanelClickFn}
+     */
+    onClick?: SidebarUserPanelClickFn;
 };
 
 /**
@@ -66,6 +72,10 @@ export class SidebarUserPanel extends Widget {
         }
 
         this.render();
+
+        if (options.onClick !== undefined) {
+            this.setOnClickFn(options.onClick);
+        }
     }
 
     /**

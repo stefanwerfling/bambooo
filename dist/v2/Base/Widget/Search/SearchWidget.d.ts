@@ -64,7 +64,73 @@ type SearchWidgetSelectOptions = {
 /**
  * Search widget options
  */
-export type SearchWidgetOptions = WidgetOptions;
+export type SearchWidgetOptions = WidgetOptions & {
+    /**
+     * Placeholder text
+     * @member {string}
+     */
+    placeholder?: string;
+    /**
+     * Static data list for the select
+     * @member {SearchWidgetData[]}
+     */
+    data?: SearchWidgetData[];
+    /**
+     * Request url for ajax data
+     * @member {string}
+     */
+    requestUrl?: string;
+    /**
+     * Request transport for ajax data
+     * @member {SearchWidgetSelect2AjaxTransportExt<unknown>}
+     */
+    requestTransport?: SearchWidgetSelect2AjaxTransportExt<unknown>;
+    /**
+     * Allow to clear the selection
+     * @member {boolean}
+     */
+    allowClear?: boolean;
+    /**
+     * Maximum selection length
+     * @member {number}
+     */
+    maximumSelectionLength?: number;
+    /**
+     * On template result callback
+     * @member {SearchWidgetOnTemplateResult}
+     */
+    onTemplateResult?: SearchWidgetOnTemplateResult;
+    /**
+     * On template selection callback
+     * @member {SearchWidgetOnTemplateSelection}
+     */
+    onTemplateSelection?: SearchWidgetOnTemplateSelection;
+    /**
+     * On select event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onSelect?: SearchWidgetOnEvent;
+    /**
+     * On unselect event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onUnselect?: SearchWidgetOnEvent;
+    /**
+     * On selecting event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onSelecting?: SearchWidgetOnEvent;
+    /**
+     * Initial value for the selection
+     * @member {SearchWidgetData}
+     */
+    value?: SearchWidgetData;
+    /**
+     * Initial values for the selection
+     * @member {SearchWidgetData[]}
+     */
+    values?: SearchWidgetData[];
+};
 /**
  * Search widget (select2 wrapper)
  */

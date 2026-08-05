@@ -19,6 +19,9 @@ class Summernote extends Textarea_1.Textarea {
     constructor(opt) {
         super(opt);
         this.create(false);
+        if (opt?.enable !== undefined) {
+            this.setEnable(opt.enable);
+        }
     }
     /**
      * Create

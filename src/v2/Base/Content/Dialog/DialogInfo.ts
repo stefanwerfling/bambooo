@@ -16,6 +16,24 @@ export type DialogInfoOnContent = (dialog: DialogInfo) => Promise<void>;
  */
 export type DialogInfoOptions = ModalDialogOptions & {
     buttonType?: ButtonClass;
+
+    /**
+     * message content
+     * @member {JQuery|string}
+     */
+    message?: JQuery|string;
+
+    /**
+     * ok click function
+     * @member {DialogInfoClickFn}
+     */
+    clickOk?: DialogInfoClickFn;
+
+    /**
+     * ok button title
+     * @member {string}
+     */
+    buttonOkTitle?: string;
 };
 
 /**
@@ -67,6 +85,18 @@ export class DialogInfo extends ModalDialog {
                 this._okFn(event, this);
             }
         });
+
+        if (options.message !== undefined) {
+            this.setMessage(options.message);
+        }
+
+        if (options.clickOk !== undefined) {
+            this.setClickOk(options.clickOk);
+        }
+
+        if (options.buttonOkTitle !== undefined) {
+            this.setButtonOkTitle(options.buttonOkTitle);
+        }
     }
 
     /**

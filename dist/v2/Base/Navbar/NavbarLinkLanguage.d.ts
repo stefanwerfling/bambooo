@@ -5,6 +5,24 @@ import { NavbarPosition } from './NavbarPosition';
  */
 export type ChangeLangClickFn = (lang: ILang) => void;
 /**
+ * NavbarLinkLanguage options
+ */
+export type NavbarLinkLanguageOptions = {
+    /**
+     * Languages to add
+     * @member {{lang: ILang; click: ChangeLangClickFn}[]}
+     */
+    langs?: {
+        lang: ILang;
+        click: ChangeLangClickFn;
+    }[];
+    /**
+     * Active country code
+     * @member {string}
+     */
+    active?: string;
+};
+/**
  * NavbarLinkLanguage (a language dropdown inside a navbar position)
  */
 export declare class NavbarLinkLanguage {
@@ -29,8 +47,9 @@ export declare class NavbarLinkLanguage {
     /**
      * Constructor
      * @param {NavbarPosition} navbarPosition
+     * @param {NavbarLinkLanguageOptions} opt
      */
-    constructor(navbarPosition: NavbarPosition);
+    constructor(navbarPosition: NavbarPosition, opt?: NavbarLinkLanguageOptions);
     /**
      * addLang
      * @param {ILang} lang

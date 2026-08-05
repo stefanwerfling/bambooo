@@ -65,6 +65,9 @@ class CrudTable extends Card_1.Card {
         this._striped = opt.striped ?? true;
         this._emptyText = opt.emptyText ?? 'No entries';
         this._actionIcon = opt.actionIcon ?? Icon_1.IconFa.bars;
+        if (opt.entries !== undefined) {
+            this.setEntries(opt.entries);
+        }
     }
     /**
      * (Re)render the table with the given entries

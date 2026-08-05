@@ -18,8 +18,9 @@ export declare class ContentHeader {
     /**
      * Constructor
      * @param {JQuery} element
+     * @param {ComponentContent} title
      */
-    constructor(element?: JQuery);
+    constructor(element?: JQuery, title?: ComponentContent);
     /**
      * Return the element
      * @returns {JQuery}

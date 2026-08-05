@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 import { IconFa } from '../Icon/Icon';
 /**
@@ -23,6 +24,26 @@ export declare enum InfoBoxMb {
 export type InfoBoxOptions = WidgetOptions & {
     bg?: InfoBoxBg;
     mb?: InfoBoxMb;
+    /**
+     * info box icon
+     * @member {IconFa}
+     */
+    icon?: IconFa;
+    /**
+     * info box icon background
+     * @member {InfoBoxBg}
+     */
+    iconBg?: InfoBoxBg;
+    /**
+     * info box text content
+     * @member {ComponentContent}
+     */
+    text?: ComponentContent;
+    /**
+     * info box number content
+     * @member {ComponentContent}
+     */
+    number?: ComponentContent;
 };
 /**
  * InfoBox object

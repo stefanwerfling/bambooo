@@ -41,6 +41,12 @@ export type CrudTableOptions<TEntry> = WidgetOptions & {
     striped?: boolean;
     emptyText?: ComponentContent;
     actionIcon?: IconFa|string;
+
+    /**
+     * Initial entries to render
+     * @member {TEntry[]}
+     */
+    entries?: TEntry[];
 };
 
 /**
@@ -107,6 +113,10 @@ export class CrudTable<TEntry> extends Card {
         this._striped = opt.striped ?? true;
         this._emptyText = opt.emptyText ?? 'No entries';
         this._actionIcon = opt.actionIcon ?? IconFa.bars;
+
+        if (opt.entries !== undefined) {
+            this.setEntries(opt.entries);
+        }
     }
 
     /**

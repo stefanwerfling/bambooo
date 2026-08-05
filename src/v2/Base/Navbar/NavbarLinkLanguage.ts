@@ -7,6 +7,24 @@ import {NavbarPosition} from './NavbarPosition';
 export type ChangeLangClickFn = (lang: ILang) => void;
 
 /**
+ * NavbarLinkLanguage options
+ */
+export type NavbarLinkLanguageOptions = {
+
+    /**
+     * Languages to add
+     * @member {{lang: ILang; click: ChangeLangClickFn}[]}
+     */
+    langs?: {lang: ILang; click: ChangeLangClickFn}[];
+
+    /**
+     * Active country code
+     * @member {string}
+     */
+    active?: string;
+};
+
+/**
  * NavbarLinkLanguage (a language dropdown inside a navbar position)
  */
 export class NavbarLinkLanguage {
@@ -35,13 +53,24 @@ export class NavbarLinkLanguage {
     /**
      * Constructor
      * @param {NavbarPosition} navbarPosition
+     * @param {NavbarLinkLanguageOptions} opt
      */
-    public constructor(navbarPosition: NavbarPosition) {
+    public constructor(navbarPosition: NavbarPosition, opt?: NavbarLinkLanguageOptions) {
         this._element = jQuery<HTMLLIElement>('<li class="nav-item" />').appendTo(navbarPosition.getElement());
 
         // Bootstrap 5: data-bs-toggle + dropdown-menu-end
         this._a = jQuery<HTMLAnchorElement>('<a class="nav-link" data-bs-toggle="dropdown" href="#" />').appendTo(this._element);
         this._menu = jQuery<HTMLDivElement>('<div class="dropdown-menu dropdown-menu-end p-0" />').appendTo(this._element);
+
+        if (opt?.langs !== undefined) {
+            for (const entry of opt.langs) {
+                this.addLang(entry.lang, entry.click);
+            }
+        }
+
+        if (opt?.active !== undefined) {
+            this.setActiv(opt.active, false);
+        }
     }
 
     /**

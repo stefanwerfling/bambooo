@@ -23,6 +23,20 @@ class Multiple extends Widget_1.Widget {
         }
         options.element = jQuery('<select class="select2bs4" multiple="multiple" data-placeholder="Select a State" style="width: 100%;" />');
         super(options);
+        if (options.limit !== undefined) {
+            this.setLimit(options.limit);
+        }
+        if (options.values !== undefined) {
+            for (const aoption of options.values) {
+                this.addValue(aoption);
+            }
+        }
+        if (options.value !== undefined) {
+            this.setValue(options.value);
+        }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * Reload the select2 instance

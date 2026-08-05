@@ -37,6 +37,7 @@ export type InputOptions = WidgetOptions & {
     placeholder?: string;
     value?: string;
     typeOptions?: InputTypeOptions;
+    readOnly?: boolean;
 };
 /**
  * Input object

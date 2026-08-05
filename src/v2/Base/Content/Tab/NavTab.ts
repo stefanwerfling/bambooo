@@ -35,6 +35,18 @@ export type NavTabDefinition = {
 export type NavTabOptions = WidgetOptions & {
     navId?: string;
     tabs?: NavTabDefinition[];
+
+    /**
+     * on load event
+     * @member {NavTabOnLoad}
+     */
+    onLoad?: NavTabOnLoad;
+
+    /**
+     * index of the tab to select initially
+     * @member {number}
+     */
+    selectedTab?: number;
 };
 
 /**
@@ -91,6 +103,14 @@ export class NavTab extends Widget {
                     Component.appendContentTo(tab.body, def.content);
                 }
             }
+        }
+
+        if (options.onLoad !== undefined) {
+            this.setOnLoad(options.onLoad);
+        }
+
+        if (options.selectedTab !== undefined) {
+            this.setTabSelect(options.selectedTab);
         }
     }
 

@@ -22,6 +22,12 @@ export type ButtonMenuOptions = WidgetOptions & {
     shape?: ButtonShape|string;
     position?: ButtonMenuPosition;
     title?: ComponentContent;
+
+    /**
+     * menu items added to the dropdown (a divider item adds a divider)
+     * @member {{title?: ComponentContent; click?: ButtonClickFn; icon?: IconFa|string; divider?: boolean}[]}
+     */
+    items?: {title?: ComponentContent; click?: ButtonClickFn; icon?: IconFa|string; divider?: boolean}[];
 };
 
 /**
@@ -82,6 +88,16 @@ export class ButtonMenu extends Widget {
         if (options.positionRight) {
             // Bootstrap 5: dropdown-menu-end (was dropdown-menu-right)
             this._dropDownMenu.addClass('dropdown-menu-end');
+        }
+
+        if (options.items !== undefined) {
+            for (const item of options.items) {
+                if (item.divider) {
+                    this.addDivider();
+                } else if (item.title !== undefined && item.click !== undefined) {
+                    this.addMenuItem(item.title, item.click, item.icon);
+                }
+            }
         }
     }
 

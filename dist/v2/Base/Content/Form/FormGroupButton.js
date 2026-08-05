@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FormGroupButton = void 0;
+const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
 /**
  * FormGroupButton object
@@ -39,6 +40,12 @@ class FormGroupButton extends Widget_1.Widget {
                 this._click();
             }
         });
+        if (options.click !== undefined) {
+            this.setOnClickFn(options.click);
+        }
+        if (options.icon !== undefined) {
+            Component_1.Component.appendContentTo(this.getIconElement(), options.icon);
+        }
     }
     /**
      * getButtonElement

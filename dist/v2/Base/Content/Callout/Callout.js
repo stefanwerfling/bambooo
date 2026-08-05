@@ -55,6 +55,9 @@ class Callout extends Widget_1.Widget {
         if (options.title !== undefined) {
             this.setTitle(options.title);
         }
+        if (options.body !== undefined) {
+            this.addBody(options.body);
+        }
     }
     /**
      * Set title

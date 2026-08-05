@@ -44,6 +44,12 @@ class Switch extends Widget_1.Widget {
         if (options.change !== undefined) {
             this.setChangeFn(options.change);
         }
+        if (options.enable !== undefined) {
+            this.setEnable(options.enable);
+        }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * setLabel

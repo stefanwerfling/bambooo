@@ -1,6 +1,18 @@
 import {SidebarMenuItem} from './SidebarMenuItem';
 
 /**
+ * SidebarMenuItemBadge options
+ */
+export type SidebarMenuItemBadgeOptions = {
+
+    /**
+     * Badge content
+     * @member {string|JQuery}
+     */
+    content?: string|JQuery;
+};
+
+/**
  * Sidebar menu item badge
  */
 export class SidebarMenuItemBadge {
@@ -15,9 +27,14 @@ export class SidebarMenuItemBadge {
     /**
      * Constructor
      * @param {SidebarMenuItem} sidebarMenuItem
+     * @param {SidebarMenuItemBadgeOptions} opt
      */
-    public constructor(sidebarMenuItem: SidebarMenuItem) {
+    public constructor(sidebarMenuItem: SidebarMenuItem, opt?: SidebarMenuItemBadgeOptions) {
         this._span = jQuery('<span class="badge badge-info right" />').appendTo(sidebarMenuItem.getPElement());
+
+        if (opt?.content !== undefined) {
+            this.setContent(opt.content);
+        }
     }
 
     /**

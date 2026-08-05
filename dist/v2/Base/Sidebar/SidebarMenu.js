@@ -30,6 +30,11 @@ class SidebarMenu extends Widget_1.Widget {
         options.element = jQuery('<nav class="mt-2" />');
         super(options);
         this._ulElement = jQuery('<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false" />').appendTo(this._element);
+        if (options.items !== undefined) {
+            for (const item of options.items) {
+                this.addMenuItem(item);
+            }
+        }
     }
     /**
      * Get nav element

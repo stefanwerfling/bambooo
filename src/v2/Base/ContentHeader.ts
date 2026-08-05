@@ -22,8 +22,9 @@ export class ContentHeader {
     /**
      * Constructor
      * @param {JQuery} element
+     * @param {ComponentContent} title
      */
-    public constructor(element?: JQuery) {
+    public constructor(element?: JQuery, title?: ComponentContent) {
         if (element) {
             this._element = element;
         } else {
@@ -40,6 +41,10 @@ export class ContentHeader {
             '        </div><!-- /.row -->\n' +
             '      </div><!-- /.container-fluid -->'
         );
+
+        if (title !== undefined) {
+            this.setTitle(title);
+        }
     }
 
     /**

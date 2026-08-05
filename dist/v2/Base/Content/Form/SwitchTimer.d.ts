@@ -8,6 +8,7 @@ export type SwitchTimeoutFn = () => void;
  */
 export type SwitchTimerOptions = SwitchOptions & {
     timeoutSec: number;
+    timeoutFn?: SwitchTimeoutFn;
 };
 /**
  * Switch timer

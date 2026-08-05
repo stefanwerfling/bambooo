@@ -1,3 +1,4 @@
+import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
  * FormGroupButtonClickFn
@@ -6,7 +7,10 @@ export type FormGroupButtonClickFn = () => void;
 /**
  * FormGroupButton options
  */
-export type FormGroupButtonOptions = WidgetOptions;
+export type FormGroupButtonOptions = WidgetOptions & {
+    click?: FormGroupButtonClickFn;
+    icon?: ComponentContent;
+};
 /**
  * FormGroupButton object
  */

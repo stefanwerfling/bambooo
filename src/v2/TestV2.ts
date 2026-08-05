@@ -22,6 +22,8 @@ import {Table} from './Base/Content/Table/Table';
 import {Td} from './Base/Content/Table/Td';
 import {Th} from './Base/Content/Table/Th';
 import {Tr} from './Base/Content/Table/Tr';
+import {BaseMap} from './Base/Map/BaseMap';
+import {TileMapLayer} from './Base/Map/TileMapLayer';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -204,14 +206,25 @@ new ButtonDefault({
     }
 }).appendTo(stepperNav);
 
-const board = new KanbanBoard({heightPercent: 100});
-
-const todo = board.createKanbanCard('To Do');
-todo.createEntry('Design the API');
-todo.createEntry('Write the tests');
-
-const doing = board.createKanbanCard('Doing');
-doing.createEntry('Port Batch 4');
+// Fully declarative: columns and their entries nested through the constructor.
+const board = new KanbanBoard({
+    heightPercent: 100,
+    cards: [
+        {
+            title: 'To Do',
+            entries: [
+                {title: 'Design the API'},
+                {title: 'Write the tests'}
+            ]
+        },
+        {
+            title: 'Doing',
+            entries: [
+                {title: 'Port Batch 4'}
+            ]
+        }
+    ]
+});
 
 board.appendTo('body');
 
@@ -240,3 +253,25 @@ new ButtonDefault({
         );
     }
 }).appendTo(modalRow);
+
+// Demo: v2 Map (OpenLayers) — fully declarative, layers nested via constructor --------------------------------------
+
+const mapRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+
+const map = new BaseMap({
+    height: 400,
+    initialCenterLonLat: [11.030, 47.739],
+    initialZoom: 4,
+    layers: [
+        new TileMapLayer({
+            name: 'osm',
+            title: 'OpenStreetMap',
+            base: true
+        })
+    ]
+});
+
+map.appendTo(mapRow);
+
+// OL needs a size recalculation once the container is in the DOM.
+map.updateSize();

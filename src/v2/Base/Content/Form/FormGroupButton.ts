@@ -1,3 +1,4 @@
+import {Component, ComponentContent} from '../../Component';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
@@ -8,7 +9,10 @@ export type FormGroupButtonClickFn = () => void;
 /**
  * FormGroupButton options
  */
-export type FormGroupButtonOptions = WidgetOptions;
+export type FormGroupButtonOptions = WidgetOptions & {
+    click?: FormGroupButtonClickFn;
+    icon?: ComponentContent;
+};
 
 /**
  * FormGroupButton object
@@ -55,6 +59,14 @@ export class FormGroupButton extends Widget {
                 this._click();
             }
         });
+
+        if (options.click !== undefined) {
+            this.setOnClickFn(options.click);
+        }
+
+        if (options.icon !== undefined) {
+            Component.appendContentTo(this.getIconElement(), options.icon);
+        }
     }
 
     /**

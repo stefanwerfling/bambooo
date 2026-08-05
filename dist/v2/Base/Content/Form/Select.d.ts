@@ -18,6 +18,8 @@ export type SelectChangeFn = (value: string) => void;
 export type SelectOptions = WidgetOptions & {
     values?: SelectOption[];
     change?: SelectChangeFn;
+    selectedValue?: string;
+    readOnly?: boolean;
 };
 /**
  * Select object

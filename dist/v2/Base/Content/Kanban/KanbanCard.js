@@ -23,6 +23,11 @@ class KanbanCard extends Card_1.Card {
             options.cardType = Card_1.CardType.secondary;
         }
         super(options);
+        if (options.entries !== undefined) {
+            for (const entry of options.entries) {
+                this.createEntry(entry.title, entry.cardType);
+            }
+        }
     }
     /**
      * Create an entry

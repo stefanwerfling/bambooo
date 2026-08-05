@@ -34,6 +34,11 @@ export type CrudTableOptions<TEntry> = WidgetOptions & {
     striped?: boolean;
     emptyText?: ComponentContent;
     actionIcon?: IconFa | string;
+    /**
+     * Initial entries to render
+     * @member {TEntry[]}
+     */
+    entries?: TEntry[];
 };
 /**
  * CrudTable — a Card + Table rendered from column definitions with a per-row

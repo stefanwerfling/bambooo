@@ -9,6 +9,26 @@ export type DialogConfirmClickFn = (event: JQuery.ClickEvent, dialog: DialogConf
  */
 export type DialogConfirmOptions = ModalDialogOptions & {
     buttonType?: ButtonClass;
+    /**
+     * message content
+     * @member {JQuery|string}
+     */
+    message?: JQuery | string;
+    /**
+     * ok click function
+     * @member {DialogConfirmClickFn}
+     */
+    clickOk?: DialogConfirmClickFn;
+    /**
+     * cancel click function
+     * @member {DialogConfirmClickFn}
+     */
+    clickCancel?: DialogConfirmClickFn;
+    /**
+     * ok button title
+     * @member {string}
+     */
+    buttonOkTitle?: string;
 };
 /**
  * DialogConfirm object

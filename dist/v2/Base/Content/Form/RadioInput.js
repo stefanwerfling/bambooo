@@ -32,6 +32,12 @@ class RadioInput extends Widget_1.Widget {
         const spanInputGroup = jQuery('<span class="input-group-text" />').appendTo(this._element);
         this._inputRadio = jQuery(`<input type="radio" name="${options.radioName}" value="${options.radioValue}" ${checked ? 'checked="checked"' : ''}>`).appendTo(spanInputGroup);
         this._input = jQuery(`<input type="text" class="form-control" name="${options.nameInput}" value="${inputValue}">`).appendTo(this._element);
+        if (options.clickRadio !== undefined) {
+            this.setOnClickFnRadio(options.clickRadio);
+        }
+        if (options.readOnly !== undefined) {
+            this.setReadOnly(options.readOnly);
+        }
     }
     /**
      * Set input value

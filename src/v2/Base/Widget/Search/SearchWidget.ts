@@ -78,7 +78,86 @@ type SearchWidgetSelectOptions = {
 /**
  * Search widget options
  */
-export type SearchWidgetOptions = WidgetOptions;
+export type SearchWidgetOptions = WidgetOptions & {
+
+    /**
+     * Placeholder text
+     * @member {string}
+     */
+    placeholder?: string;
+
+    /**
+     * Static data list for the select
+     * @member {SearchWidgetData[]}
+     */
+    data?: SearchWidgetData[];
+
+    /**
+     * Request url for ajax data
+     * @member {string}
+     */
+    requestUrl?: string;
+
+    /**
+     * Request transport for ajax data
+     * @member {SearchWidgetSelect2AjaxTransportExt<unknown>}
+     */
+    requestTransport?: SearchWidgetSelect2AjaxTransportExt<unknown>;
+
+    /**
+     * Allow to clear the selection
+     * @member {boolean}
+     */
+    allowClear?: boolean;
+
+    /**
+     * Maximum selection length
+     * @member {number}
+     */
+    maximumSelectionLength?: number;
+
+    /**
+     * On template result callback
+     * @member {SearchWidgetOnTemplateResult}
+     */
+    onTemplateResult?: SearchWidgetOnTemplateResult;
+
+    /**
+     * On template selection callback
+     * @member {SearchWidgetOnTemplateSelection}
+     */
+    onTemplateSelection?: SearchWidgetOnTemplateSelection;
+
+    /**
+     * On select event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onSelect?: SearchWidgetOnEvent;
+
+    /**
+     * On unselect event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onUnselect?: SearchWidgetOnEvent;
+
+    /**
+     * On selecting event callback
+     * @member {SearchWidgetOnEvent}
+     */
+    onSelecting?: SearchWidgetOnEvent;
+
+    /**
+     * Initial value for the selection
+     * @member {SearchWidgetData}
+     */
+    value?: SearchWidgetData;
+
+    /**
+     * Initial values for the selection
+     * @member {SearchWidgetData[]}
+     */
+    values?: SearchWidgetData[];
+};
 
 /**
  * Search widget (select2 wrapper)
@@ -129,6 +208,58 @@ export class SearchWidget extends Widget implements IReadOnly {
 
         this._select = jQuery<HTMLSelectElement>('<select class="select2bs4" multiple="multiple" style="width: 100%;">').appendTo(this._element);
         this._updateSelect();
+
+        if (options.placeholder !== undefined) {
+            this.setPlaceholder(options.placeholder);
+        }
+
+        if (options.data !== undefined) {
+            this.setData(options.data);
+        }
+
+        if (options.requestUrl !== undefined) {
+            this.setRequestUrl(options.requestUrl);
+        }
+
+        if (options.requestTransport !== undefined) {
+            this.setRequestTransport(options.requestTransport);
+        }
+
+        if (options.allowClear !== undefined) {
+            this.setAllowClear(options.allowClear);
+        }
+
+        if (options.maximumSelectionLength !== undefined) {
+            this.setMaximumSelectionLength(options.maximumSelectionLength);
+        }
+
+        if (options.onTemplateResult !== undefined) {
+            this.setOnTemplateResult(options.onTemplateResult);
+        }
+
+        if (options.onTemplateSelection !== undefined) {
+            this.setOnTemplateSelection(options.onTemplateSelection);
+        }
+
+        if (options.onSelect !== undefined) {
+            this.setOnSelect(options.onSelect);
+        }
+
+        if (options.onUnselect !== undefined) {
+            this.setOnUnselect(options.onUnselect);
+        }
+
+        if (options.onSelecting !== undefined) {
+            this.setOnSelecting(options.onSelecting);
+        }
+
+        if (options.value !== undefined) {
+            this.setValue(options.value);
+        }
+
+        if (options.values !== undefined) {
+            this.setValues(options.values);
+        }
     }
 
     /**

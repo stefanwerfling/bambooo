@@ -54,6 +54,9 @@ class BlockButton extends Widget_1.Widget {
         }
         options.class = classes.concat(options.class);
         super(options);
+        if (options.click !== undefined) {
+            this.setOnClickFn(options.click);
+        }
     }
     /**
      * Set on click
