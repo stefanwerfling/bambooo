@@ -341,6 +341,10 @@ export {DropzoneUploadDialogOptions as DropzoneUploadDialogOptions2, DropzoneUpl
 // ## Content - PDF (viewer; requires the `pdfjs-dist` peer dependency)
 export {PDFDialogPageLabelFn as PDFDialogPageLabelFn2, PDFDialogOptions as PDFDialogOptions2, PDFDialog as PDFDialog2} from './v2/Base/Content/PDF/PDFDialog.js';
 
+// ## Content - Scanner (barcode/QR; requires `barcode-detector` + `zxing-wasm`)
+export {ScannerCameraWidgetOnCodeEvent as ScannerCameraWidgetOnCodeEvent2, ScannerCameraWidgetOptions as ScannerCameraWidgetOptions2, ScannerCameraWidget as ScannerCameraWidget2} from './v2/Base/Content/Scanner/ScannerCameraWidget.js';
+export {ScannerCameraTransformFn as ScannerCameraTransformFn2, ScannerCameraDialogOptions as ScannerCameraDialogOptions2, ScannerCameraDialog as ScannerCameraDialog2} from './v2/Base/Content/Scanner/ScannerCameraDialog.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';

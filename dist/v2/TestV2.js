@@ -42,6 +42,7 @@ const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
 const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
 const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
 const PDFDialog_1 = require("./Base/Content/PDF/PDFDialog");
+const ScannerCameraDialog_1 = require("./Base/Content/Scanner/ScannerCameraDialog");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -485,6 +486,27 @@ pdfBtn.setOnClickFn(() => {
         // Serve the worker yourself (webpack-includable, no CDN).
         workerSrc: '../node_modules/pdfjs-dist/build/pdf.worker.min.mjs',
         url: '/sample.pdf'
+    });
+    dialog.show();
+});
+// Demo: v2 ScannerCameraDialog — barcode/QR scanner (barcode-detector + zxing) ------------------------------------
+const scanRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+const scanBtn = new ButtonDefault_1.ButtonDefault({
+    title: 'Scanner öffnen',
+    icon: 'fa-barcode',
+    btnClass: ButtonClass_1.ButtonClass.default
+});
+scanBtn.appendTo(scanRow);
+scanBtn.setOnClickFn(() => {
+    const dialog = new ScannerCameraDialog_1.ScannerCameraDialog({
+        scanner: {
+            // Self-hosted WASM for the fallback (no CDN).
+            wasmAssetUrl: '../node_modules/zxing-wasm/dist/reader/zxing_reader.wasm',
+            showLog: true
+        },
+        onCodeEvent: (code, format) => {
+            console.log('Scanned', format, code);
+        }
     });
     dialog.show();
 });
