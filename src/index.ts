@@ -319,6 +319,9 @@ export {CountrySelectOnSelectedFn as CountrySelectOnSelectedFn2, CountrySelectMa
 // ## Content - ContextMenu
 export {ContextMenuItem as ContextMenuItem2, ContextMenuOptions as ContextMenuOptions2, ContextMenu as ContextMenu2} from './v2/Base/Content/ContextMenu/ContextMenu.js';
 
+// ## Content - Camera
+export {CameraCaptureFn as CameraCaptureFn2, CameraCaptureWidgetOptions as CameraCaptureWidgetOptions2, CameraCaptureWidget as CameraCaptureWidget2} from './v2/Base/Content/Camera/CameraCaptureWidget.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';

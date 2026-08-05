@@ -34,6 +34,7 @@ const InfoDialogLink_1 = require("./Base/Content/Dialog/InfoDialogLink");
 const DateRangeButton_1 = require("./Base/Content/Form/DateRangeButton");
 const CountrySelectMapWidget_1 = require("./Base/Map/CountrySelectMapWidget");
 const ContextMenu_1 = require("./Base/Content/ContextMenu/ContextMenu");
+const CameraCaptureWidget_1 = require("./Base/Content/Camera/CameraCaptureWidget");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -354,4 +355,22 @@ new ContextMenu_1.ContextMenu({
         { label: 'Gesperrt', icon: 'fa fa-lock', disabled: true },
         { label: 'Löschen', icon: 'fa fa-trash', onClick: () => console.log('ContextMenu: delete') }
     ]
+});
+// Demo: v2 CameraCaptureWidget — live webcam + capture-to-File ----------------------------------------------------
+const cameraRow = jQuery('<div style="max-width: 520px; margin: 24px auto;"></div>').appendTo('body');
+const camera = new CameraCaptureWidget_1.CameraCaptureWidget({
+    onCapture: (file) => {
+        console.log('Captured:', file.name, file.size, 'bytes');
+    }
+});
+camera.appendTo(cameraRow);
+// Opening the camera needs a user gesture + permission; wire it to a button.
+const cameraStartBtn = new ButtonDefault_1.ButtonDefault({
+    title: 'Kamera starten',
+    icon: 'fa-video',
+    btnClass: ButtonClass_1.ButtonClass.default
+});
+cameraStartBtn.appendTo(cameraRow);
+cameraStartBtn.setOnClickFn(() => {
+    void camera.start();
 });

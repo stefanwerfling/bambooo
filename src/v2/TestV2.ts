@@ -32,6 +32,7 @@ import {InfoDialogLink} from './Base/Content/Dialog/InfoDialogLink';
 import {DateRangeButton} from './Base/Content/Form/DateRangeButton';
 import {CountrySelectMapWidget} from './Base/Map/CountrySelectMapWidget';
 import {ContextMenu} from './Base/Content/ContextMenu/ContextMenu';
+import {CameraCaptureWidget} from './Base/Content/Camera/CameraCaptureWidget';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -426,4 +427,27 @@ new ContextMenu({
         {label: 'Gesperrt', icon: 'fa fa-lock', disabled: true},
         {label: 'Löschen', icon: 'fa fa-trash', onClick: (): void => console.log('ContextMenu: delete')}
     ]
+});
+
+// Demo: v2 CameraCaptureWidget — live webcam + capture-to-File ----------------------------------------------------
+
+const cameraRow = jQuery('<div style="max-width: 520px; margin: 24px auto;"></div>').appendTo('body');
+
+const camera = new CameraCaptureWidget({
+    onCapture: (file): void => {
+        console.log('Captured:', file.name, file.size, 'bytes');
+    }
+});
+
+camera.appendTo(cameraRow);
+
+// Opening the camera needs a user gesture + permission; wire it to a button.
+const cameraStartBtn = new ButtonDefault({
+    title: 'Kamera starten',
+    icon: 'fa-video',
+    btnClass: ButtonClass.default
+});
+cameraStartBtn.appendTo(cameraRow);
+cameraStartBtn.setOnClickFn((): void => {
+    void camera.start();
 });
