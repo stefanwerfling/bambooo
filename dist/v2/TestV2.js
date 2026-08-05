@@ -31,6 +31,7 @@ const RangeFilter_1 = require("./Base/Content/Filter/RangeFilter");
 const FilterToolbar_1 = require("./Base/Content/Filter/FilterToolbar");
 const PickerInput_1 = require("./Base/Content/Form/PickerInput");
 const InfoDialogLink_1 = require("./Base/Content/Dialog/InfoDialogLink");
+const DateRangeButton_1 = require("./Base/Content/Form/DateRangeButton");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -320,3 +321,11 @@ InfoDialogLink_1.InfoDialogLink.attach(infoIcon, {
     hint: 'Click for more information',
     content: () => '<p>bambooo — an AdminLTE TypeScript framework. This dialog was opened via <code>InfoDialogLink.attach</code>.</p>'
 });
+// Demo: v2 DateRangeButton — presets + onChange (daterangepicker plugin) --------------------------------------------
+const dateRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+new DateRangeButton_1.DateRangeButton({
+    label: 'Zeitraum wählen',
+    onChange: (start, end) => {
+        console.log('DateRange:', start ? start.format('YYYY-MM-DD') : null, '-', end ? end.format('YYYY-MM-DD') : null);
+    }
+}).appendTo(dateRow);
