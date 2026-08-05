@@ -24,6 +24,7 @@ import {Th} from './Base/Content/Table/Th';
 import {Tr} from './Base/Content/Table/Tr';
 import {BaseMap} from './Base/Map/BaseMap';
 import {TileMapLayer} from './Base/Map/TileMapLayer';
+import {MarkerLayer} from './Base/Map/MarkerLayer';
 import {RangeFilter} from './Base/Content/Filter/RangeFilter';
 import {FilterToolbar} from './Base/Content/Filter/FilterToolbar';
 import {PickerInput} from './Base/Content/Form/PickerInput';
@@ -261,6 +262,14 @@ new ButtonDefault({
 
 const mapRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
 
+type City = {name: string; lon: number; lat: number};
+
+const cities: City[] = [
+    {name: 'München', lon: 11.582, lat: 48.135},
+    {name: 'Berlin', lon: 13.405, lat: 52.520},
+    {name: 'Hamburg', lon: 9.993, lat: 53.551}
+];
+
 const map = new BaseMap({
     height: 400,
     initialCenterLonLat: [11.030, 47.739],
@@ -270,6 +279,14 @@ const map = new BaseMap({
             name: 'osm',
             title: 'OpenStreetMap',
             base: true
+        }),
+        new MarkerLayer<City>({
+            name: 'cities',
+            title: 'Cities',
+            zIndex: 99,
+            coordinate: (c): number[] => [c.lon, c.lat],
+            content: (c): string => `<strong>${c.name}</strong>`,
+            items: cities
         })
     ]
 });

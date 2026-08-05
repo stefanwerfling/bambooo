@@ -312,6 +312,7 @@ export {SvgLineChartPadding as SvgLineChartPadding2, SvgLineChartFormatFn as Svg
 export {MapLayerOptions as MapLayerOptions2, MapLayer as MapLayer2} from './v2/Base/Map/MapLayer.js';
 export {BaseMapLoadOptions as BaseMapLoadOptions2, BaseMapOptions as BaseMapOptions2, BaseMap as BaseMap2} from './v2/Base/Map/BaseMap.js';
 export {TileMapLayerOptions as TileMapLayerOptions2, TileMapLayer as TileMapLayer2} from './v2/Base/Map/TileMapLayer.js';
+export {MarkerLayerCoordinateFn as MarkerLayerCoordinateFn2, MarkerLayerStyleFn as MarkerLayerStyleFn2, MarkerLayerContentFn as MarkerLayerContentFn2, MarkerLayerOptions as MarkerLayerOptions2, MarkerLayer as MarkerLayer2} from './v2/Base/Map/MarkerLayer.js';
 
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';

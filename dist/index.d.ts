@@ -184,6 +184,7 @@ export { SvgLineChartPadding as SvgLineChartPadding2, SvgLineChartFormatFn as Sv
 export { MapLayerOptions as MapLayerOptions2, MapLayer as MapLayer2 } from './v2/Base/Map/MapLayer.js';
 export { BaseMapLoadOptions as BaseMapLoadOptions2, BaseMapOptions as BaseMapOptions2, BaseMap as BaseMap2 } from './v2/Base/Map/BaseMap.js';
 export { TileMapLayerOptions as TileMapLayerOptions2, TileMapLayer as TileMapLayer2 } from './v2/Base/Map/TileMapLayer.js';
+export { MarkerLayerCoordinateFn as MarkerLayerCoordinateFn2, MarkerLayerStyleFn as MarkerLayerStyleFn2, MarkerLayerContentFn as MarkerLayerContentFn2, MarkerLayerOptions as MarkerLayerOptions2, MarkerLayer as MarkerLayer2 } from './v2/Base/Map/MarkerLayer.js';
 export { RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2 } from './v2/Base/Content/Filter/RangeFilter.js';
 export { FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2 } from './v2/Base/Content/Filter/FilterToolbar.js';
 export { ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2 } from './v2/Base/Modal/ModalDialog.js';

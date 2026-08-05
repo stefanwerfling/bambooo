@@ -26,6 +26,7 @@ const Th_1 = require("./Base/Content/Table/Th");
 const Tr_1 = require("./Base/Content/Table/Tr");
 const BaseMap_1 = require("./Base/Map/BaseMap");
 const TileMapLayer_1 = require("./Base/Map/TileMapLayer");
+const MarkerLayer_1 = require("./Base/Map/MarkerLayer");
 const RangeFilter_1 = require("./Base/Content/Filter/RangeFilter");
 const FilterToolbar_1 = require("./Base/Content/Filter/FilterToolbar");
 const PickerInput_1 = require("./Base/Content/Form/PickerInput");
@@ -225,6 +226,11 @@ new ButtonDefault_1.ButtonDefault({
 }).appendTo(modalRow);
 // Demo: v2 Map (OpenLayers) — fully declarative, layers nested via constructor --------------------------------------
 const mapRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+const cities = [
+    { name: 'München', lon: 11.582, lat: 48.135 },
+    { name: 'Berlin', lon: 13.405, lat: 52.520 },
+    { name: 'Hamburg', lon: 9.993, lat: 53.551 }
+];
 const map = new BaseMap_1.BaseMap({
     height: 400,
     initialCenterLonLat: [11.030, 47.739],
@@ -234,6 +240,14 @@ const map = new BaseMap_1.BaseMap({
             name: 'osm',
             title: 'OpenStreetMap',
             base: true
+        }),
+        new MarkerLayer_1.MarkerLayer({
+            name: 'cities',
+            title: 'Cities',
+            zIndex: 99,
+            coordinate: (c) => [c.lon, c.lat],
+            content: (c) => `<strong>${c.name}</strong>`,
+            items: cities
         })
     ]
 });
