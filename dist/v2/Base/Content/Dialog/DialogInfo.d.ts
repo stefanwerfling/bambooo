@@ -34,6 +34,14 @@ export type DialogInfoOptions = ModalDialogOptions & {
  */
 export declare class DialogInfo extends ModalDialog {
     /**
+     * Ids of DialogInfo instances currently open — used by {@link info} to
+     * avoid stacking multiple identical dialogs when several errors fire at
+     * once (e.g. concurrent API calls all failing on a lost session).
+     * @private
+     * @member {Set<string>}
+     */
+    private static _openIds;
+    /**
      * body card
      * @protected
      * @member {JQuery}

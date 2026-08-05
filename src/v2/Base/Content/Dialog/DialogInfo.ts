@@ -42,6 +42,15 @@ export type DialogInfoOptions = ModalDialogOptions & {
 export class DialogInfo extends ModalDialog {
 
     /**
+     * Ids of DialogInfo instances currently open — used by {@link info} to
+     * avoid stacking multiple identical dialogs when several errors fire at
+     * once (e.g. concurrent API calls all failing on a lost session).
+     * @private
+     * @member {Set<string>}
+     */
+    private static _openIds: Set<string> = new Set<string>();
+
+    /**
      * body card
      * @protected
      * @member {JQuery}
@@ -151,10 +160,21 @@ export class DialogInfo extends ModalDialog {
         buttonOkTitle?: string,
         buttonType: ButtonClass = ButtonClass.primary
     ): void {
+        // Don't stack a second dialog with the same id while one is still open.
+        if (DialogInfo._openIds.has(id)) {
+            return;
+        }
+
+        DialogInfo._openIds.add(id);
+
         const modal = new DialogInfo({
             id: id,
             modalType: modalType,
             buttonType: buttonType
+        });
+
+        modal.setOnHidden(async(): Promise<void> => {
+            DialogInfo._openIds.delete(id);
         });
 
         modal.setTitle(title);

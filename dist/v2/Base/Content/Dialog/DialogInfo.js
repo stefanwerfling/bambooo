@@ -8,6 +8,14 @@ const ButtonClass_1 = require("../Button/ButtonClass");
  */
 class DialogInfo extends ModalDialog_1.ModalDialog {
     /**
+     * Ids of DialogInfo instances currently open — used by {@link info} to
+     * avoid stacking multiple identical dialogs when several errors fire at
+     * once (e.g. concurrent API calls all failing on a lost session).
+     * @private
+     * @member {Set<string>}
+     */
+    static _openIds = new Set();
+    /**
      * body card
      * @protected
      * @member {JQuery}
@@ -93,10 +101,18 @@ class DialogInfo extends ModalDialog_1.ModalDialog {
      * @param {ButtonClass} buttonType
      */
     static info(id, modalType, title, content, clickOk, buttonOkTitle, buttonType = ButtonClass_1.ButtonClass.primary) {
+        // Don't stack a second dialog with the same id while one is still open.
+        if (DialogInfo._openIds.has(id)) {
+            return;
+        }
+        DialogInfo._openIds.add(id);
         const modal = new DialogInfo({
             id: id,
             modalType: modalType,
             buttonType: buttonType
+        });
+        modal.setOnHidden(async () => {
+            DialogInfo._openIds.delete(id);
         });
         modal.setTitle(title);
         if (typeof content === 'function') {
