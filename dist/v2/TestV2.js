@@ -33,6 +33,7 @@ const PickerInput_1 = require("./Base/Content/Form/PickerInput");
 const InfoDialogLink_1 = require("./Base/Content/Dialog/InfoDialogLink");
 const DateRangeButton_1 = require("./Base/Content/Form/DateRangeButton");
 const CountrySelectMapWidget_1 = require("./Base/Map/CountrySelectMapWidget");
+const ContextMenu_1 = require("./Base/Content/ContextMenu/ContextMenu");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -341,3 +342,16 @@ const countryMap = new CountrySelectMapWidget_1.CountrySelectMapWidget({
 });
 countryMap.appendTo(countryRow);
 countryMap.update();
+// Demo: v2 ContextMenu — right-click a target to open a floating menu ----------------------------------------------
+const ctxRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+const ctxTarget = jQuery('<div class="p-4 bg-light border text-center">Rechtsklick für Kontextmenü</div>').appendTo(ctxRow);
+new ContextMenu_1.ContextMenu({
+    target: ctxTarget,
+    items: [
+        { label: 'Bearbeiten', icon: 'fa fa-pen', onClick: () => console.log('ContextMenu: edit') },
+        { label: 'Duplizieren', icon: 'fa fa-copy', onClick: () => console.log('ContextMenu: duplicate') },
+        { divider: true },
+        { label: 'Gesperrt', icon: 'fa fa-lock', disabled: true },
+        { label: 'Löschen', icon: 'fa fa-trash', onClick: () => console.log('ContextMenu: delete') }
+    ]
+});

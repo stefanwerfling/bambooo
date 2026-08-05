@@ -316,6 +316,9 @@ export {TileMapLayerOptions as TileMapLayerOptions2, TileMapLayer as TileMapLaye
 export {MarkerLayerCoordinateFn as MarkerLayerCoordinateFn2, MarkerLayerStyleFn as MarkerLayerStyleFn2, MarkerLayerContentFn as MarkerLayerContentFn2, MarkerLayerOptions as MarkerLayerOptions2, MarkerLayer as MarkerLayer2} from './v2/Base/Map/MarkerLayer.js';
 export {CountrySelectOnSelectedFn as CountrySelectOnSelectedFn2, CountrySelectMapWidgetOptions as CountrySelectMapWidgetOptions2, CountrySelectMapWidget as CountrySelectMapWidget2} from './v2/Base/Map/CountrySelectMapWidget.js';
 
+// ## Content - ContextMenu
+export {ContextMenuItem as ContextMenuItem2, ContextMenuOptions as ContextMenuOptions2, ContextMenu as ContextMenu2} from './v2/Base/Content/ContextMenu/ContextMenu.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';
