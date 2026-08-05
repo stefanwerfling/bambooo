@@ -120,7 +120,9 @@ export class Navbar extends Widget {
             });
 
             this._children.push(this._pageActions);
-            this.append(this._pageActions);
+            // Place it right after the left navbar (the sidebar toggle) so page
+            // actions sit on the LEFT, before the right-aligned group.
+            this._pageActions.getElement().insertAfter(this._left.getElement());
         }
 
         return this._pageActions;
