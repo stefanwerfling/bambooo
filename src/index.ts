@@ -259,6 +259,7 @@ export {TrOptions as TrOptions2, Tr as Tr2} from './v2/Base/Content/Table/Tr.js'
 export {TdOptions as TdOptions2, Td as Td2} from './v2/Base/Content/Table/Td.js';
 export {ThOptions as ThOptions2, Th as Th2} from './v2/Base/Content/Table/Th.js';
 export {TableDataLoader as TableDataLoader2, TableRowRenderer as TableRowRenderer2, TableWrapperOptions as TableWrapperOptions2, TableWrapper as TableWrapper2} from './v2/Base/Content/Table/TableWrapper.js';
+export {LazyTableBodyRenderRow as LazyTableBodyRenderRow2, LazyTableBodyOptions as LazyTableBodyOptions2, LazyTableBody as LazyTableBody2} from './v2/Base/Content/Table/LazyTableBody.js';
 
 // ## Content - Description
 export {DescriptionListType as DescriptionListType2, DescriptionListOptions as DescriptionListOptions2, DescriptionList as DescriptionList2} from './v2/Base/Content/Description/DescriptionList.js';
