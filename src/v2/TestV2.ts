@@ -24,6 +24,8 @@ import {Th} from './Base/Content/Table/Th';
 import {Tr} from './Base/Content/Table/Tr';
 import {BaseMap} from './Base/Map/BaseMap';
 import {TileMapLayer} from './Base/Map/TileMapLayer';
+import {RangeFilter} from './Base/Content/Filter/RangeFilter';
+import {FilterToolbar} from './Base/Content/Filter/FilterToolbar';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -275,3 +277,51 @@ map.appendTo(mapRow);
 
 // OL needs a size recalculation once the container is in the DOM.
 map.updateSize();
+
+// Demo: v2 FilterToolbar + RangeFilter — declarative, domain supplied by callbacks ---------------------------------
+
+type DemoTrack = {name: string; bpm: number};
+
+const demoTracks: DemoTrack[] = [
+    {name: 'Morning Drive', bpm: 120},
+    {name: 'Night Shift', bpm: 128},
+    {name: 'Overdrive', bpm: 140},
+    {name: 'Slow Burn', bpm: 92}
+];
+
+const filterRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+const resultList = jQuery('<ul class="list-group"></ul>');
+
+const bpmFilter = new RangeFilter({
+    label: 'BPM',
+    min: 0,
+    step: 1,
+    placeholderMin: 'min',
+    placeholderMax: 'max'
+});
+
+const toolbar = new FilterToolbar<DemoTrack>({
+    searchPlaceholder: 'Filter tracks…',
+    search: (item, term): boolean => item.name.toLowerCase().includes(term),
+    items: demoTracks,
+    clearButtonTitle: 'Reset',
+    counterFormat: (visible, total): string => `${visible} / ${total} tracks`,
+    filters: [
+        {
+            widget: bpmFilter,
+            matches: (item): boolean => bpmFilter.matches(item.bpm),
+            bind: (notify): void => bpmFilter.setOnChange(notify),
+            reset: (): void => bpmFilter.clear()
+        }
+    ],
+    onChange: (filtered): void => {
+        resultList.empty();
+
+        for (const track of filtered) {
+            jQuery(`<li class="list-group-item d-flex justify-content-between"><span>${track.name}</span><span class="text-muted">${track.bpm} BPM</span></li>`).appendTo(resultList);
+        }
+    }
+});
+
+toolbar.appendTo(filterRow);
+resultList.appendTo(filterRow);

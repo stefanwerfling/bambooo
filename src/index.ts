@@ -311,6 +311,10 @@ export {MapLayerOptions as MapLayerOptions2, MapLayer as MapLayer2} from './v2/B
 export {BaseMapLoadOptions as BaseMapLoadOptions2, BaseMapOptions as BaseMapOptions2, BaseMap as BaseMap2} from './v2/Base/Map/BaseMap.js';
 export {TileMapLayerOptions as TileMapLayerOptions2, TileMapLayer as TileMapLayer2} from './v2/Base/Map/TileMapLayer.js';
 
+// ## Content - Filter
+export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
+export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';
+
 // ## Modal
 export {ModalDialogType as ModalDialogType2, ModalDialogEventFn as ModalDialogEventFn2, ModalDialogOptions as ModalDialogOptions2, ModalDialog as ModalDialog2} from './v2/Base/Modal/ModalDialog.js';
 

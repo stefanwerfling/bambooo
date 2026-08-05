@@ -26,6 +26,8 @@ const Th_1 = require("./Base/Content/Table/Th");
 const Tr_1 = require("./Base/Content/Table/Tr");
 const BaseMap_1 = require("./Base/Map/BaseMap");
 const TileMapLayer_1 = require("./Base/Map/TileMapLayer");
+const RangeFilter_1 = require("./Base/Content/Filter/RangeFilter");
+const FilterToolbar_1 = require("./Base/Content/Filter/FilterToolbar");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -237,3 +239,41 @@ const map = new BaseMap_1.BaseMap({
 map.appendTo(mapRow);
 // OL needs a size recalculation once the container is in the DOM.
 map.updateSize();
+const demoTracks = [
+    { name: 'Morning Drive', bpm: 120 },
+    { name: 'Night Shift', bpm: 128 },
+    { name: 'Overdrive', bpm: 140 },
+    { name: 'Slow Burn', bpm: 92 }
+];
+const filterRow = jQuery('<div style="max-width: 960px; margin: 24px auto;"></div>').appendTo('body');
+const resultList = jQuery('<ul class="list-group"></ul>');
+const bpmFilter = new RangeFilter_1.RangeFilter({
+    label: 'BPM',
+    min: 0,
+    step: 1,
+    placeholderMin: 'min',
+    placeholderMax: 'max'
+});
+const toolbar = new FilterToolbar_1.FilterToolbar({
+    searchPlaceholder: 'Filter tracks…',
+    search: (item, term) => item.name.toLowerCase().includes(term),
+    items: demoTracks,
+    clearButtonTitle: 'Reset',
+    counterFormat: (visible, total) => `${visible} / ${total} tracks`,
+    filters: [
+        {
+            widget: bpmFilter,
+            matches: (item) => bpmFilter.matches(item.bpm),
+            bind: (notify) => bpmFilter.setOnChange(notify),
+            reset: () => bpmFilter.clear()
+        }
+    ],
+    onChange: (filtered) => {
+        resultList.empty();
+        for (const track of filtered) {
+            jQuery(`<li class="list-group-item d-flex justify-content-between"><span>${track.name}</span><span class="text-muted">${track.bpm} BPM</span></li>`).appendTo(resultList);
+        }
+    }
+});
+toolbar.appendTo(filterRow);
+resultList.appendTo(filterRow);
