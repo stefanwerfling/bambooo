@@ -33,6 +33,7 @@ import {DateRangeButton} from './Base/Content/Form/DateRangeButton';
 import {CountrySelectMapWidget} from './Base/Map/CountrySelectMapWidget';
 import {ContextMenu} from './Base/Content/ContextMenu/ContextMenu';
 import {CameraCaptureWidget} from './Base/Content/Camera/CameraCaptureWidget';
+import {ImageRegionSelectDialog} from './Base/Content/Image/ImageRegionSelectDialog';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -450,4 +451,33 @@ const cameraStartBtn = new ButtonDefault({
 cameraStartBtn.appendTo(cameraRow);
 cameraStartBtn.setOnClickFn((): void => {
     void camera.start();
+});
+
+// Demo: v2 ImageRegionSelectDialog — pick a crop region + rotation -------------------------------------------------
+
+const regionRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
+
+// A self-contained sample image (local data URI — no foreign-domain loading).
+const sampleImage = 'data:image/svg+xml,' + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='480' height='320'>" +
+    "<rect width='480' height='320' fill='#4b6cb7'/>" +
+    "<circle cx='240' cy='160' r='90' fill='#ffd54f'/>" +
+    "<text x='240' y='168' font-size='28' text-anchor='middle' fill='#fff'>bambooo</text></svg>"
+);
+
+const regionBtn = new ButtonDefault({
+    title: 'Bild-Region wählen',
+    icon: 'fa-crop-alt',
+    btnClass: ButtonClass.default
+});
+regionBtn.appendTo(regionRow);
+regionBtn.setOnClickFn((): void => {
+    const dialog = new ImageRegionSelectDialog({
+        imageSrc: sampleImage,
+        onConfirm: (result): void => {
+            console.log('Region:', JSON.stringify(result.region), 'rotation:', result.rotation);
+        }
+    });
+
+    dialog.show();
 });

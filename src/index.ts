@@ -322,6 +322,9 @@ export {ContextMenuItem as ContextMenuItem2, ContextMenuOptions as ContextMenuOp
 // ## Content - Camera
 export {CameraCaptureFn as CameraCaptureFn2, CameraCaptureWidgetOptions as CameraCaptureWidgetOptions2, CameraCaptureWidget as CameraCaptureWidget2} from './v2/Base/Content/Camera/CameraCaptureWidget.js';
 
+// ## Content - Image (region selector)
+export {ImageRegion as ImageRegion2, ImageRegionSelectResult as ImageRegionSelectResult2, ImageRegionConfirmFn as ImageRegionConfirmFn2, ImageRegionSelectDialogOptions as ImageRegionSelectDialogOptions2, ImageRegionSelectDialog as ImageRegionSelectDialog2} from './v2/Base/Content/Image/ImageRegionSelectDialog.js';
+
 // ## Content - Filter
 export {RangeFilterChangeFn as RangeFilterChangeFn2, RangeFilterOptions as RangeFilterOptions2, RangeFilter as RangeFilter2} from './v2/Base/Content/Filter/RangeFilter.js';
 export {FilterToolbarSearchFn as FilterToolbarSearchFn2, FilterToolbarChangeFn as FilterToolbarChangeFn2, FilterToolbarCounterFn as FilterToolbarCounterFn2, FilterToolbarFilter as FilterToolbarFilter2, FilterToolbarOptions as FilterToolbarOptions2, FilterToolbar as FilterToolbar2} from './v2/Base/Content/Filter/FilterToolbar.js';
