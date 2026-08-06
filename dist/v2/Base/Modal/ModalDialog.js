@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ModalDialog = exports.ModalDialogType = void 0;
 const mobile_detect_1 = __importDefault(require("mobile-detect"));
+const Lang_1 = require("../../Lang/Lang");
 const ButtonClass_1 = require("../Content/Button/ButtonClass");
 const ButtonDefault_1 = require("../Content/Button/ButtonDefault");
 const Component_1 = require("../Component");
@@ -238,6 +239,11 @@ class ModalDialog extends Widget_1.Widget {
      * show
      */
     show() {
+        // Translate any LangText labels inside the dialog before showing.
+        // Dialogs created lazily (after the page's one-time lAll() sweep)
+        // would otherwise render their raw i18n keys. Scoped to this
+        // dialog's element and idempotent, so eager dialogs are unaffected.
+        Lang_1.Lang.i().lAll(this._element);
         this._getBsModal()?.show();
     }
     /**

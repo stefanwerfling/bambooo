@@ -88,8 +88,9 @@ export class Input extends Widget implements IReadOnly {
         let useInputGroup = false;
 
         switch (type) {
-            case InputType.date:
-            case InputType.time:
+            // date/time/datetime use the native Bootstrap 5 inputs (the
+            // tempusdominus plugin is Bootstrap 4 and its dropdown does not open
+            // under Bootstrap 5); only the range picker keeps the input-group.
             case InputType.daterange:
                 useInputGroup = true;
                 break;
@@ -116,6 +117,9 @@ export class Input extends Widget implements IReadOnly {
                 // Bootstrap 5 (Popover.getTipElement was removed).
                 ttype = 'color';
                 extraClass.push('form-control-color');
+            } else if (type === InputType.datetime) {
+                // native HTML type is datetime-local
+                ttype = 'datetime-local';
             }
 
             options.element = jQuery<HTMLInputElement>(`<input type="${ttype}" placeholder="">`);
@@ -253,19 +257,9 @@ export class Input extends Widget implements IReadOnly {
      * @param {string} value
      */
     public setValue(value: string): void {
-        switch (this._type) {
-            case InputType.date:
-            case InputType.time:
-                if (value === '') {
-                    this._input.data('datetimepicker').clear();
-                } else {
-                    this._input.data('datetimepicker').date(value);
-                }
-                break;
-
-            default:
-                this._input.val(value);
-        }
+        // Native inputs (incl. type=date/time/datetime-local/color) take the
+        // value directly; date/time expect the ISO value (YYYY-MM-DD / HH:mm).
+        this._input.val(value);
     }
 
     /**

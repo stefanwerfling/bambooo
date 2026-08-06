@@ -1,5 +1,6 @@
 import MobileDetect from 'mobile-detect';
 import {IReadOnly} from '../../../Core/Interface/IReadOnly.js';
+import {Lang} from '../../Lang/Lang';
 import {ButtonClass} from '../Content/Button/ButtonClass';
 import {ButtonDefault} from '../Content/Button/ButtonDefault';
 import {Component, ComponentContent} from '../Component';
@@ -356,6 +357,11 @@ export class ModalDialog extends Widget implements IReadOnly {
      * show
      */
     public show(): void {
+        // Translate any LangText labels inside the dialog before showing.
+        // Dialogs created lazily (after the page's one-time lAll() sweep)
+        // would otherwise render their raw i18n keys. Scoped to this
+        // dialog's element and idempotent, so eager dialogs are unaffected.
+        Lang.i().lAll(this._element);
         this._getBsModal()?.show();
     }
 

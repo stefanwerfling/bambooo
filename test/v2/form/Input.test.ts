@@ -56,17 +56,14 @@ describe('Input', (): void => {
         expect(input.getElement().attr('placeholder')).toBe('Name');
     });
 
-    test('date type builds an input-group wrapper with an inner input and icon', (): void => {
+    test('date type builds a native Bootstrap 5 date input', (): void => {
         const input = new Input({type: InputType.date});
 
-        expect(input.getElement().is('div')).toBe(true);
-        expect(input.getElement().hasClass('input-group')).toBe(true);
-        expect(input.getElement().hasClass('date')).toBe(true);
-        expect(input.getElement().find('input.datetimepicker-input').length).toBe(1);
-        // Bootstrap 5: no `.input-group-append` wrapper; input-group-text is a direct child.
-        expect(input.getElement().find('.input-group-append').length).toBe(0);
-        expect(input.getElement().children('.input-group-text').length).toBe(1);
-        expect(input.getElement().find('.input-group-text i').length).toBe(1);
+        // Native <input type="date"> (tempusdominus is Bootstrap 4 only and
+        // its dropdown does not open under Bootstrap 5).
+        expect(input.getElement().is('input')).toBe(true);
+        expect(input.getElement().attr('type')).toBe('date');
+        expect(input.getElement().hasClass('form-control')).toBe(true);
     });
 
 });
