@@ -104,7 +104,10 @@ export class NavTab extends Widget {
         const aId = options.navId ?? this._uniqId();
 
         this._nav = jQuery<HTMLUListElement>(`<ul class="nav nav-tabs" id="${aId}" role="tablist" />`).appendTo(this._element);
-        this._body = jQuery<HTMLDivElement>(`<div class="tab-content" id="${aId}-tabContent" />`).appendTo(this._element);
+        // `pt-3` keeps the panel content from colliding with the tab bar
+        // (tab panels otherwise have no padding, so the first heading hugs
+        // the tabs).
+        this._body = jQuery<HTMLDivElement>(`<div class="tab-content pt-3" id="${aId}-tabContent" />`).appendTo(this._element);
 
         if (options.tabs) {
             for (const def of options.tabs) {

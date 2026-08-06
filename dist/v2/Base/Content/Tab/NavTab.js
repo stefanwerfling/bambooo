@@ -48,7 +48,10 @@ class NavTab extends Widget_1.Widget {
         super(options);
         const aId = options.navId ?? this._uniqId();
         this._nav = jQuery(`<ul class="nav nav-tabs" id="${aId}" role="tablist" />`).appendTo(this._element);
-        this._body = jQuery(`<div class="tab-content" id="${aId}-tabContent" />`).appendTo(this._element);
+        // `pt-3` keeps the panel content from colliding with the tab bar
+        // (tab panels otherwise have no padding, so the first heading hugs
+        // the tabs).
+        this._body = jQuery(`<div class="tab-content pt-3" id="${aId}-tabContent" />`).appendTo(this._element);
         if (options.tabs) {
             for (const def of options.tabs) {
                 const tab = this.addTab(def.title, def.id);
