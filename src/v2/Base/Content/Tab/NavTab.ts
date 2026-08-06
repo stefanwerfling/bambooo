@@ -76,6 +76,17 @@ export class NavTab extends Widget {
     protected _tabIds: string[] = [];
 
     /**
+     * The created tab elements, kept so tab switching can operate on the
+     * stored jQuery references instead of resolving global `#id` selectors.
+     * The latter breaks when two NavTab instances live in the DOM at once
+     * with colliding ids (e.g. a modal re-created on every open) — Bootstrap
+     * would then toggle the first (often hidden) match.
+     * @protected
+     * @member {NavTabElements[]}
+     */
+    protected _elements: NavTabElements[] = [];
+
+    /**
      * Constructor
      * @param {NavTabOptions} opt
      */
@@ -134,19 +145,49 @@ export class NavTab extends Widget {
         this._tabIds.push(aId);
 
         const li = jQuery<HTMLLIElement>('<li class="nav-item" />').appendTo(this._nav);
-        // Bootstrap 5 (AdminLTE 4) uses the `data-bs-*` attribute namespace.
-        const etitle = jQuery<HTMLAnchorElement>(`<a class="nav-link ${activ}" id="${aId}-tab" data-bs-toggle="pill" data-bs-target="#${aId}-content" href="#${aId}-content" role="tab" aria-controls="${aId}-content" aria-selected="true"></a>`).appendTo(li);
+        // Switching is handled by an instance-scoped click handler (see below)
+        // rather than the Bootstrap `data-bs-toggle` data-api, whose global
+        // `#id` target resolution misbehaves when ids collide across NavTab
+        // instances. `href` is kept for semantics; the handler prevents default.
+        const etitle = jQuery<HTMLAnchorElement>(`<a class="nav-link ${activ}" id="${aId}-tab" href="#${aId}-content" role="tab" aria-controls="${aId}-content" aria-selected="${activ ? 'true' : 'false'}"></a>`).appendTo(li);
 
         Component.appendContentTo(etitle, title);
 
         const body = jQuery<HTMLDivElement>(`<div class="tab-pane fade ${activ} ${show}" id="${aId}-content" role="tabpanel" aria-labelledby="${aId}-tab"/>`).appendTo(this._body);
 
-        return {
+        const element: NavTabElements = {
             id: aId,
             tab: li,
             title: etitle,
             body: body
         };
+
+        this._elements.push(element);
+
+        etitle.on('click', (event: Event): void => {
+            event.preventDefault();
+            this._activate(element);
+        });
+
+        return element;
+    }
+
+    /**
+     * Activate a tab (and its panel) using the stored element references, so
+     * the switch is scoped to this NavTab instance and immune to colliding
+     * `#id`s elsewhere in the document.
+     * @param {NavTabElements} element
+     * @protected
+     */
+    protected _activate(element: NavTabElements): void {
+        for (const el of this._elements) {
+            const isTarget = el === element;
+
+            el.title.toggleClass('active', isTarget);
+            el.title.attr('aria-selected', isTarget ? 'true' : 'false');
+            el.body.toggleClass('active', isTarget);
+            el.body.toggleClass('show', isTarget);
+        }
     }
 
     /**
@@ -154,15 +195,11 @@ export class NavTab extends Widget {
      * @param {number} index
      */
     public setTabSelect(index: number): void {
-        this._nav.find('a').each((tindex: number, telement: HTMLAnchorElement): void => {
-            if (index === tindex) {
-                const tabElement = jQuery<HTMLElement>(telement) as unknown as {tab?: (action: string) => void};
+        const element = this._elements[index];
 
-                if (typeof tabElement.tab === 'function') {
-                    tabElement.tab('show');
-                }
-            }
-        });
+        if (element) {
+            this._activate(element);
+        }
     }
 
     /**
