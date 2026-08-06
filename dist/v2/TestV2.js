@@ -43,6 +43,10 @@ const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
 const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
 const PDFDialog_1 = require("./Base/Content/PDF/PDFDialog");
 const ScannerCameraDialog_1 = require("./Base/Content/Scanner/ScannerCameraDialog");
+const Timeline_1 = require("./Base/Content/Timeline/Timeline");
+const ProgressGroup_1 = require("./Base/Content/Progress/ProgressGroup");
+const CardToolButton_1 = require("./Base/Content/Card/CardToolButton");
+const DirectChat_1 = require("./Base/Content/DirectChat/DirectChat");
 const MainSidebar_1 = require("./Base/MainSidebar");
 const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
@@ -489,6 +493,36 @@ pdfBtn.setOnClickFn(() => {
     });
     dialog.show();
 });
+// Demo: v2 AdminLTE-4 widgets — Timeline, ProgressGroup, CardToolButton, DirectChat -------------------------------
+const alteRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+new Timeline_1.Timeline({
+    entries: [
+        { kind: 'label', label: '10. Feb 2026', color: 'text-bg-danger' },
+        { icon: 'fas fa-envelope', iconColor: 'text-bg-primary', time: '12:05', header: 'Support Team hat dir geschrieben', body: 'Ist das Template wirklich kostenlos?', footer: 'vor 2 Min.' },
+        { icon: 'fas fa-user', iconColor: 'text-bg-success', header: 'Sarah hat deine Anfrage angenommen' }
+    ]
+}).appendTo(alteRow);
+// ProgressGroup inside a Card with collapse/remove tool buttons.
+const statsCard = new Card_1.Card({ title: 'Statistik' });
+statsCard.appendTo(alteRow);
+statsCard.addToolButton(CardToolButton_1.CardToolAction.collapse, 'Einklappen');
+statsCard.addToolButton(CardToolButton_1.CardToolAction.remove, 'Entfernen');
+new ProgressGroup_1.ProgressGroup({ label: 'Warenkorb', value: '160/200', percent: 80, color: 'text-bg-primary' }).appendTo(statsCard.getBodyElement());
+new ProgressGroup_1.ProgressGroup({ label: 'Kauf abschließen', value: '310/400', percent: 75, color: 'text-bg-danger' }).appendTo(statsCard.getBodyElement());
+new DirectChat_1.DirectChat({
+    title: 'Direct Chat',
+    color: 'primary',
+    input: true,
+    inputPlaceholder: 'Nachricht …',
+    sendLabel: 'Senden',
+    messages: [
+        { name: 'Alexander', timestamp: '2:00', text: 'Ist das Template wirklich gratis?', side: 'start' },
+        { name: 'Sarah', timestamp: '2:05', text: 'Ganz sicher!', side: 'end' }
+    ],
+    onSend: (text) => {
+        console.log('DirectChat send:', text);
+    }
+}).appendTo(alteRow);
 // Demo: v2 ScannerCameraDialog — barcode/QR scanner (barcode-detector + zxing) ------------------------------------
 const scanRow = jQuery('<div style="max-width: 320px; margin: 24px auto;"></div>').appendTo('body');
 const scanBtn = new ButtonDefault_1.ButtonDefault({

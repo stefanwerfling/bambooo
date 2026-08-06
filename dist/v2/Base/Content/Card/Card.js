@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Card = exports.CardShape = exports.CardLine = exports.CardType = exports.CardBodyType = void 0;
 const Component_1 = require("../../Component");
 const Widget_1 = require("../../Widget");
+const CardToolButton_1 = require("./CardToolButton");
 /**
  * CardBodyType
  */
@@ -169,6 +170,18 @@ class Card extends Widget_1.Widget {
      */
     getToolsElement() {
         return this._tools;
+    }
+    /**
+     * Add a collapse / maximize / remove tool button to the card header (wired
+     * via AdminLTE 4's `data-lte-toggle`).
+     * @param {CardToolAction} action
+     * @param {string} title
+     * @returns {CardToolButton}
+     */
+    addToolButton(action, title) {
+        const button = new CardToolButton_1.CardToolButton({ action, title });
+        button.appendTo(this._tools);
+        return button;
     }
     /**
      * getBodyElement

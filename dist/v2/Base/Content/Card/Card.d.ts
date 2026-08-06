@@ -1,5 +1,6 @@
 import { ComponentContent } from '../../Component';
 import { Widget, WidgetOptions } from '../../Widget';
+import { CardToolAction, CardToolButton } from './CardToolButton';
 /**
  * CardBodyType
  */
@@ -123,6 +124,14 @@ export declare class Card extends Widget {
      * @returns {JQuery<HTMLDivElement>}
      */
     getToolsElement(): JQuery<HTMLDivElement>;
+    /**
+     * Add a collapse / maximize / remove tool button to the card header (wired
+     * via AdminLTE 4's `data-lte-toggle`).
+     * @param {CardToolAction} action
+     * @param {string} title
+     * @returns {CardToolButton}
+     */
+    addToolButton(action: CardToolAction, title?: string): CardToolButton;
     /**
      * getBodyElement
      * @returns {JQuery<HTMLDivElement>}

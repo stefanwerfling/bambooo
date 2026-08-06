@@ -42,6 +42,10 @@ import {ImageSelect} from './Base/Content/Image/ImageSelect';
 import {ImageDialog} from './Base/Content/Image/ImageDialog';
 import {PDFDialog} from './Base/Content/PDF/PDFDialog';
 import {ScannerCameraDialog} from './Base/Content/Scanner/ScannerCameraDialog';
+import {Timeline} from './Base/Content/Timeline/Timeline';
+import {ProgressGroup} from './Base/Content/Progress/ProgressGroup';
+import {CardToolAction} from './Base/Content/Card/CardToolButton';
+import {DirectChat} from './Base/Content/DirectChat/DirectChat';
 import {MainSidebar} from './Base/MainSidebar';
 import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
@@ -596,6 +600,41 @@ pdfBtn.setOnClickFn((): void => {
 
     dialog.show();
 });
+
+// Demo: v2 AdminLTE-4 widgets — Timeline, ProgressGroup, CardToolButton, DirectChat -------------------------------
+
+const alteRow = jQuery('<div style="max-width: 640px; margin: 24px auto;"></div>').appendTo('body');
+
+new Timeline({
+    entries: [
+        {kind: 'label', label: '10. Feb 2026', color: 'text-bg-danger'},
+        {icon: 'fas fa-envelope', iconColor: 'text-bg-primary', time: '12:05', header: 'Support Team hat dir geschrieben', body: 'Ist das Template wirklich kostenlos?', footer: 'vor 2 Min.'},
+        {icon: 'fas fa-user', iconColor: 'text-bg-success', header: 'Sarah hat deine Anfrage angenommen'}
+    ]
+}).appendTo(alteRow);
+
+// ProgressGroup inside a Card with collapse/remove tool buttons.
+const statsCard = new Card({title: 'Statistik'});
+statsCard.appendTo(alteRow);
+statsCard.addToolButton(CardToolAction.collapse, 'Einklappen');
+statsCard.addToolButton(CardToolAction.remove, 'Entfernen');
+new ProgressGroup({label: 'Warenkorb', value: '160/200', percent: 80, color: 'text-bg-primary'}).appendTo(statsCard.getBodyElement());
+new ProgressGroup({label: 'Kauf abschließen', value: '310/400', percent: 75, color: 'text-bg-danger'}).appendTo(statsCard.getBodyElement());
+
+new DirectChat({
+    title: 'Direct Chat',
+    color: 'primary',
+    input: true,
+    inputPlaceholder: 'Nachricht …',
+    sendLabel: 'Senden',
+    messages: [
+        {name: 'Alexander', timestamp: '2:00', text: 'Ist das Template wirklich gratis?', side: 'start'},
+        {name: 'Sarah', timestamp: '2:05', text: 'Ganz sicher!', side: 'end'}
+    ],
+    onSend: (text): void => {
+        console.log('DirectChat send:', text);
+    }
+}).appendTo(alteRow);
 
 // Demo: v2 ScannerCameraDialog — barcode/QR scanner (barcode-detector + zxing) ------------------------------------
 
