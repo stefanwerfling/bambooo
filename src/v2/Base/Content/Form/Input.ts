@@ -108,13 +108,18 @@ export class Input extends Widget implements IReadOnly {
             options.class = ['date'].concat(options.class);
         } else {
             let ttype = `${type}`;
+            const extraClass: string[] = [];
 
             if (type === InputType.colorpicker) {
-                ttype = `${InputType.text}`;
+                // Use the Bootstrap 5 native colour input — the legacy
+                // bootstrap-colorpicker plugin is Bootstrap 4 only and throws on
+                // Bootstrap 5 (Popover.getTipElement was removed).
+                ttype = 'color';
+                extraClass.push('form-control-color');
             }
 
             options.element = jQuery<HTMLInputElement>(`<input type="${ttype}" placeholder="">`);
-            options.class = ['form-control'].concat(options.class);
+            options.class = ['form-control', ...extraClass].concat(options.class);
         }
 
         super(options);
@@ -218,14 +223,8 @@ export class Input extends Widget implements IReadOnly {
         } else {
             this._input = this._element as JQuery<HTMLInputElement>;
 
-            // Color -----------------------------------------------------------------------------------------------
-            if (type === InputType.colorpicker) {
-                if (typeof (this._input as any).colorpicker === 'function') {
-                    (this._input as any).colorpicker();
-                } else {
-                    console.log('Input: Colorpicker plugin not found!');
-                }
-            }
+            // Colour uses the native Bootstrap 5 `<input type="color">` (built
+            // above) — no plugin needed.
         }
 
         if (options.placeholder !== undefined) {
