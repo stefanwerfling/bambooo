@@ -7,14 +7,18 @@ const Widget_1 = require("../../Widget");
  */
 var BadgeType;
 (function (BadgeType) {
-    BadgeType["success"] = "badge-success";
-    BadgeType["warning"] = "badge-warning";
-    BadgeType["danger"] = "badge-danger";
-    BadgeType["info"] = "badge-info";
-    BadgeType["primary"] = "badge-primary";
-    BadgeType["secondary"] = "badge-secondary";
-    BadgeType["light"] = "badge-light";
-    BadgeType["dark"] = "badge-dark";
+    // Bootstrap 5 `.text-bg-*` helpers — they set the background AND an
+    // automatically contrasting text colour (dark on warning/info/light,
+    // white on the rest). The Bootstrap 4 `.badge-*` classes were dropped
+    // in BS5 and rendered as white text on a transparent background.
+    BadgeType["success"] = "text-bg-success";
+    BadgeType["warning"] = "text-bg-warning";
+    BadgeType["danger"] = "text-bg-danger";
+    BadgeType["info"] = "text-bg-info";
+    BadgeType["primary"] = "text-bg-primary";
+    BadgeType["secondary"] = "text-bg-secondary";
+    BadgeType["light"] = "text-bg-light";
+    BadgeType["dark"] = "text-bg-dark";
     BadgeType["purple"] = "bg-purple";
     BadgeType["color_cream_red"] = "#DE3163";
     BadgeType["color_cream_rorange"] = "#FF7F50";

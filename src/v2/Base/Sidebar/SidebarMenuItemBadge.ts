@@ -30,7 +30,7 @@ export class SidebarMenuItemBadge {
      * @param {SidebarMenuItemBadgeOptions} opt
      */
     public constructor(sidebarMenuItem: SidebarMenuItem, opt?: SidebarMenuItemBadgeOptions) {
-        this._span = jQuery('<span class="badge badge-info right" />').appendTo(sidebarMenuItem.getPElement());
+        this._span = jQuery('<span class="badge text-bg-info right" />').appendTo(sidebarMenuItem.getPElement());
 
         if (opt?.content !== undefined) {
             this.setContent(opt.content);

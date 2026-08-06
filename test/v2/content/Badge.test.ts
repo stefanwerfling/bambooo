@@ -15,14 +15,14 @@ describe('Badge', (): void => {
     test('uses success type by default', (): void => {
         const badge = new Badge();
 
-        expect(badge.getElement().hasClass('badge-success')).toBe(true);
+        expect(badge.getElement().hasClass('text-bg-success')).toBe(true);
     });
 
     test('applies the requested type', (): void => {
         const badge = new Badge({type: BadgeType.danger});
 
-        expect(badge.getElement().hasClass('badge-danger')).toBe(true);
-        expect(badge.getElement().hasClass('badge-success')).toBe(false);
+        expect(badge.getElement().hasClass('text-bg-danger')).toBe(true);
+        expect(badge.getElement().hasClass('text-bg-success')).toBe(false);
     });
 
     test('sets and returns the text', (): void => {

@@ -4,14 +4,18 @@ import {Widget, WidgetOptions} from '../../Widget';
  * BadgeType
  */
 export enum BadgeType {
-    success = 'badge-success',
-    warning = 'badge-warning',
-    danger = 'badge-danger',
-    info = 'badge-info',
-    primary = 'badge-primary',
-    secondary = 'badge-secondary',
-    light = 'badge-light',
-    dark = 'badge-dark',
+    // Bootstrap 5 `.text-bg-*` helpers — they set the background AND an
+    // automatically contrasting text colour (dark on warning/info/light,
+    // white on the rest). The Bootstrap 4 `.badge-*` classes were dropped
+    // in BS5 and rendered as white text on a transparent background.
+    success = 'text-bg-success',
+    warning = 'text-bg-warning',
+    danger = 'text-bg-danger',
+    info = 'text-bg-info',
+    primary = 'text-bg-primary',
+    secondary = 'text-bg-secondary',
+    light = 'text-bg-light',
+    dark = 'text-bg-dark',
     purple = 'bg-purple',
     color_cream_red = '#DE3163',
     color_cream_rorange = '#FF7F50',

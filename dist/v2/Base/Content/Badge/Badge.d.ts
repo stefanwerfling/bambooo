@@ -3,14 +3,14 @@ import { Widget, WidgetOptions } from '../../Widget';
  * BadgeType
  */
 export declare enum BadgeType {
-    success = "badge-success",
-    warning = "badge-warning",
-    danger = "badge-danger",
-    info = "badge-info",
-    primary = "badge-primary",
-    secondary = "badge-secondary",
-    light = "badge-light",
-    dark = "badge-dark",
+    success = "text-bg-success",
+    warning = "text-bg-warning",
+    danger = "text-bg-danger",
+    info = "text-bg-info",
+    primary = "text-bg-primary",
+    secondary = "text-bg-secondary",
+    light = "text-bg-light",
+    dark = "text-bg-dark",
     purple = "bg-purple",
     color_cream_red = "#DE3163",
     color_cream_rorange = "#FF7F50",
