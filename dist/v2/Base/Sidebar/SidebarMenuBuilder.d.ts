@@ -1,5 +1,6 @@
 import { PageSideMenuEntry } from './PageSideMenuEntry';
 import { SidebarMenu } from './SidebarMenu';
+import { SidebarMenuTree } from './SidebarMenuTree';
 /**
  * Access predicate — return whether the given ACL right is granted.
  */
@@ -21,7 +22,8 @@ export type SidebarMenuBuilderOptions<TRef> = {
 /**
  * SidebarMenuBuilder — build an ACL-gated sidebar menu (incl. treeview
  * sub-menus) from a declarative PageSideMenuEntry list. Generalized from the
- * per-project PageLoader menu-building loop.
+ * per-project PageLoader menu-building loop. Supports arbitrarily deep
+ * nesting (a parent with `items` renders a treeview and recurses).
  */
 export declare class SidebarMenuBuilder {
     /**
@@ -33,4 +35,20 @@ export declare class SidebarMenuBuilder {
      * @returns {Promise<void>}
      */
     static build<TRef>(menu: SidebarMenu, entries: PageSideMenuEntry<TRef>[], options?: SidebarMenuBuilderOptions<TRef>): Promise<void>;
+    /**
+     * Recursively build entries into a parent container (the root menu or a
+     * nested treeview). Returns whether any built entry — or one of its
+     * descendants — is the active one, so ancestors can highlight and open
+     * themselves.
+     * @param {SidebarMenu|SidebarMenuTree} parent
+     * @param {PageSideMenuEntry<TRef>[]} entries
+     * @param {SidebarMenuBuilderAccessFn} access
+     * @param {SidebarMenuBuilderNavigateFn<TRef>|undefined} onNavigate
+     * @param {string|undefined} activeName
+     * @param {boolean} isSub
+     * @template TRef
+     * @returns {Promise<boolean>}
+     * @protected
+     */
+    protected static _buildEntries<TRef>(parent: SidebarMenu | SidebarMenuTree, entries: PageSideMenuEntry<TRef>[], access: SidebarMenuBuilderAccessFn, onNavigate: SidebarMenuBuilderNavigateFn<TRef> | undefined, activeName: string | undefined, isSub: boolean): Promise<boolean>;
 }

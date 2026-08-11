@@ -27,7 +27,8 @@ export type SidebarMenuBuilderOptions<TRef> = {
 /**
  * SidebarMenuBuilder — build an ACL-gated sidebar menu (incl. treeview
  * sub-menus) from a declarative PageSideMenuEntry list. Generalized from the
- * per-project PageLoader menu-building loop.
+ * per-project PageLoader menu-building loop. Supports arbitrarily deep
+ * nesting (a parent with `items` renders a treeview and recurses).
  */
 export class SidebarMenuBuilder {
 
@@ -48,12 +49,42 @@ export class SidebarMenuBuilder {
         const onNavigate = options?.onNavigate;
         const activeName = options?.activeName;
 
+        await SidebarMenuBuilder._buildEntries(menu, entries, access, onNavigate, activeName, false);
+
+        menu.initTreeview();
+    }
+
+    /**
+     * Recursively build entries into a parent container (the root menu or a
+     * nested treeview). Returns whether any built entry — or one of its
+     * descendants — is the active one, so ancestors can highlight and open
+     * themselves.
+     * @param {SidebarMenu|SidebarMenuTree} parent
+     * @param {PageSideMenuEntry<TRef>[]} entries
+     * @param {SidebarMenuBuilderAccessFn} access
+     * @param {SidebarMenuBuilderNavigateFn<TRef>|undefined} onNavigate
+     * @param {string|undefined} activeName
+     * @param {boolean} isSub
+     * @template TRef
+     * @returns {Promise<boolean>}
+     * @protected
+     */
+    protected static async _buildEntries<TRef>(
+        parent: SidebarMenu|SidebarMenuTree,
+        entries: PageSideMenuEntry<TRef>[],
+        access: SidebarMenuBuilderAccessFn,
+        onNavigate: SidebarMenuBuilderNavigateFn<TRef>|undefined,
+        activeName: string|undefined,
+        isSub: boolean
+    ): Promise<boolean> {
+        let anyActive = false;
+
         for (const entry of entries) {
             if (!await access(entry.aclRight)) {
                 continue;
             }
 
-            const menuItem = new SidebarMenuItem(menu);
+            const menuItem = new SidebarMenuItem(parent, isSub);
             menuItem.setName(entry.name);
 
             if (entry.title !== undefined) {
@@ -64,62 +95,42 @@ export class SidebarMenuBuilder {
                 menuItem.setIconClass(entry.icon);
             }
 
-            const hasChildren = Boolean(entry.items && entry.items.length > 0);
+            const children = entry.items ?? [];
+            const hasChildren = children.length > 0;
 
-            // A parent with children toggles its treeview submenu (handled by
-            // AdminLTE 4's `data-lte-toggle="treeview"` click delegation);
-            // attaching a navigate handler here would swallow that toggle. Only
-            // leaf entries navigate.
+            // Only leaf entries navigate; a parent click toggles its treeview
+            // (handled by AdminLTE 4's `data-lte-toggle="treeview"` delegation).
             if (onNavigate && !hasChildren) {
                 menuItem.setClick((): void => {
                     onNavigate(entry);
                 });
             }
 
-            let isSubActive = false;
+            let childActive = false;
 
-            if (entry.items && entry.items.length > 0) {
+            if (hasChildren) {
                 const tree = new SidebarMenuTree(menuItem);
-
-                for (const sub of entry.items) {
-                    if (!await access(sub.aclRight)) {
-                        continue;
-                    }
-
-                    const subItem = new SidebarMenuItem(tree, true);
-                    subItem.setName(sub.name);
-
-                    if (sub.title !== undefined) {
-                        subItem.setTitle(sub.title);
-                    }
-
-                    if (sub.icon) {
-                        subItem.setIconClass(sub.icon);
-                    }
-
-                    if (onNavigate) {
-                        subItem.setClick((): void => {
-                            onNavigate(sub);
-                        });
-                    }
-
-                    if (activeName !== undefined && activeName === sub.name) {
-                        subItem.setActiv(true);
-                        isSubActive = true;
-                    }
-                }
+                childActive = await SidebarMenuBuilder._buildEntries(
+                    tree,
+                    children,
+                    access,
+                    onNavigate,
+                    activeName,
+                    true
+                );
             }
 
-            if (activeName !== undefined && (activeName === entry.name || isSubActive)) {
+            if ((activeName !== undefined && activeName === entry.name) || childActive) {
                 menuItem.setActiv(true);
+                anyActive = true;
             }
 
-            if (isSubActive) {
+            if (childActive) {
                 menuItem.setMenuOpen(true);
             }
         }
 
-        menu.initTreeview();
+        return anyActive;
     }
 
 }
