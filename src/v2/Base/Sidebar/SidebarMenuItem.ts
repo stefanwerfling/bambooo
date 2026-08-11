@@ -202,6 +202,17 @@ export class SidebarMenuItem {
     }
 
     /**
+     * Set the left indentation (in em) of the item's link, used to visually
+     * nest deeper treeview levels so a sub-entry is recognisable at a glance.
+     * @param {number} em
+     */
+    public setIndent(em: number): void {
+        this._aElement.css({
+            'padding-left': `${em}em`
+        });
+    }
+
+    /**
      * getLiElement
      * @returns {JQuery}
      */

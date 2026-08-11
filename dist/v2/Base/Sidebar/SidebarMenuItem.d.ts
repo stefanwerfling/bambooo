@@ -118,6 +118,12 @@ export declare class SidebarMenuItem {
      */
     setClick(onClickFn: SidebarMenuItemClickFn): void;
     /**
+     * Set the left indentation (in em) of the item's link, used to visually
+     * nest deeper treeview levels so a sub-entry is recognisable at a glance.
+     * @param {number} em
+     */
+    setIndent(em: number): void;
+    /**
      * getLiElement
      * @returns {JQuery}
      */

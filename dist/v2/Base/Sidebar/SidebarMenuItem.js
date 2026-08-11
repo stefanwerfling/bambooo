@@ -133,6 +133,16 @@ class SidebarMenuItem {
         this._aElement.off('click').on('click', onClickFn);
     }
     /**
+     * Set the left indentation (in em) of the item's link, used to visually
+     * nest deeper treeview levels so a sub-entry is recognisable at a glance.
+     * @param {number} em
+     */
+    setIndent(em) {
+        this._aElement.css({
+            'padding-left': `${em}em`
+        });
+    }
+    /**
      * getLiElement
      * @returns {JQuery}
      */
