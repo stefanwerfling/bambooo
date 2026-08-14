@@ -57,6 +57,41 @@ class TableWrapper extends Widget_1.Widget {
      */
     _renderer;
     /**
+     * Whether the wrapper sizes its own scroll height to the viewport.
+     * @protected
+     * @member {boolean}
+     */
+    _autoHeight = true;
+    /**
+     * Gap kept below the wrapper when `_autoHeight` is on.
+     * @protected
+     * @member {number}
+     */
+    _autoHeightBottomGap = 24;
+    /**
+     * Guards against running more than one height recalc per animation frame
+     * while resize events stream in.
+     * @protected
+     * @member {boolean}
+     */
+    _autoHeightScheduled = false;
+    /**
+     * Window resize handler (bound once so it can be removed again). Recomputes
+     * the wrapper height on the next frame; self-unregisters once the wrapper
+     * has left the DOM so a re-rendered page does not leak listeners.
+     * @protected
+     */
+    _onWindowResize = () => {
+        if (this._autoHeightScheduled) {
+            return;
+        }
+        this._autoHeightScheduled = true;
+        window.requestAnimationFrame(() => {
+            this._autoHeightScheduled = false;
+            this._applyAutoHeight();
+        });
+    };
+    /**
      * Constructor
      * @param {TableWrapperOptions<T>} opt
      */
@@ -74,13 +109,58 @@ class TableWrapper extends Widget_1.Widget {
         }
         options.class = ['table-wrapper'].concat(options.class);
         super(options);
+        if (options.autoHeight !== undefined) {
+            this._autoHeight = options.autoHeight;
+        }
+        if (options.autoHeightBottomGap !== undefined) {
+            this._autoHeightBottomGap = options.autoHeightBottomGap;
+        }
         this._table = new Table_1.Table(options.tableOptions ?? {});
         this._table.appendTo(this._element);
         this._sentinel = jQuery('<div class="table-sentinel" style="height:1px"></div>').appendTo(this._element);
         this._initObserver();
+        if (this._autoHeight) {
+            // The scroll container owns its own overflow + height so it does not
+            // depend on a hard-coded CSS `max-height`. Height is set once the
+            // element is in the DOM (see appendTo) and kept in sync on resize.
+            this._element.css('overflow-y', 'auto');
+            window.addEventListener('resize', this._onWindowResize);
+        }
         if (options.loader !== undefined && options.renderer !== undefined) {
             this.setDataSource(options.loader, options.renderer);
         }
+    }
+    /**
+     * Append to a parent and, once mounted, size the scroll height to the
+     * viewport. Measuring here (not in the constructor) means the element is
+     * already in the DOM, so its real top offset is known.
+     * @param {Component|JQuery|string} telement
+     */
+    appendTo(telement) {
+        super.appendTo(telement);
+        if (this._autoHeight) {
+            window.requestAnimationFrame(() => this._applyAutoHeight());
+        }
+    }
+    /**
+     * Cap the wrapper's height so its bottom sits `_autoHeightBottomGap` px
+     * above the viewport bottom, using its live top offset. No-op while the
+     * element is detached; a detached element also drops the resize listener so
+     * a re-rendered page does not accumulate stale handlers.
+     * @protected
+     */
+    _applyAutoHeight() {
+        if (!this._autoHeight) {
+            return;
+        }
+        const el = this._element[0];
+        if (!el || !el.isConnected) {
+            window.removeEventListener('resize', this._onWindowResize);
+            return;
+        }
+        const top = el.getBoundingClientRect().top;
+        const available = window.innerHeight - top - this._autoHeightBottomGap;
+        this._element.css('max-height', `${Math.max(120, Math.round(available))}px`);
     }
     /**
      * Init observer
@@ -128,6 +208,11 @@ class TableWrapper extends Widget_1.Widget {
         await this._loadNext();
         this._observer?.unobserve(this._sentinel[0]);
         this._observer?.observe(this._sentinel[0]);
+        // Layout above the wrapper may have shifted between renders (e.g. a card
+        // header that grew), so re-measure the available height after a reset.
+        if (this._autoHeight) {
+            window.requestAnimationFrame(() => this._applyAutoHeight());
+        }
     }
     /**
      * Try load

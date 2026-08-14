@@ -47,6 +47,8 @@
 }
 
 .table-wrapper {
-  max-height: calc(100vh - 250px);
+  /* Height is managed by the TableWrapper widget (autoHeight): it measures its
+     real top offset and caps max-height to the viewport, so no fixed offset is
+     hard-coded here. overflow-y stays as a fallback when autoHeight is off. */
   overflow-y: auto;
 }

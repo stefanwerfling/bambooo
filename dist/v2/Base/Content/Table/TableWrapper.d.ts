@@ -25,6 +25,22 @@ export type TableWrapperOptions<T> = WidgetOptions & {
      * @member {TableRowRenderer<T>}
      */
     renderer?: TableRowRenderer<T>;
+    /**
+     * Make the wrapper size its own scroll height to fill the viewport
+     * (default `true`). When on, the widget measures its real top offset and
+     * caps its `max-height` so its bottom lands a small gap above the viewport
+     * edge — no matter how much page chrome sits above it. This replaces the
+     * old fixed `max-height: calc(100vh - <const>)` in CSS, which broke
+     * whenever the surrounding layout (navbar/header height) changed.
+     * @member {boolean}
+     */
+    autoHeight?: boolean;
+    /**
+     * Gap in px kept between the wrapper's bottom and the viewport bottom when
+     * `autoHeight` is on (default `24`).
+     * @member {number}
+     */
+    autoHeightBottomGap?: number;
 };
 /**
  * TableWrapper object
@@ -80,10 +96,51 @@ export declare class TableWrapper<T> extends Widget {
      */
     protected _renderer?: TableRowRenderer<T>;
     /**
+     * Whether the wrapper sizes its own scroll height to the viewport.
+     * @protected
+     * @member {boolean}
+     */
+    protected _autoHeight: boolean;
+    /**
+     * Gap kept below the wrapper when `_autoHeight` is on.
+     * @protected
+     * @member {number}
+     */
+    protected _autoHeightBottomGap: number;
+    /**
+     * Guards against running more than one height recalc per animation frame
+     * while resize events stream in.
+     * @protected
+     * @member {boolean}
+     */
+    protected _autoHeightScheduled: boolean;
+    /**
+     * Window resize handler (bound once so it can be removed again). Recomputes
+     * the wrapper height on the next frame; self-unregisters once the wrapper
+     * has left the DOM so a re-rendered page does not leak listeners.
+     * @protected
+     */
+    protected _onWindowResize: () => void;
+    /**
      * Constructor
      * @param {TableWrapperOptions<T>} opt
      */
     constructor(opt?: TableWrapperOptions<T>);
+    /**
+     * Append to a parent and, once mounted, size the scroll height to the
+     * viewport. Measuring here (not in the constructor) means the element is
+     * already in the DOM, so its real top offset is known.
+     * @param {Component|JQuery|string} telement
+     */
+    appendTo(telement: Parameters<Widget['appendTo']>[0]): void;
+    /**
+     * Cap the wrapper's height so its bottom sits `_autoHeightBottomGap` px
+     * above the viewport bottom, using its live top offset. No-op while the
+     * element is detached; a detached element also drops the resize listener so
+     * a re-rendered page does not accumulate stale handlers.
+     * @protected
+     */
+    protected _applyAutoHeight(): void;
     /**
      * Init observer
      * @protected
