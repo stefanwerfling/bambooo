@@ -138,9 +138,25 @@ export declare class TableWrapper<T> extends Widget {
      * above the viewport bottom, using its live top offset. No-op while the
      * element is detached; a detached element also drops the resize listener so
      * a re-rendered page does not accumulate stale handlers.
+     *
+     * A first estimate `innerHeight - top - gap` ignores whatever sits *below*
+     * the wrapper (card margins/padding, a page footer). That surplus can push
+     * an ancestor past the viewport and add a SECOND scrollbar next to the
+     * wrapper's own. So after applying the estimate we measure the real overflow
+     * of the nearest scrolling ancestor (or the page) and shrink by exactly that
+     * — the wrapper ends up the only scrollbar, whatever the layout below it.
      * @protected
      */
     protected _applyAutoHeight(): void;
+    /**
+     * Return by how many px the wrapper's nearest scrolling ancestor (or, if
+     * none scrolls, the page) exceeds its own client height — i.e. the size of
+     * the unwanted outer scrollbar. 0 when nothing overflows.
+     * @param {HTMLElement} el
+     * @protected
+     * @returns {number}
+     */
+    protected static _nearestScrollOverflow(el: HTMLElement): number;
     /**
      * Init observer
      * @protected

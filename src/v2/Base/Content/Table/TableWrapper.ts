@@ -225,6 +225,13 @@ export class TableWrapper<T> extends Widget {
      * above the viewport bottom, using its live top offset. No-op while the
      * element is detached; a detached element also drops the resize listener so
      * a re-rendered page does not accumulate stale handlers.
+     *
+     * A first estimate `innerHeight - top - gap` ignores whatever sits *below*
+     * the wrapper (card margins/padding, a page footer). That surplus can push
+     * an ancestor past the viewport and add a SECOND scrollbar next to the
+     * wrapper's own. So after applying the estimate we measure the real overflow
+     * of the nearest scrolling ancestor (or the page) and shrink by exactly that
+     * — the wrapper ends up the only scrollbar, whatever the layout below it.
      * @protected
      */
     protected _applyAutoHeight(): void {
@@ -240,9 +247,45 @@ export class TableWrapper<T> extends Widget {
         }
 
         const top = el.getBoundingClientRect().top;
-        const available = window.innerHeight - top - this._autoHeightBottomGap;
+        let height = Math.max(120, Math.round(window.innerHeight - top - this._autoHeightBottomGap));
 
-        this._element.css('max-height', `${Math.max(120, Math.round(available))}px`);
+        this._element.css('max-height', `${height}px`);
+
+        // Reading scrollHeight forces a synchronous reflow, so the overflow we
+        // read reflects the max-height just set.
+        const overflow = TableWrapper._nearestScrollOverflow(el);
+
+        if (overflow > 0) {
+            height = Math.max(120, height - overflow);
+            this._element.css('max-height', `${height}px`);
+        }
+    }
+
+    /**
+     * Return by how many px the wrapper's nearest scrolling ancestor (or, if
+     * none scrolls, the page) exceeds its own client height — i.e. the size of
+     * the unwanted outer scrollbar. 0 when nothing overflows.
+     * @param {HTMLElement} el
+     * @protected
+     * @returns {number}
+     */
+    protected static _nearestScrollOverflow(el: HTMLElement): number {
+        let node = el.parentElement;
+
+        while (node) {
+            const style = window.getComputedStyle(node);
+
+            if ((style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+                node.scrollHeight > node.clientHeight + 1) {
+                return node.scrollHeight - node.clientHeight;
+            }
+
+            node = node.parentElement;
+        }
+
+        const doc = document.documentElement;
+
+        return Math.max(0, doc.scrollHeight - doc.clientHeight);
     }
 
     /**
