@@ -95,6 +95,7 @@ export {Summernote} from './v1/Base/Content/Form/Summernote.js';
 export {Switch, SwitchChangeFn} from './v1/Base/Content/Form/Switch.js';
 export {SwitchTimeoutFn, SwitchTimer} from './v1/Base/Content/Form/SwitchTimer.js';
 export {Textarea} from './v1/Base/Content/Form/Textarea.js';
+export {SchemaFormField, SchemaForm} from './v1/Base/Content/Form/SchemaForm.js';
 export {CheckBoxClickFn, CheckBox} from './v1/Base/Content/Form/CheckBox.js';
 
 // ## Content - Icon
