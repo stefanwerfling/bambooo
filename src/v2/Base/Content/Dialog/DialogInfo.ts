@@ -51,6 +51,14 @@ export class DialogInfo extends ModalDialog {
     private static _openIds: Set<string> = new Set<string>();
 
     /**
+     * Id registered in {@link _openIds} by {@link info}, released again on
+     * hidden or on destroy — whichever comes first.
+     * @private
+     * @member {string|null}
+     */
+    private _infoId: string|null = null;
+
+    /**
      * body card
      * @protected
      * @member {JQuery}
@@ -142,6 +150,28 @@ export class DialogInfo extends ModalDialog {
     }
 
     /**
+     * Release the {@link info} id. Callers often do `hide(); destroy();` in
+     * the ok handler — destroy removes the element before Bootstrap fires
+     * `hidden.bs.modal`, so the id would stay blocked and the same info
+     * dialog could never open again on this page.
+     * @private
+     */
+    private _releaseInfoId(): void {
+        if (this._infoId !== null) {
+            DialogInfo._openIds.delete(this._infoId);
+            this._infoId = null;
+        }
+    }
+
+    /**
+     * Destroy — also frees the id registered by {@link info}.
+     */
+    public override destroy(): void {
+        this._releaseInfoId();
+        super.destroy();
+    }
+
+    /**
      * info
      * @param {string} id
      * @param {ModalDialogType} modalType
@@ -173,8 +203,10 @@ export class DialogInfo extends ModalDialog {
             buttonType: buttonType
         });
 
+        modal._infoId = id;
+
         modal.setOnHidden(async(): Promise<void> => {
-            DialogInfo._openIds.delete(id);
+            modal._releaseInfoId();
         });
 
         modal.setTitle(title);

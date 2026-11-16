@@ -42,6 +42,13 @@ export declare class DialogInfo extends ModalDialog {
      */
     private static _openIds;
     /**
+     * Id registered in {@link _openIds} by {@link info}, released again on
+     * hidden or on destroy — whichever comes first.
+     * @private
+     * @member {string|null}
+     */
+    private _infoId;
+    /**
      * body card
      * @protected
      * @member {JQuery}
@@ -84,6 +91,18 @@ export declare class DialogInfo extends ModalDialog {
      * @param {string} title
      */
     setButtonOkTitle(title: string): void;
+    /**
+     * Release the {@link info} id. Callers often do `hide(); destroy();` in
+     * the ok handler — destroy removes the element before Bootstrap fires
+     * `hidden.bs.modal`, so the id would stay blocked and the same info
+     * dialog could never open again on this page.
+     * @private
+     */
+    private _releaseInfoId;
+    /**
+     * Destroy — also frees the id registered by {@link info}.
+     */
+    destroy(): void;
     /**
      * info
      * @param {string} id
