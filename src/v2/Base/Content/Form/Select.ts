@@ -1,5 +1,6 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * SelectOption
@@ -96,10 +97,10 @@ export class Select extends Widget implements IReadOnly {
         let style = '';
 
         if (option.style) {
-            style = `style="${option.style}"`;
+            style = `style="${UtilHtml.escape(option.style)}"`;
         }
 
-        jQuery(`<option ${style} value="${option.key}">${option.value}</option>`).appendTo(this._element);
+        jQuery(`<option ${style} value="${UtilHtml.escape(option.key)}">${UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
     }
 
     /**

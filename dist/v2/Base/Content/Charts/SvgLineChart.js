@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SvgLineChart = void 0;
 const Widget_1 = require("../../Widget");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * SvgLineChart — a dependency-free SVG line chart (line + optional area, dots,
  * point labels, y-axis gridlines with a value formatter, x-axis labels and a
@@ -149,7 +150,7 @@ class SvgLineChart extends Widget_1.Widget {
         if (this._opt.xLabels) {
             this._opt.xLabels.forEach((label, i) => {
                 if (label) {
-                    svg += `<text x="${x(i, data.length).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#6c757d">${label}</text>`;
+                    svg += `<text x="${x(i, data.length).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#6c757d">${UtilHtml_js_1.UtilHtml.escape(label)}</text>`;
                 }
             });
         }

@@ -191,6 +191,7 @@ export {UtilDownload} from './v1/Base/Utils/UtilDownload.js';
 export {UtilShorname} from './v1/Base/Utils/UtilShorname.js';
 export {UtilNumber} from './v1/Base/Utils/UtilNumber.js';
 export {UtilRedirect} from './v1/Base/Utils/UtilRedirect.js';
+export {UtilHtml} from './Core/Utils/UtilHtml.js';
 
 // V2 ------------------------------------------------------------------------------------------------------------------
 

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Multiple = void 0;
 const Component_js_1 = require("../../Component.js");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * Multiple
  */
@@ -53,7 +54,7 @@ class Multiple extends Component_js_1.Component {
      * @param {SelectOption} option
      */
     addValue(option) {
-        jQuery(`<option value="${option.key}">${option.value}</option>`).appendTo(this._element);
+        jQuery(`<option value="${UtilHtml_js_1.UtilHtml.escape(option.key)}">${UtilHtml_js_1.UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
         this._reload();
     }
     /**

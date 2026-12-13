@@ -1,3 +1,5 @@
+import {UtilHtml} from '../../Core/Utils/UtilHtml.js';
+
 /**
  * Preloader
  */
@@ -48,7 +50,7 @@ export class Preloader {
     public setImage(url: string): void {
         this._imageUrl = url;
         this._element.empty().append(jQuery(
-            `<img class="animation__shake" src="${this._imageUrl}" alt="${this._title}" height="60" width="60" />`
+            `<img class="animation__shake" src="${UtilHtml.escape(this._imageUrl)}" alt="${UtilHtml.escape(this._title)}" height="60" width="60" />`
         ));
     }
 

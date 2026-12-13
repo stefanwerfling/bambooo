@@ -1,5 +1,6 @@
 import moment from 'moment';
 import {Widget, WidgetOptions} from '../../Widget.js';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Change callback for a {@link DateRangeButton}. Fires on apply and on clear
@@ -171,7 +172,7 @@ export class DateRangeButton extends Widget {
         const icon = options.icon ?? 'far fa-calendar-alt';
         const caret = options.caret !== false ? ' <i class="fas fa-caret-down"></i>' : '';
 
-        this._element.append(`<i class="${icon}"></i> <span class="label">${this._placeholder}</span>${caret}`);
+        this._element.append(`<i class="${UtilHtml.escape(icon)}"></i> <span class="label">${UtilHtml.escape(this._placeholder)}</span>${caret}`);
         this._label = this._element.find('span.label');
 
         if (options.onChange !== undefined) {

@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SidebarLogo = void 0;
 const Component_js_1 = require("../Component.js");
+const UtilHtml_js_1 = require("../../../Core/Utils/UtilHtml.js");
 /**
  * SidebarLogo
  */
@@ -61,8 +62,8 @@ class SidebarLogo {
      */
     render() {
         this._element.empty();
-        this._element.append(`<img src="${this._image}" alt="${this._title}" class="brand-image img-circle elevation-3" style="opacity: .8">`);
-        this._element.append(`<span class="brand-text font-weight-light">${this._title}</span>`);
+        this._element.append(`<img src="${UtilHtml_js_1.UtilHtml.escape(this._image)}" alt="${UtilHtml_js_1.UtilHtml.escape(this._title)}" class="brand-image img-circle elevation-3" style="opacity: .8">`);
+        this._element.append(`<span class="brand-text font-weight-light">${UtilHtml_js_1.UtilHtml.escape(this._title)}</span>`);
     }
 }
 exports.SidebarLogo = SidebarLogo;

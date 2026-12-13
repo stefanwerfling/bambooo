@@ -1,4 +1,5 @@
 import {Widget, WidgetOptions} from '../../Widget';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Padding around the chart plot area
@@ -219,7 +220,7 @@ export class SvgLineChart extends Widget {
         if (this._opt.xLabels) {
             this._opt.xLabels.forEach((label, i): void => {
                 if (label) {
-                    svg += `<text x="${x(i, data.length).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#6c757d">${label}</text>`;
+                    svg += `<text x="${x(i, data.length).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="10" fill="#6c757d">${UtilHtml.escape(label)}</text>`;
                 }
             });
         }

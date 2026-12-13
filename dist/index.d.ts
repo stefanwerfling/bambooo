@@ -114,6 +114,7 @@ export { UtilDownload } from './v1/Base/Utils/UtilDownload.js';
 export { UtilShorname } from './v1/Base/Utils/UtilShorname.js';
 export { UtilNumber } from './v1/Base/Utils/UtilNumber.js';
 export { UtilRedirect } from './v1/Base/Utils/UtilRedirect.js';
+export { UtilHtml } from './Core/Utils/UtilHtml.js';
 export { Component as Component2, ComponentOptions as ComponentOptions2 } from './v2/Base/Component.js';
 export { Widget as Widget2, WidgetOptions as WidgetOptions2 } from './v2/Base/Widget.js';
 export { BadgeType as BadgeType2, BadgeOptions as BadgeOptions2, Badge as Badge2 } from './v2/Base/Content/Badge/Badge.js';

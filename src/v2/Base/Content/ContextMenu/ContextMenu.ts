@@ -1,4 +1,5 @@
 import {Widget, WidgetOptions} from '../../Widget.js';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * A single context-menu entry. A divider ignores the other fields.
@@ -144,10 +145,10 @@ export class ContextMenu extends Widget {
         const el = jQuery('<a href="#" class="dropdown-item d-flex align-items-center"></a>');
 
         if (item.icon) {
-            el.append(`<i class="${item.icon} me-2"></i>`);
+            el.append(`<i class="${UtilHtml.escape(item.icon)} me-2"></i>`);
         }
 
-        el.append(`<span>${item.label ?? ''}</span>`);
+        el.append(`<span>${UtilHtml.escape(item.label)}</span>`);
 
         if (item.disabled) {
             el.addClass('disabled');

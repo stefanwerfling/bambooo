@@ -2,6 +2,7 @@ import {ModalDialogType} from '../../Modal/ModalDialog';
 import {ButtonClass} from '../Button/ButtonClass';
 import {ButtonShowMore} from '../Button/ButtonShowMore';
 import {DialogInfo} from './DialogInfo';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 export type DialogErrorCallFunc<T> = () => Promise<T>;
 
@@ -37,7 +38,7 @@ export class DialogError {
                     const bcard = modal.getBodyCardElement();
                     bcard.empty();
 
-                    bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${parsend.msg}</h3>`);
+                    bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${UtilHtml.escape(parsend.msg)}</h3>`);
 
                     if (parsend.details !== '') {
                         const p = jQuery('<p></p>').appendTo(bcard);

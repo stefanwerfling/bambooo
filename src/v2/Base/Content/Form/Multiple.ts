@@ -1,6 +1,7 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
 import {SelectOption} from './Select';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Multiple options
@@ -87,7 +88,7 @@ export class Multiple extends Widget implements IReadOnly {
      * @param {SelectOption} option
      */
     public addValue(option: SelectOption): void {
-        jQuery(`<option value="${option.key}">${option.value}</option>`).appendTo(this._element);
+        jQuery(`<option value="${UtilHtml.escape(option.key)}">${UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
         this._reload();
     }
 

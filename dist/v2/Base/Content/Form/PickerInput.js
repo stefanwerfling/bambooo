@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PickerInput = void 0;
 const TypedValueInput_js_1 = require("./TypedValueInput.js");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * PickerInput — a {@link TypedValueInput} plus an "open picker" button.
  *
@@ -41,7 +42,7 @@ class PickerInput extends TypedValueInput_js_1.TypedValueInput {
         }
         super(options);
         const icon = options.buttonIcon ?? 'fa-ellipsis-h';
-        const title = options.buttonTitle !== undefined ? ` title="${options.buttonTitle}"` : '';
+        const title = options.buttonTitle !== undefined ? ` title="${UtilHtml_js_1.UtilHtml.escape(options.buttonTitle)}"` : '';
         this._button = jQuery(`<button class="btn btn-default" type="button" tabindex="-1"${title}><i class="fa ${icon}"></i></button>`).appendTo(this._element);
         this._button.on('click', () => {
             if (this._readOnly || this._onRequest === null) {

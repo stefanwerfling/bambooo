@@ -66,7 +66,7 @@ class SidebarLogo extends Widget_1.Widget {
      */
     _createChildTitle(option) {
         const span = jQuery('<span class="brand-text fw-light" />');
-        span.append(`${option.text}`);
+        span.text(`${option.text}`);
         if (option.class) {
             for (const aClass of option.class) {
                 span.addClass(aClass);

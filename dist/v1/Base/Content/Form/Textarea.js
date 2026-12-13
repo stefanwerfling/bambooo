@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Textarea = void 0;
 const Component_js_1 = require("../../Component.js");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * Textarea form element.
  */
@@ -17,7 +18,7 @@ class Textarea extends Component_js_1.Component {
         let tplaceholder = '';
         const telement = this._getAnyElement(element);
         if (placeholder) {
-            tplaceholder = `placeholder="${placeholder}"`;
+            tplaceholder = `placeholder="${UtilHtml_js_1.UtilHtml.escape(placeholder)}"`;
         }
         this._element = jQuery(`<textarea class="form-control" rows="${rows}" ${tplaceholder}>`);
         this._element.appendTo(telement);

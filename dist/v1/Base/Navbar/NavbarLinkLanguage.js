@@ -35,7 +35,7 @@ class NavbarLinkLanguage extends Component_js_1.Component {
     addLang(lang, click) {
         const entry = jQuery(`<a href="#" class="dropdown-item" id="lang-${lang.getCountryCode()}"/>`).appendTo(this._menu);
         jQuery(`<i class="flag-icon flag-icon-${lang.getCountryCode()} mr-2" />`).appendTo(entry);
-        entry.append(` ${lang.getLangTitle()}`);
+        entry.append(document.createTextNode(` ${lang.getLangTitle()}`));
         entry.off('click').on('click', () => {
             this.setActiv(lang.getCountryCode(), false);
             click(lang);

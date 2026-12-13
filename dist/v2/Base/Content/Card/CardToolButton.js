@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CardToolButton = exports.CardToolAction = void 0;
 const Widget_js_1 = require("../../Widget.js");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * A card tool action (AdminLTE `data-lte-toggle`).
  */
@@ -24,7 +25,7 @@ class CardToolButton extends Widget_js_1.Widget {
      */
     constructor(opt) {
         const options = opt;
-        const titleAttr = options.title !== undefined ? ` title="${options.title}"` : '';
+        const titleAttr = options.title !== undefined ? ` title="${UtilHtml_js_1.UtilHtml.escape(options.title)}"` : '';
         options.element = jQuery(`<button type="button" class="btn btn-tool"${titleAttr} data-lte-toggle="${options.action}"/>`);
         super(options);
         this._element.append(CardToolButton._iconsFor(options.action));

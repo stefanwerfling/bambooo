@@ -2,6 +2,7 @@ import {ModalDialogType} from '../../Modal/ModalDialog';
 import {ButtonClass} from '../Button/ButtonClass';
 import {ButtonShowMore} from '../Button/ButtonShowMore';
 import {DialogInfo} from './DialogInfo';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * DialogErrorCallFunc
@@ -48,7 +49,7 @@ export class DialogError {
                     const bcard = modal.getBodyCardElement();
                     bcard.empty();
 
-                    bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${parsed.msg}</h3>`);
+                    bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${UtilHtml.escape(parsed.msg)}</h3>`);
 
                     if (parsed.details !== '') {
                         const p = jQuery('<p></p>').appendTo(bcard);

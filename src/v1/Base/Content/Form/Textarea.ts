@@ -1,5 +1,6 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Component, ComponentType} from '../../Component.js';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Textarea form element.
@@ -19,7 +20,7 @@ export class Textarea extends Component<HTMLTextAreaElement> implements IReadOnl
         const telement = this._getAnyElement(element);
 
         if (placeholder) {
-            tplaceholder = `placeholder="${placeholder}"`;
+            tplaceholder = `placeholder="${UtilHtml.escape(placeholder)}"`;
         }
 
         this._element = jQuery<HTMLTextAreaElement>(`<textarea class="form-control" rows="${rows}" ${tplaceholder}>`);

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SidebarUserPanel = void 0;
+const UtilHtml_js_1 = require("../../../Core/Utils/UtilHtml.js");
 /**
  * SidebarUserPanel
  */
@@ -49,9 +50,9 @@ class SidebarUserPanel {
     render() {
         this._divElement.empty();
         if (this._image !== '') {
-            this._divElement.append(`<div class="image"><img src="${this._image}" class="img-circle elevation-2" alt="User Image"></div>`);
+            this._divElement.append(`<div class="image"><img src="${UtilHtml_js_1.UtilHtml.escape(this._image)}" class="img-circle elevation-2" alt="User Image"></div>`);
         }
-        this._divElement.append(`<div class="info"><a href="#" class="d-block">${this._username}</a></div>`);
+        this._divElement.append(`<div class="info"><a href="#" class="d-block">${UtilHtml_js_1.UtilHtml.escape(this._username)}</a></div>`);
         const oscontent = this._divElement.parent().find('.os-content');
         if (oscontent.length > 0) {
             this._divElement.detach().appendTo(oscontent);
