@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ContextMenu = void 0;
 const Widget_js_1 = require("../../Widget.js");
-const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * ContextMenu — a floating, keyboard-navigable dropdown menu.
  *
@@ -78,9 +77,9 @@ class ContextMenu extends Widget_js_1.Widget {
         }
         const el = jQuery('<a href="#" class="dropdown-item d-flex align-items-center"></a>');
         if (item.icon) {
-            el.append(`<i class="${UtilHtml_js_1.UtilHtml.escape(item.icon)} me-2"></i>`);
+            el.append(jQuery('<i class="me-2"/>').addClass(item.icon));
         }
-        el.append(`<span>${UtilHtml_js_1.UtilHtml.escape(item.label)}</span>`);
+        el.append(jQuery('<span/>').text(item.label ?? ''));
         if (item.disabled) {
             el.addClass('disabled');
         }

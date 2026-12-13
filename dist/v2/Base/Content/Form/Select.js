@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Select = void 0;
 const Widget_1 = require("../../Widget");
-const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * Select object
  */
@@ -57,11 +56,11 @@ class Select extends Widget_1.Widget {
      * @param {SelectOption} option
      */
     addValue(option) {
-        let style = '';
+        const element = jQuery('<option/>').attr('value', option.key).text(option.value);
         if (option.style) {
-            style = `style="${UtilHtml_js_1.UtilHtml.escape(option.style)}"`;
+            element.attr('style', option.style);
         }
-        jQuery(`<option ${style} value="${UtilHtml_js_1.UtilHtml.escape(option.key)}">${UtilHtml_js_1.UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
+        element.appendTo(this._element);
     }
     /**
      * Return true when an option has the key

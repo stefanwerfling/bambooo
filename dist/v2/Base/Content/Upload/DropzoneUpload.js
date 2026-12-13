@@ -132,7 +132,7 @@ class DropzoneUpload extends Card_js_1.Card {
             }
         });
         jQuery('<i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2 d-block"/>').appendTo(this._dropArea);
-        jQuery(`<p class="mb-1 fw-bold">${options.dropHint ?? 'Drop files here or click to choose'}</p>`).appendTo(this._dropArea);
+        jQuery('<p class="mb-1 fw-bold"/>').text(options.dropHint ?? 'Drop files here or click to choose').appendTo(this._dropArea);
         const limitText = (options.maxFilesText ?? 'Max {n} file(s) · up to {size} MB')
             .replace('{n}', `${this._fileLimit}`)
             .replace('{size}', `${maxSizeMB}`);

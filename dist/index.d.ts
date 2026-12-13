@@ -225,6 +225,7 @@ export { Lang as Lang2 } from './v2/Lang/Lang.js';
 export { LangTextDefaultClickFn as LangTextDefaultClickFn2, LangTextOptions as LangTextOptions2, LangText as LangTextV2 } from './v2/Lang/LangText.js';
 export { LangText2Options as LangText2Options2, LangText2 as LangText2V2 } from './v2/Lang/LangText2.js';
 export { UtilColor as UtilColor2 } from './v2/Base/Utils/UtilColor.js';
+export { UtilHtml as UtilHtml2 } from './Core/Utils/UtilHtml.js';
 export { UtilNumber as UtilNumber2 } from './v2/Base/Utils/UtilNumber.js';
 export { UtilShorname as UtilShorname2 } from './v2/Base/Utils/UtilShorname.js';
 export { UtilRedirect as UtilRedirect2 } from './v2/Base/Utils/UtilRedirect.js';

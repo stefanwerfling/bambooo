@@ -38,14 +38,17 @@ export class DialogError {
                     const bcard = modal.getBodyCardElement();
                     bcard.empty();
 
-                    bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${UtilHtml.escape(parsend.msg)}</h3>`);
+                    jQuery('<h3/>')
+                        .append('<i class="fas fa-exclamation-triangle text-danger"></i> ')
+                        .append(UtilHtml.text(parsend.msg))
+                        .appendTo(bcard);
 
                     if (parsend.details !== '') {
                         const p = jQuery('<p></p>').appendTo(bcard);
                         const btnMore = new ButtonShowMore(
                             p,
                             'Show more details',
-                            `<pre>${parsend.details}</pre>`
+                            jQuery('<pre/>').text(parsend.details)
                         );
 
                         btnMore.show();

@@ -1,5 +1,4 @@
 import {Widget, WidgetOptions} from '../Widget';
-import {UtilHtml} from '../../../Core/Utils/UtilHtml.js';
 
 /**
  * SidebarUserPanelClickFn
@@ -104,10 +103,12 @@ export class SidebarUserPanel extends Widget {
         this._element.empty();
 
         if (this._image !== '') {
-            this._element.append(`<div class="image"><img src="${UtilHtml.escape(this._image)}" class="rounded-circle shadow-sm" alt="User Image"></div>`);
+            jQuery('<div class="image"/>')
+            .append(jQuery('<img class="rounded-circle shadow-sm" alt="User Image"/>').attr('src', this._image))
+            .appendTo(this._element);
         }
 
-        this._element.append(`<div class="info"><a href="#" class="d-block">${UtilHtml.escape(this._username)}</a></div>`);
+        jQuery('<div class="info"/>').append(jQuery('<a href="#" class="d-block"/>').text(this._username)).appendTo(this._element);
     }
 
     /**

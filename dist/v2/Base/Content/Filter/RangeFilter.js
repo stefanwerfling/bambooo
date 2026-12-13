@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RangeFilter = void 0;
 const Widget_js_1 = require("../../Widget.js");
-const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * RangeFilter — a min/max numeric-range control.
  *
@@ -41,11 +40,11 @@ class RangeFilter extends Widget_js_1.Widget {
         options.element = jQuery('<div class="d-flex align-items-center gap-1"/>');
         super(options);
         if (options.label !== undefined) {
-            jQuery(`<span class="text-muted small me-1">${UtilHtml_js_1.UtilHtml.escape(options.label)}</span>`).appendTo(this._element);
+            jQuery('<span class="text-muted small me-1"/>').text(options.label).appendTo(this._element);
         }
         const attrs = this._boundAttrs(options);
-        this._min = jQuery(`<input type="number" class="form-control form-control-sm" style="width:80px;" placeholder="${UtilHtml_js_1.UtilHtml.escape(options.placeholderMin ?? 'min')}"${attrs}/>`).appendTo(this._element);
-        this._max = jQuery(`<input type="number" class="form-control form-control-sm" style="width:80px;" placeholder="${UtilHtml_js_1.UtilHtml.escape(options.placeholderMax ?? 'max')}"${attrs}/>`).appendTo(this._element);
+        this._min = jQuery(`<input type="number" class="form-control form-control-sm" style="width:80px;" ${attrs}/>`).attr('placeholder', options.placeholderMin ?? 'min').appendTo(this._element);
+        this._max = jQuery(`<input type="number" class="form-control form-control-sm" style="width:80px;" ${attrs}/>`).attr('placeholder', options.placeholderMax ?? 'max').appendTo(this._element);
         if (options.valueMin !== undefined) {
             this._min.val(options.valueMin);
         }

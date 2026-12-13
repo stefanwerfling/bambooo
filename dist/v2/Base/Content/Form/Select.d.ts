@@ -1,7 +1,7 @@
 import { IReadOnly } from '../../../../Core/Interface/IReadOnly.js';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
- * SelectOption
+ * SelectOption (key and value are set as text, not parsed as HTML)
  */
 export type SelectOption = {
     key: string;

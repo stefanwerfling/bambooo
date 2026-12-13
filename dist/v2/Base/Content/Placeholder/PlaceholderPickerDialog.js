@@ -6,6 +6,7 @@ const ButtonClass_js_1 = require("../Button/ButtonClass.js");
 const ButtonDefault_js_1 = require("../Button/ButtonDefault.js");
 const FormGroup_js_1 = require("../Form/FormGroup.js");
 const Select_js_1 = require("../Form/Select.js");
+const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * PlaceholderPickerDialog — a group → placeholder picker with a live `{key}`
  * preview + example, used by the placeholder-aware editors. Generalized from
@@ -120,7 +121,7 @@ class PlaceholderPickerDialog extends ModalDialog_js_1.ModalDialog {
         this._selectPlaceholder = new Select_js_1.Select({});
         this._selectPlaceholder.appendTo(phGroup);
         this._selectPlaceholder.setChangeFn(() => this._updatePreview());
-        jQuery(`<h5 class="mt-4 mb-2 text-primary"><i class="fas fa-eye me-2"/>${options.previewLabel ?? 'Preview'}</h5>`).appendTo(bodyCard);
+        jQuery('<h5 class="mt-4 mb-2 text-primary"><i class="fas fa-eye me-2"/></h5>').append(UtilHtml_js_1.UtilHtml.text(options.previewLabel ?? 'Preview')).appendTo(bodyCard);
         const previewBox = jQuery('<div class="p-2 bg-light rounded mb-2"/>').appendTo(bodyCard);
         this._previewToken = jQuery('<code class="d-block" style="font-size: 1rem;"/>').appendTo(previewBox);
         this._previewExample = jQuery('<div class="text-muted small mt-1"/>').appendTo(previewBox);

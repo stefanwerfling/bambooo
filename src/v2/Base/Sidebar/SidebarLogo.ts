@@ -1,7 +1,7 @@
 import {Widget, WidgetOptions} from '../Widget';
 
 /**
- * Type sidebare logo option title
+ * Type sidebare logo option title: text (not HTML), class = space separated class names
  */
 export type SidebarLogoOptionTitle = {
     text: string;
@@ -107,12 +107,11 @@ export class SidebarLogo extends Widget {
     protected _createChildTitle(option: SidebarLogoOptionTitle): JQuery {
         const span = jQuery('<span class="brand-text fw-light" />');
 
-        span.text(`${option.text}`);
+        span.text(option.text);
 
         if (option.class) {
-            for (const aClass of option.class) {
-                span.addClass(aClass);
-            }
+            // one string with space separated classes
+            span.addClass(option.class);
         }
 
         return span;

@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Multiple = void 0;
 const Widget_1 = require("../../Widget");
-const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * Multiple (select2 multi-select wrapper)
  */
@@ -67,7 +66,7 @@ class Multiple extends Widget_1.Widget {
      * @param {SelectOption} option
      */
     addValue(option) {
-        jQuery(`<option value="${UtilHtml_js_1.UtilHtml.escape(option.key)}">${UtilHtml_js_1.UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
+        jQuery('<option/>').attr('value', option.key).text(option.value).appendTo(this._element);
         this._reload();
     }
     /**

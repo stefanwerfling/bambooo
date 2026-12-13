@@ -305,7 +305,7 @@ export class ImageRegionSelectDialog extends ModalDialog {
         });
 
         const sliderWrap = jQuery('<div class="d-flex align-items-center" style="gap: 6px;"/>').appendTo(toolbar);
-        jQuery(`<small class="text-muted">${options.fineLabel ?? 'Fine'}</small>`).appendTo(sliderWrap);
+        jQuery('<small class="text-muted"/>').text(options.fineLabel ?? 'Fine').appendTo(sliderWrap);
 
         this._fineSlider = jQuery<HTMLInputElement>(
             `<input type="range" min="-${ImageRegionSelectDialog.FINE_RANGE_DEG}" max="${ImageRegionSelectDialog.FINE_RANGE_DEG}" step="0.5" value="0" style="width: 160px;"/>`

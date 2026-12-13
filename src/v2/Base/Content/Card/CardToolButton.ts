@@ -1,5 +1,4 @@
 import {Widget, WidgetOptions} from '../../Widget.js';
-import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * A card tool action (AdminLTE `data-lte-toggle`).
@@ -43,8 +42,11 @@ export class CardToolButton extends Widget {
     public constructor(opt: CardToolButtonOptions) {
         const options: CardToolButtonOptions = opt;
 
-        const titleAttr = options.title !== undefined ? ` title="${UtilHtml.escape(options.title)}"` : '';
-        options.element = jQuery<HTMLButtonElement>(`<button type="button" class="btn btn-tool"${titleAttr} data-lte-toggle="${options.action}"/>`);
+        options.element = jQuery<HTMLButtonElement>('<button type="button" class="btn btn-tool"/>').attr('data-lte-toggle', options.action);
+
+        if (options.title !== undefined) {
+            options.element.attr('title', options.title);
+        }
 
         super(options);
 

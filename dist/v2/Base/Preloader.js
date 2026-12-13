@@ -39,7 +39,7 @@ class Preloader extends Widget_1.Widget {
      * @param {string} imageTitle
      */
     setImage(image, imageTitle) {
-        this.append(jQuery(`<img class="animation__shake" src="${image}" alt="${imageTitle}" height="60" width="60" />`));
+        this.append(jQuery('<img class="animation__shake" height="60" width="60"/>').attr({ src: image, alt: imageTitle ?? '' }));
     }
     /**
      * Ready load hide the preloader

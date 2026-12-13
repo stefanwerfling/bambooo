@@ -1,6 +1,6 @@
 import { Widget, WidgetOptions } from '../Widget';
 /**
- * Type sidebare logo option title
+ * Type sidebare logo option title: text (not HTML), class = space separated class names
  */
 export type SidebarLogoOptionTitle = {
     text: string;

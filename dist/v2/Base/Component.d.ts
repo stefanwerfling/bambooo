@@ -2,7 +2,7 @@ export type ComponentChildrenFunc = () => (Component | JQuery | string)[];
 /**
  * Content that can be appended into a component slot (single value or list).
  * A string is appended as HTML: pass data (names, labels, messages from users or a server) as text, i.e.
- * UtilHtml.text(value) or UtilHtml.escape(value), never as a plain string.
+ * UtilHtml.text(value) (also exported as UtilHtml2) or UtilHtml.escape(value), never as a plain string.
  */
 export type ComponentContent = Component | JQuery | string;
 /**

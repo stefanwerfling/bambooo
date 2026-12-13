@@ -1,5 +1,4 @@
 import {Sidebar} from './Sidebar';
-import {UtilHtml} from '../../../Core/Utils/UtilHtml.js';
 
 /**
  * SidebarUserPanelClickFn
@@ -62,10 +61,12 @@ export class SidebarUserPanel {
         this._divElement.empty();
 
         if (this._image !== '') {
-            this._divElement.append(`<div class="image"><img src="${UtilHtml.escape(this._image)}" class="img-circle elevation-2" alt="User Image"></div>`);
+            jQuery('<div class="image"/>')
+                .append(jQuery('<img class="img-circle elevation-2" alt="User Image"/>').attr('src', this._image))
+                .appendTo(this._divElement);
         }
 
-        this._divElement.append(`<div class="info"><a href="#" class="d-block">${UtilHtml.escape(this._username)}</a></div>`);
+        jQuery('<div class="info"/>').append(jQuery('<a href="#" class="d-block"/>').text(this._username)).appendTo(this._divElement);
 
         const oscontent = this._divElement.parent().find('.os-content');
 

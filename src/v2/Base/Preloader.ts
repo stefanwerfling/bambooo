@@ -55,7 +55,7 @@ export class Preloader extends Widget implements IPreloader {
      * @param {string} imageTitle
      */
     public setImage(image: string, imageTitle?: string): void {
-        this.append(jQuery(`<img class="animation__shake" src="${image}" alt="${imageTitle}" height="60" width="60" />`));
+        this.append(jQuery('<img class="animation__shake" height="60" width="60"/>').attr({src: image, alt: imageTitle ?? ''}));
     }
 
     /**

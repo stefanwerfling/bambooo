@@ -1,6 +1,5 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Component, ComponentType} from '../../Component.js';
-import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * SelectOption
@@ -57,13 +56,13 @@ export class SelectBottemBorderOnly2 extends Component<HTMLSelectElement> implem
      * @param {SelectOption} option
      */
     public addValue(option: SelectOption): void {
-        let style = '';
+        const element = jQuery<HTMLOptionElement>('<option/>').attr('value', option.key).text(option.value);
 
         if (option.style) {
-            style = `style="${UtilHtml.escape(option.style)}"`;
+            element.attr('style', option.style);
         }
 
-        jQuery(`<option ${style} value="${UtilHtml.escape(option.key)}">${UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
+        element.appendTo(this._element);
     }
 
     /**

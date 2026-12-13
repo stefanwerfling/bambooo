@@ -155,7 +155,7 @@ class ImageRegionSelectDialog extends ModalDialog_js_1.ModalDialog {
             this._setBaseRotation(this._baseRotation + 90);
         });
         const sliderWrap = jQuery('<div class="d-flex align-items-center" style="gap: 6px;"/>').appendTo(toolbar);
-        jQuery(`<small class="text-muted">${options.fineLabel ?? 'Fine'}</small>`).appendTo(sliderWrap);
+        jQuery('<small class="text-muted"/>').text(options.fineLabel ?? 'Fine').appendTo(sliderWrap);
         this._fineSlider = jQuery(`<input type="range" min="-${ImageRegionSelectDialog.FINE_RANGE_DEG}" max="${ImageRegionSelectDialog.FINE_RANGE_DEG}" step="0.5" value="0" style="width: 160px;"/>`).appendTo(sliderWrap);
         this._fineSlider.on('input', () => {
             const v = parseFloat(`${this._fineSlider.val() ?? '0'}`) || 0;

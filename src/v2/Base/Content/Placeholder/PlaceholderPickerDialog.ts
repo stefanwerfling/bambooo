@@ -3,6 +3,7 @@ import {ButtonClass} from '../Button/ButtonClass.js';
 import {ButtonDefault} from '../Button/ButtonDefault.js';
 import {FormGroup} from '../Form/FormGroup.js';
 import {Select} from '../Form/Select.js';
+import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * A single placeholder entry: its `{key}` token, a human label and an example.
@@ -231,7 +232,7 @@ export class PlaceholderPickerDialog extends ModalDialog {
         this._selectPlaceholder.appendTo(phGroup);
         this._selectPlaceholder.setChangeFn((): void => this._updatePreview());
 
-        jQuery(`<h5 class="mt-4 mb-2 text-primary"><i class="fas fa-eye me-2"/>${options.previewLabel ?? 'Preview'}</h5>`).appendTo(bodyCard);
+        jQuery('<h5 class="mt-4 mb-2 text-primary"><i class="fas fa-eye me-2"/></h5>').append(UtilHtml.text(options.previewLabel ?? 'Preview')).appendTo(bodyCard);
         const previewBox = jQuery('<div class="p-2 bg-light rounded mb-2"/>').appendTo(bodyCard);
         this._previewToken = jQuery('<code class="d-block" style="font-size: 1rem;"/>').appendTo(previewBox);
         this._previewExample = jQuery('<div class="text-muted small mt-1"/>').appendTo(previewBox);

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Preloader = void 0;
-const UtilHtml_js_1 = require("../../Core/Utils/UtilHtml.js");
 /**
  * Preloader
  */
@@ -46,7 +45,7 @@ class Preloader {
      */
     setImage(url) {
         this._imageUrl = url;
-        this._element.empty().append(jQuery(`<img class="animation__shake" src="${UtilHtml_js_1.UtilHtml.escape(this._imageUrl)}" alt="${UtilHtml_js_1.UtilHtml.escape(this._title)}" height="60" width="60" />`));
+        this._element.empty().append(jQuery('<img class="animation__shake" height="60" width="60"/>').attr({ src: this._imageUrl, alt: this._title }));
     }
     /**
      * setTitle

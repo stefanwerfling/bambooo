@@ -1,5 +1,6 @@
 import {ILang} from '../../Lang/ILang';
 import {NavbarPosition} from './NavbarPosition';
+import {UtilHtml} from '../../../Core/Utils/UtilHtml.js';
 
 /**
  * ChangeLangClickFn
@@ -79,9 +80,9 @@ export class NavbarLinkLanguage {
      * @param {ChangeLangClickFn} click
      */
     public addLang(lang: ILang, click: ChangeLangClickFn): void {
-        const entry = jQuery(`<a href="#" class="dropdown-item" id="lang-${lang.getCountryCode()}"/>`).appendTo(this._menu);
-        jQuery(`<i class="flag-icon flag-icon-${lang.getCountryCode()} mr-2" />`).appendTo(entry);
-        entry.append(document.createTextNode(` ${lang.getLangTitle()}`));
+        const entry = jQuery('<a href="#" class="dropdown-item"/>').attr('id', `lang-${lang.getCountryCode()}`).appendTo(this._menu);
+        jQuery('<i class="flag-icon mr-2"/>').addClass(`flag-icon-${lang.getCountryCode()}`).appendTo(entry);
+        entry.append(UtilHtml.text(` ${lang.getLangTitle()}`));
 
         entry.off('click').on('click', (): void => {
             this.setActiv(lang.getCountryCode(), false);
@@ -101,14 +102,14 @@ export class NavbarLinkLanguage {
             jQuery(element).removeClass('active');
         });
 
-        this._menu.find(`#lang-${countryCode}`).each((_index: number, element: HTMLElement): void => {
+        this._menu.find('[id]').filter((_index, element): boolean => element.id === `lang-${countryCode}`).each((_index: number, element: HTMLElement): void => {
             jQuery(element).addClass('active');
         });
 
         jQuery(`<i class="flag-icon flag-icon-${countryCode} mr-2"></i>`).appendTo(this._a);
 
         if (triggerClick) {
-            this._menu.find(`#lang-${countryCode}`).each((_index: number, element: HTMLElement): void => {
+            this._menu.find('[id]').filter((_index, element): boolean => element.id === `lang-${countryCode}`).each((_index: number, element: HTMLElement): void => {
                 jQuery(element).trigger('click');
             });
         }

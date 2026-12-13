@@ -24,10 +24,13 @@ class DialogError {
             DialogInfo_1.DialogInfo.info('errorDialog', ModalDialog_1.ModalDialogType.large, 'Error', async (modal) => {
                 const bcard = modal.getBodyCardElement();
                 bcard.empty();
-                bcard.append(`<h3><i class="fas fa-exclamation-triangle text-danger"></i> ${UtilHtml_js_1.UtilHtml.escape(parsend.msg)}</h3>`);
+                jQuery('<h3/>')
+                    .append('<i class="fas fa-exclamation-triangle text-danger"></i> ')
+                    .append(UtilHtml_js_1.UtilHtml.text(parsend.msg))
+                    .appendTo(bcard);
                 if (parsend.details !== '') {
                     const p = jQuery('<p></p>').appendTo(bcard);
-                    const btnMore = new ButtonShowMore_1.ButtonShowMore(p, 'Show more details', `<pre>${parsend.details}</pre>`);
+                    const btnMore = new ButtonShowMore_1.ButtonShowMore(p, 'Show more details', jQuery('<pre/>').text(parsend.details));
                     btnMore.show();
                 }
             }, (_, modal) => {

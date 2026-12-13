@@ -4,7 +4,7 @@ import { Widget, WidgetOptions } from '../../Widget.js';
  */
 export type ContextMenuItem = {
     /**
-     * Item label.
+     * Item label (text, not HTML).
      * @member {string}
      */
     label?: string;

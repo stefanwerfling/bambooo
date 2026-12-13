@@ -16,7 +16,7 @@ export interface DateRanges {
  */
 export type DateRangeButtonOptions = WidgetOptions & {
     /**
-     * Placeholder label shown when no range is picked. Default:
+     * Placeholder label shown when no range is picked (text, not HTML). Default:
      * 'Date Range picker'.
      * @member {string}
      */

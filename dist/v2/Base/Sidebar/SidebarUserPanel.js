@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SidebarUserPanel = void 0;
 const Widget_1 = require("../Widget");
-const UtilHtml_js_1 = require("../../../Core/Utils/UtilHtml.js");
 /**
  * SidebarUserPanel
  */
@@ -70,9 +69,11 @@ class SidebarUserPanel extends Widget_1.Widget {
     render() {
         this._element.empty();
         if (this._image !== '') {
-            this._element.append(`<div class="image"><img src="${UtilHtml_js_1.UtilHtml.escape(this._image)}" class="rounded-circle shadow-sm" alt="User Image"></div>`);
+            jQuery('<div class="image"/>')
+                .append(jQuery('<img class="rounded-circle shadow-sm" alt="User Image"/>').attr('src', this._image))
+                .appendTo(this._element);
         }
-        this._element.append(`<div class="info"><a href="#" class="d-block">${UtilHtml_js_1.UtilHtml.escape(this._username)}</a></div>`);
+        jQuery('<div class="info"/>').append(jQuery('<a href="#" class="d-block"/>').text(this._username)).appendTo(this._element);
     }
     /**
      * setOnClickFn

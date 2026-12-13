@@ -1,5 +1,4 @@
 import {Widget, WidgetOptions} from '../../Widget.js';
-import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Change callback for a {@link RangeFilter}.
@@ -112,13 +111,13 @@ export class RangeFilter extends Widget {
         super(options);
 
         if (options.label !== undefined) {
-            jQuery(`<span class="text-muted small me-1">${UtilHtml.escape(options.label)}</span>`).appendTo(this._element);
+            jQuery('<span class="text-muted small me-1"/>').text(options.label).appendTo(this._element);
         }
 
         const attrs = this._boundAttrs(options);
 
-        this._min = jQuery<HTMLInputElement>(`<input type="number" class="form-control form-control-sm" style="width:80px;" placeholder="${UtilHtml.escape(options.placeholderMin ?? 'min')}"${attrs}/>`).appendTo(this._element);
-        this._max = jQuery<HTMLInputElement>(`<input type="number" class="form-control form-control-sm" style="width:80px;" placeholder="${UtilHtml.escape(options.placeholderMax ?? 'max')}"${attrs}/>`).appendTo(this._element);
+        this._min = jQuery<HTMLInputElement>(`<input type="number" class="form-control form-control-sm" style="width:80px;" ${attrs}/>`).attr('placeholder', options.placeholderMin ?? 'min').appendTo(this._element);
+        this._max = jQuery<HTMLInputElement>(`<input type="number" class="form-control form-control-sm" style="width:80px;" ${attrs}/>`).attr('placeholder', options.placeholderMax ?? 'max').appendTo(this._element);
 
         if (options.valueMin !== undefined) {
             this._min.val(options.valueMin);

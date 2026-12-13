@@ -219,7 +219,7 @@ class ImageSelectEntry extends Widget_js_1.Widget {
             jQuery('<i class="fa fa-exclamation-triangle text-danger"></i>')
                 .css({ 'font-size': '48px', 'margin-bottom': '6px' })
                 .appendTo(errWrapper);
-            jQuery(`<small>${this._parent.getLabels().loadError}</small>`)
+            jQuery('<small/>').text(this._parent.getLabels().loadError)
                 .css({ 'color': '#a00', 'font-size': '12px', 'text-align': 'center', 'word-wrap': 'break-word' })
                 .appendTo(errWrapper);
         });

@@ -1,5 +1,4 @@
 import {TypedValueInput, TypedValueInputOptions} from './TypedValueInput.js';
-import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
  * Called by a {@link PickerInput} to hand the chosen value back.
@@ -91,9 +90,13 @@ export class PickerInput<T> extends TypedValueInput<T> {
         super(options);
 
         const icon = options.buttonIcon ?? 'fa-ellipsis-h';
-        const title = options.buttonTitle !== undefined ? ` title="${UtilHtml.escape(options.buttonTitle)}"` : '';
+        this._button = jQuery<HTMLButtonElement>('<button class="btn btn-default" type="button" tabindex="-1"/>')
+        .append(jQuery('<i class="fa"/>').addClass(icon))
+        .appendTo(this._element);
 
-        this._button = jQuery<HTMLButtonElement>(`<button class="btn btn-default" type="button" tabindex="-1"${title}><i class="fa ${icon}"></i></button>`).appendTo(this._element);
+        if (options.buttonTitle !== undefined) {
+            this._button.attr('title', options.buttonTitle);
+        }
 
         this._button.on('click', (): void => {
             if (this._readOnly || this._onRequest === null) {

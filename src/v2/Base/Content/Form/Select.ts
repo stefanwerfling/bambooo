@@ -1,9 +1,8 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
-import {UtilHtml} from '../../../../Core/Utils/UtilHtml.js';
 
 /**
- * SelectOption
+ * SelectOption (key and value are set as text, not parsed as HTML)
  */
 export type SelectOption = {
     key: string;
@@ -94,13 +93,13 @@ export class Select extends Widget implements IReadOnly {
      * @param {SelectOption} option
      */
     public addValue(option: SelectOption): void {
-        let style = '';
+        const element = jQuery<HTMLOptionElement>('<option/>').attr('value', option.key).text(option.value);
 
         if (option.style) {
-            style = `style="${UtilHtml.escape(option.style)}"`;
+            element.attr('style', option.style);
         }
 
-        jQuery(`<option ${style} value="${UtilHtml.escape(option.key)}">${UtilHtml.escape(option.value)}</option>`).appendTo(this._element);
+        element.appendTo(this._element);
     }
 
     /**

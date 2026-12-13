@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.DateRangeButton = void 0;
 const moment_1 = __importDefault(require("moment"));
 const Widget_js_1 = require("../../Widget.js");
-const UtilHtml_js_1 = require("../../../../Core/Utils/UtilHtml.js");
 /**
  * DateRangeButton — a button that opens a daterangepicker with presets and
  * reports the chosen range.
@@ -75,7 +74,7 @@ class DateRangeButton extends Widget_js_1.Widget {
         this._separator = options.separator ?? ' – ';
         const icon = options.icon ?? 'far fa-calendar-alt';
         const caret = options.caret !== false ? ' <i class="fas fa-caret-down"></i>' : '';
-        this._element.append(`<i class="${UtilHtml_js_1.UtilHtml.escape(icon)}"></i> <span class="label">${UtilHtml_js_1.UtilHtml.escape(this._placeholder)}</span>${caret}`);
+        this._element.append(jQuery('<i/>').addClass(icon), ' ', jQuery('<span class="label"/>').text(this._placeholder), caret);
         this._label = this._element.find('span.label');
         if (options.onChange !== undefined) {
             this._onChange = options.onChange;
