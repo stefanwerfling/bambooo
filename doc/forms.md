@@ -1,4 +1,4 @@
-# Forms (v2): validation, FormRenderer, FormDialog, FileInput, EmptyState, Toast
+# Forms (v2): validation, FormRenderer, FormDialog, FormDesigner, VtsSchemaForm, FileInput, EmptyState, Toast
 
 > Recorded in the repository while Synaipse is not connected — to be transferred to Synaipse (project `bambooo`)
 > later.
@@ -74,6 +74,56 @@ const values = await new FormDialog({
 Save runs `FormRenderer.validate()` first, then `validate` (a thrown error is shown as a form error). The dialog is
 removed from the DOM when it closes (`destroyOnClose: false` keeps it). `getForm()` returns the renderer.
 
+## `FormDesigner`
+
+Editor of a field spec (the input of `FormRenderer`): field list (select, move up / down, remove), "Add field" with a
+type, the properties of the selected field and a live preview (a `FormRenderer`).
+
+```ts
+const designer = new FormDesigner({
+    fields: spec,                         // copied
+    types: ['text', 'textarea', 'select'], // offered types, default all
+    preview: true,                        // default
+    change: (fields) => save(fields)      // after every change, a copy
+});
+designer.getFields();                     // copy
+designer.validate();                      // {index, key, message}[]
+```
+
+- Properties by type: help, placeholder, required, read-only, default (switch / number / select / text), min / max
+  (length, value or count), pattern, options (value + label rows), accept / max size (file), condition `visibleIf`
+  (an earlier field and a value: JSON like `true`, `3`, `"x"`, else the text).
+- Changing the type drops the properties the new type has not (and the default); unknown properties of a field stay.
+- `FormDesigner.check(fields)` (static) reports: invalid or duplicate keys (letters, digits, `_`, `-`, dotted paths),
+  empty labels, selects without options, empty / duplicate option values, min > max, invalid patterns, conditions
+  on a missing or later field. The problems are shown above the editor and marked in the list.
+- `addField(type)`, `removeField(i)`, `moveField(i, ±1)`, `setProp(i, prop, value)` (`undefined` / `''` removes it),
+  `select(i)`, `getSelected()`, `getPreview()`, `setChangeFn()`, `setReadOnly()`.
+
+## `VtsSchemaForm`
+
+Form generated from a vts schema description (`Schema.describe()` JSON) of an object, e.g. the config schema of a
+workflow entry:
+
+```ts
+const form = new VtsSchemaForm({schema: description, value: config, readOnly: false});
+form.getValue();   // the object; throws an Error naming the field path on invalid input
+form.setRaw(true); // "Edit as JSON" (also offered as a switch, rawSwitch: false hides it)
+```
+
+| Description | Field |
+|---|---|
+| `string`, `number` | Input (empty: unset when optional, `''` for a required string) |
+| `boolean` | Switch; optional → select with "not set" |
+| `enum`, `equal` | Select (numeric enum values stay numbers) |
+| `object` with items | nested fields (line on the left) |
+| `or` of `null` and string / number | input, empty = `null` |
+| everything else (array, `object2`, unions, unknown) | JSON textarea |
+
+Keys of the value the schema does not know are kept. Without an object schema the whole value is edited as JSON.
+The parts are exported too (`SchemaFieldFactory`, `SchemaField*`, `SchemaJson`, type `SchemaDescription`) for own
+layouts. Texts: option `texts` (`noSchema`, `noFields`, `raw`, `notObject`).
+
 ## `EmptyState`
 
 `new EmptyState({icon: 'fas fa-inbox', title, text, actionTitle, action})` — centered placeholder for empty lists;
@@ -86,4 +136,4 @@ Static toast service on sweetalert2 (same defaults as `BasePage._toast`), usable
 
 ## Preview
 
-`npm run preview:build`, then open `test-preview/index.html`: section "FormRenderer" / "EmptyState" at the top.
+`npm run preview:build`, then open `test-preview/index.html`: sections "FormRenderer" / "EmptyState" and "FormDesigner" / "VtsSchemaForm" at the top.

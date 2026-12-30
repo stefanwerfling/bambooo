@@ -41,6 +41,8 @@ import {DropzoneUpload} from './Base/Content/Upload/DropzoneUpload';
 import {FormRenderer, FormFieldSpec, FormFieldSpecType} from './Base/Content/Form/FormRenderer';
 import {FormDialog} from './Base/Content/Dialog/FormDialog';
 import {EmptyState} from './Base/Content/Empty/EmptyState';
+import {FormDesigner} from './Base/Content/Form/FormDesigner';
+import {VtsSchemaForm} from './Base/Content/Form/VtsSchemaForm';
 import {Toast} from './Base/Content/Toast/Toast';
 import {ImageSelect} from './Base/Content/Image/ImageSelect';
 import {ImageDialog} from './Base/Content/Image/ImageDialog';
@@ -118,6 +120,53 @@ new EmptyState({
         Toast.info('Neu geladen');
     }
 }).appendTo(emptyCard.getBodyElement());
+
+// Demo: v2 FormDesigner / VtsSchemaForm ------------------------------------------------------------------------------
+
+const designerRow = jQuery('<div id="demo-form-designer" class="row" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const designerCard = new Card({title: 'FormDesigner'});
+jQuery('<div class="col-12"></div>').appendTo(designerRow).append(designerCard.getElement());
+
+const designerOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-3" id="demo-form-designer-out" style="max-height: 200px"></pre>');
+const designer = new FormDesigner({
+    fields: taskFields.slice(2, 5),
+    change: (fields: FormFieldSpec[]): void => {
+        designerOut.text(JSON.stringify(fields, null, 2));
+    }
+});
+designer.appendTo(designerCard.getBodyElement());
+designerOut.text(JSON.stringify(designer.getFields(), null, 2)).appendTo(designerCard.getBodyElement());
+
+const schemaCard = new Card({title: 'VtsSchemaForm'});
+jQuery('<div class="col-md-7"></div>').appendTo(designerRow).append(schemaCard.getElement());
+
+const schemaForm = new VtsSchemaForm({
+    schema: {
+        type: 'object',
+        items: {
+            url: {type: 'string', description: 'Ziel-URL'},
+            method: {type: 'enum', values: {GET: {}, POST: {}}},
+            timeout: {type: 'number', optional: true, description: 'ms'},
+            verbose: {type: 'boolean'},
+            auth: {type: 'object', optional: true, items: {user: {type: 'string'}, token: {type: 'string', optional: true}}},
+            headers: {type: 'object2', optional: true, key: {type: 'string'}, value: {type: 'string'}}
+        }
+    },
+    value: {url: 'https://example.org', method: 'POST', verbose: true, headers: {accept: 'json'}}
+});
+schemaForm.appendTo(schemaCard.getBodyElement());
+
+const schemaOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2"></pre>');
+const schemaRead = new ButtonDefault({title: 'Wert lesen', btnClass: ButtonClass.primary, shape: ''});
+schemaRead.appendTo(schemaCard.getBodyElement());
+schemaRead.setOnClickFn((): void => {
+    try {
+        schemaOut.text(JSON.stringify(schemaForm.getValue(), null, 2));
+    } catch (e) {
+        schemaOut.text(String(e));
+    }
+});
+schemaOut.appendTo(schemaCard.getBodyElement());
 
 
 new Wrapper({

@@ -42,6 +42,8 @@ const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
 const FormRenderer_1 = require("./Base/Content/Form/FormRenderer");
 const FormDialog_1 = require("./Base/Content/Dialog/FormDialog");
 const EmptyState_1 = require("./Base/Content/Empty/EmptyState");
+const FormDesigner_1 = require("./Base/Content/Form/FormDesigner");
+const VtsSchemaForm_1 = require("./Base/Content/Form/VtsSchemaForm");
 const Toast_1 = require("./Base/Content/Toast/Toast");
 const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
 const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
@@ -107,6 +109,48 @@ new EmptyState_1.EmptyState({
         Toast_1.Toast.info('Neu geladen');
     }
 }).appendTo(emptyCard.getBodyElement());
+// Demo: v2 FormDesigner / VtsSchemaForm ------------------------------------------------------------------------------
+const designerRow = jQuery('<div id="demo-form-designer" class="row" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const designerCard = new Card_1.Card({ title: 'FormDesigner' });
+jQuery('<div class="col-12"></div>').appendTo(designerRow).append(designerCard.getElement());
+const designerOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-3" id="demo-form-designer-out" style="max-height: 200px"></pre>');
+const designer = new FormDesigner_1.FormDesigner({
+    fields: taskFields.slice(2, 5),
+    change: (fields) => {
+        designerOut.text(JSON.stringify(fields, null, 2));
+    }
+});
+designer.appendTo(designerCard.getBodyElement());
+designerOut.text(JSON.stringify(designer.getFields(), null, 2)).appendTo(designerCard.getBodyElement());
+const schemaCard = new Card_1.Card({ title: 'VtsSchemaForm' });
+jQuery('<div class="col-md-7"></div>').appendTo(designerRow).append(schemaCard.getElement());
+const schemaForm = new VtsSchemaForm_1.VtsSchemaForm({
+    schema: {
+        type: 'object',
+        items: {
+            url: { type: 'string', description: 'Ziel-URL' },
+            method: { type: 'enum', values: { GET: {}, POST: {} } },
+            timeout: { type: 'number', optional: true, description: 'ms' },
+            verbose: { type: 'boolean' },
+            auth: { type: 'object', optional: true, items: { user: { type: 'string' }, token: { type: 'string', optional: true } } },
+            headers: { type: 'object2', optional: true, key: { type: 'string' }, value: { type: 'string' } }
+        }
+    },
+    value: { url: 'https://example.org', method: 'POST', verbose: true, headers: { accept: 'json' } }
+});
+schemaForm.appendTo(schemaCard.getBodyElement());
+const schemaOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2"></pre>');
+const schemaRead = new ButtonDefault_1.ButtonDefault({ title: 'Wert lesen', btnClass: ButtonClass_1.ButtonClass.primary, shape: '' });
+schemaRead.appendTo(schemaCard.getBodyElement());
+schemaRead.setOnClickFn(() => {
+    try {
+        schemaOut.text(JSON.stringify(schemaForm.getValue(), null, 2));
+    }
+    catch (e) {
+        schemaOut.text(String(e));
+    }
+});
+schemaOut.appendTo(schemaCard.getBodyElement());
 new Wrapper_1.Wrapper({
     preloader: new Preloader_1.Preloader({
         image: 'images/icons/icon-100x100.png'
