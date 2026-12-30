@@ -181,6 +181,28 @@ class Input extends Widget_1.Widget {
         if (options.readOnly !== undefined) {
             this.setReadOnly(options.readOnly);
         }
+        if (options.change !== undefined) {
+            this.setChangeFn(options.change);
+        }
+    }
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {InputChangeFn|null} onChangeFn
+     */
+    setChangeFn(onChangeFn) {
+        this._input.off('input.bambooo change.bambooo');
+        if (onChangeFn !== null) {
+            this._input.on('input.bambooo change.bambooo', () => {
+                onChangeFn(this.getValue());
+            });
+        }
+    }
+    /**
+     * Return the native input element
+     * @returns {JQuery<HTMLInputElement>}
+     */
+    getInputElement() {
+        return this._input;
     }
     /**
      * setPlaceholder

@@ -39,6 +39,10 @@ const ImageRegionSelectDialog_1 = require("./Base/Content/Image/ImageRegionSelec
 const PlaceholderInput_1 = require("./Base/Content/Placeholder/PlaceholderInput");
 const PlaceholderTextarea_1 = require("./Base/Content/Placeholder/PlaceholderTextarea");
 const DropzoneUpload_1 = require("./Base/Content/Upload/DropzoneUpload");
+const FormRenderer_1 = require("./Base/Content/Form/FormRenderer");
+const FormDialog_1 = require("./Base/Content/Dialog/FormDialog");
+const EmptyState_1 = require("./Base/Content/Empty/EmptyState");
+const Toast_1 = require("./Base/Content/Toast/Toast");
 const ImageSelect_1 = require("./Base/Content/Image/ImageSelect");
 const ImageDialog_1 = require("./Base/Content/Image/ImageDialog");
 const PDFDialog_1 = require("./Base/Content/PDF/PDFDialog");
@@ -52,6 +56,57 @@ const Navbar_1 = require("./Base/Navbar/Navbar");
 const Preloader_1 = require("./Base/Preloader");
 const SidebarLogo_1 = require("./Base/Sidebar/SidebarLogo");
 const Wrapper_1 = require("./Base/Wrapper");
+// Demo: v2 FormRenderer / FormDialog / EmptyState / Toast -----------------------------------------------------------
+const taskRow = jQuery('<div id="demo-form-renderer" class="row" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const taskFields = [
+    { key: 'note', type: FormRenderer_1.FormFieldSpecType.info, label: 'Bestellung A-7', default: 'Muster GmbH, 120 EUR' },
+    { key: 'total', type: FormRenderer_1.FormFieldSpecType.number, label: 'Summe', readOnly: true, default: 120 },
+    { key: 'comment', type: FormRenderer_1.FormFieldSpecType.textarea, label: 'Kommentar', required: true, max: 200, help: 'Max. 200 Zeichen' },
+    { key: 'urgent', type: FormRenderer_1.FormFieldSpecType.boolean, label: 'Dringend' },
+    { key: 'reason', type: FormRenderer_1.FormFieldSpecType.select, label: 'Grund', required: true, visibleIf: { key: 'urgent', equals: true },
+        options: [{ value: 'customer', label: 'Kunde' }, { value: 'stock', label: 'Lager' }] },
+    { key: 'due', type: FormRenderer_1.FormFieldSpecType.date, label: 'Fällig am' },
+    { key: 'files', type: FormRenderer_1.FormFieldSpecType.file, label: 'Anhang', accept: '.pdf,image/*', max: 2 }
+];
+const taskCard = new Card_1.Card({ title: 'FormRenderer' });
+jQuery('<div class="col-md-7"></div>').appendTo(taskRow).append(taskCard.getElement());
+const taskForm = new FormRenderer_1.FormRenderer({ fields: taskFields });
+taskForm.appendTo(taskCard.getBodyElement());
+const taskOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2" id="demo-form-values"></pre>');
+const taskCheck = new ButtonDefault_1.ButtonDefault({ title: 'Prüfen', btnClass: ButtonClass_1.ButtonClass.primary, shape: '' });
+taskCheck.appendTo(taskCard.getBodyElement());
+taskCheck.setOnClickFn(() => {
+    const errors = taskForm.validate();
+    taskOut.text(JSON.stringify(errors.length > 0 ? errors : taskForm.getValues(), null, 2));
+    if (errors.length === 0) {
+        Toast_1.Toast.success('Formular gültig');
+    }
+});
+const taskDialogBtn = new ButtonDefault_1.ButtonDefault({ title: 'Als Dialog', btnClass: ButtonClass_1.ButtonClass.default, shape: '' });
+taskDialogBtn.appendTo(taskCard.getBodyElement());
+taskDialogBtn.getElement().addClass('ms-2');
+taskDialogBtn.setOnClickFn(async () => {
+    const values = await new FormDialog_1.FormDialog({
+        title: 'Freigabe',
+        intro: 'Bitte die Bestellung prüfen.',
+        fields: taskFields,
+        saveTitle: 'Freigeben',
+        validate: (v) => v.comment === 'nein' ? [{ key: 'comment', message: 'Vom Server abgelehnt' }] : []
+    }).open();
+    taskOut.text(JSON.stringify(values, null, 2));
+});
+taskOut.appendTo(taskCard.getBodyElement());
+const emptyCard = new Card_1.Card({ title: 'EmptyState' });
+jQuery('<div class="col-md-5"></div>').appendTo(taskRow).append(emptyCard.getElement());
+new EmptyState_1.EmptyState({
+    icon: 'fas fa-inbox',
+    title: 'Keine Aufgaben',
+    text: 'Alles erledigt. Neue Aufgaben erscheinen hier.',
+    actionTitle: 'Neu laden',
+    action: () => {
+        Toast_1.Toast.info('Neu geladen');
+    }
+}).appendTo(emptyCard.getBodyElement());
 new Wrapper_1.Wrapper({
     preloader: new Preloader_1.Preloader({
         image: 'images/icons/icon-100x100.png'

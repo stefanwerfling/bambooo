@@ -2,6 +2,11 @@ import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
 
 /**
+ * Textarea change callback (on every edit)
+ */
+export type TextareaChangeFn = (value: string) => void;
+
+/**
  * Textarea options
  */
 export type TextareaOptions = WidgetOptions & {
@@ -9,6 +14,7 @@ export type TextareaOptions = WidgetOptions & {
     rows?: number;
     value?: string;
     readOnly?: boolean;
+    change?: TextareaChangeFn;
 };
 
 /**
@@ -53,6 +59,24 @@ export class Textarea extends Widget implements IReadOnly {
 
         if (options.readOnly !== undefined) {
             this.setReadOnly(options.readOnly);
+        }
+
+        if (options.change !== undefined) {
+            this.setChangeFn(options.change);
+        }
+    }
+
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {TextareaChangeFn|null} onChangeFn
+     */
+    public setChangeFn(onChangeFn: TextareaChangeFn|null): void {
+        this._element.off('input.bambooo change.bambooo');
+
+        if (onChangeFn !== null) {
+            this._element.on('input.bambooo change.bambooo', (): void => {
+                onChangeFn(this.getValue());
+            });
         }
     }
 

@@ -1,6 +1,10 @@
 import { IReadOnly } from '../../../../Core/Interface/IReadOnly.js';
 import { Widget, WidgetOptions } from '../../Widget';
 /**
+ * Textarea change callback (on every edit)
+ */
+export type TextareaChangeFn = (value: string) => void;
+/**
  * Textarea options
  */
 export type TextareaOptions = WidgetOptions & {
@@ -8,6 +12,7 @@ export type TextareaOptions = WidgetOptions & {
     rows?: number;
     value?: string;
     readOnly?: boolean;
+    change?: TextareaChangeFn;
 };
 /**
  * Textarea form element.
@@ -18,6 +23,11 @@ export declare class Textarea extends Widget implements IReadOnly {
      * @param {TextareaOptions} opt
      */
     constructor(opt?: TextareaOptions);
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {TextareaChangeFn|null} onChangeFn
+     */
+    setChangeFn(onChangeFn: TextareaChangeFn | null): void;
     /**
      * Set the placeholder.
      * @param {string} placeholder

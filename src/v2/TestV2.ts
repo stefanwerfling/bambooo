@@ -38,6 +38,10 @@ import {PlaceholderInput} from './Base/Content/Placeholder/PlaceholderInput';
 import {PlaceholderTextarea} from './Base/Content/Placeholder/PlaceholderTextarea';
 import {PlaceholderGroup} from './Base/Content/Placeholder/PlaceholderPickerDialog';
 import {DropzoneUpload} from './Base/Content/Upload/DropzoneUpload';
+import {FormRenderer, FormFieldSpec, FormFieldSpecType} from './Base/Content/Form/FormRenderer';
+import {FormDialog} from './Base/Content/Dialog/FormDialog';
+import {EmptyState} from './Base/Content/Empty/EmptyState';
+import {Toast} from './Base/Content/Toast/Toast';
 import {ImageSelect} from './Base/Content/Image/ImageSelect';
 import {ImageDialog} from './Base/Content/Image/ImageDialog';
 import {PDFDialog} from './Base/Content/PDF/PDFDialog';
@@ -51,6 +55,70 @@ import {Navbar} from './Base/Navbar/Navbar';
 import {Preloader} from './Base/Preloader';
 import {SidebarLogo} from './Base/Sidebar/SidebarLogo';
 import {Wrapper} from './Base/Wrapper';
+
+// Demo: v2 FormRenderer / FormDialog / EmptyState / Toast -----------------------------------------------------------
+
+const taskRow = jQuery('<div id="demo-form-renderer" class="row" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const taskFields: FormFieldSpec[] = [
+    {key: 'note', type: FormFieldSpecType.info, label: 'Bestellung A-7', default: 'Muster GmbH, 120 EUR'},
+    {key: 'total', type: FormFieldSpecType.number, label: 'Summe', readOnly: true, default: 120},
+    {key: 'comment', type: FormFieldSpecType.textarea, label: 'Kommentar', required: true, max: 200, help: 'Max. 200 Zeichen'},
+    {key: 'urgent', type: FormFieldSpecType.boolean, label: 'Dringend'},
+    {key: 'reason', type: FormFieldSpecType.select, label: 'Grund', required: true, visibleIf: {key: 'urgent', equals: true},
+        options: [{value: 'customer', label: 'Kunde'}, {value: 'stock', label: 'Lager'}]},
+    {key: 'due', type: FormFieldSpecType.date, label: 'Fällig am'},
+    {key: 'files', type: FormFieldSpecType.file, label: 'Anhang', accept: '.pdf,image/*', max: 2}
+];
+
+const taskCard = new Card({title: 'FormRenderer'});
+jQuery('<div class="col-md-7"></div>').appendTo(taskRow).append(taskCard.getElement());
+
+const taskForm = new FormRenderer({fields: taskFields});
+taskForm.appendTo(taskCard.getBodyElement());
+
+const taskOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2" id="demo-form-values"></pre>');
+
+const taskCheck = new ButtonDefault({title: 'Prüfen', btnClass: ButtonClass.primary, shape: ''});
+taskCheck.appendTo(taskCard.getBodyElement());
+taskCheck.setOnClickFn((): void => {
+    const errors = taskForm.validate();
+
+    taskOut.text(JSON.stringify(errors.length > 0 ? errors : taskForm.getValues(), null, 2));
+
+    if (errors.length === 0) {
+        Toast.success('Formular gültig');
+    }
+});
+
+const taskDialogBtn = new ButtonDefault({title: 'Als Dialog', btnClass: ButtonClass.default, shape: ''});
+taskDialogBtn.appendTo(taskCard.getBodyElement());
+taskDialogBtn.getElement().addClass('ms-2');
+taskDialogBtn.setOnClickFn(async(): Promise<void> => {
+    const values = await new FormDialog({
+        title: 'Freigabe',
+        intro: 'Bitte die Bestellung prüfen.',
+        fields: taskFields,
+        saveTitle: 'Freigeben',
+        validate: (v: Record<string, unknown>) => v.comment === 'nein' ? [{key: 'comment', message: 'Vom Server abgelehnt'}] : []
+    }).open();
+
+    taskOut.text(JSON.stringify(values, null, 2));
+});
+
+taskOut.appendTo(taskCard.getBodyElement());
+
+const emptyCard = new Card({title: 'EmptyState'});
+jQuery('<div class="col-md-5"></div>').appendTo(taskRow).append(emptyCard.getElement());
+new EmptyState({
+    icon: 'fas fa-inbox',
+    title: 'Keine Aufgaben',
+    text: 'Alles erledigt. Neue Aufgaben erscheinen hier.',
+    actionTitle: 'Neu laden',
+    action: (): void => {
+        Toast.info('Neu geladen');
+    }
+}).appendTo(emptyCard.getBodyElement());
+
 
 new Wrapper({
     preloader: new Preloader({
@@ -660,3 +728,4 @@ scanBtn.setOnClickFn((): void => {
 
     dialog.show();
 });
+

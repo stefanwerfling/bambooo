@@ -36,6 +36,11 @@ export type InputTypeOptions = {
 };
 
 /**
+ * Input change callback (on every edit)
+ */
+export type InputChangeFn = (value: string) => void;
+
+/**
  * Input options
  */
 export type InputOptions = WidgetOptions & {
@@ -44,6 +49,7 @@ export type InputOptions = WidgetOptions & {
     value?: string;
     typeOptions?: InputTypeOptions;
     readOnly?: boolean;
+    change?: InputChangeFn;
 };
 
 /**
@@ -242,6 +248,32 @@ export class Input extends Widget implements IReadOnly {
         if (options.readOnly !== undefined) {
             this.setReadOnly(options.readOnly);
         }
+
+        if (options.change !== undefined) {
+            this.setChangeFn(options.change);
+        }
+    }
+
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {InputChangeFn|null} onChangeFn
+     */
+    public setChangeFn(onChangeFn: InputChangeFn|null): void {
+        this._input.off('input.bambooo change.bambooo');
+
+        if (onChangeFn !== null) {
+            this._input.on('input.bambooo change.bambooo', (): void => {
+                onChangeFn(this.getValue());
+            });
+        }
+    }
+
+    /**
+     * Return the native input element
+     * @returns {JQuery<HTMLInputElement>}
+     */
+    public getInputElement(): JQuery<HTMLInputElement> {
+        return this._input;
     }
 
     /**

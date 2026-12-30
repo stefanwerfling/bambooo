@@ -30,6 +30,10 @@ export type InputTypeOptions = {
     lang?: string;
 };
 /**
+ * Input change callback (on every edit)
+ */
+export type InputChangeFn = (value: string) => void;
+/**
  * Input options
  */
 export type InputOptions = WidgetOptions & {
@@ -38,6 +42,7 @@ export type InputOptions = WidgetOptions & {
     value?: string;
     typeOptions?: InputTypeOptions;
     readOnly?: boolean;
+    change?: InputChangeFn;
 };
 /**
  * Input object
@@ -66,6 +71,16 @@ export declare class Input extends Widget implements IReadOnly {
      * @param {InputOptions} opt
      */
     constructor(opt?: InputOptions);
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {InputChangeFn|null} onChangeFn
+     */
+    setChangeFn(onChangeFn: InputChangeFn | null): void;
+    /**
+     * Return the native input element
+     * @returns {JQuery<HTMLInputElement>}
+     */
+    getInputElement(): JQuery<HTMLInputElement>;
     /**
      * setPlaceholder
      * @param {string} placeholder

@@ -34,6 +34,21 @@ class Textarea extends Widget_1.Widget {
         if (options.readOnly !== undefined) {
             this.setReadOnly(options.readOnly);
         }
+        if (options.change !== undefined) {
+            this.setChangeFn(options.change);
+        }
+    }
+    /**
+     * Set the change callback, called on every edit (input and change events)
+     * @param {TextareaChangeFn|null} onChangeFn
+     */
+    setChangeFn(onChangeFn) {
+        this._element.off('input.bambooo change.bambooo');
+        if (onChangeFn !== null) {
+            this._element.on('input.bambooo change.bambooo', () => {
+                onChangeFn(this.getValue());
+            });
+        }
     }
     /**
      * Set the placeholder.
