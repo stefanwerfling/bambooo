@@ -16,7 +16,17 @@ export type PathPickerOptions = WidgetOptions & {
     items?: PathItem[];
     placeholder?: string;
     readOnly?: boolean;
+
+    /**
+     * new paths are fine (a target that gets created): an unknown value is shown as new, not as a warning
+     */
+    allowNew?: boolean;
     texts?: PathTexts & {
+
+        /**
+         * info under an unknown value with allowNew, default 'New value'
+         */
+        newValue?: string;
 
         /**
          * info under an unknown value, default 'Not known here - check the path.'
@@ -65,6 +75,13 @@ export class PathPicker extends Widget {
     protected _texts: PathPickerOptions['texts'];
 
     /**
+     * new paths are fine
+     * @protected
+     * @member {boolean}
+     */
+    protected _allowNew: boolean;
+
+    /**
      * change callback
      * @protected
      * @member {PathPickerChangeFn|null}
@@ -93,6 +110,7 @@ export class PathPicker extends Widget {
         super(options);
 
         this._texts = options.texts;
+        this._allowNew = options.allowNew === true;
 
         const host = jQuery('<div class="bambooo-path-host input-group"/>').appendTo(this._element);
 
@@ -211,6 +229,12 @@ export class PathPicker extends Widget {
         }
 
         const item = this._menu.find(value);
+
+        if (item === undefined && this._allowNew) {
+            this._info.addClass('text-body-secondary').removeClass('text-warning-emphasis')
+            .append(jQuery('<i class="fa-solid fa-plus me-1" aria-hidden="true"/>'), document.createTextNode(this._texts?.newValue ?? Lang.t('New value')));
+            return;
+        }
 
         if (item === undefined) {
             this._info.addClass('text-warning-emphasis').removeClass('text-body-secondary')

@@ -34,6 +34,12 @@ class PathPicker extends Widget_1.Widget {
      */
     _texts;
     /**
+     * new paths are fine
+     * @protected
+     * @member {boolean}
+     */
+    _allowNew;
+    /**
      * change callback
      * @protected
      * @member {PathPickerChangeFn|null}
@@ -55,6 +61,7 @@ class PathPicker extends Widget_1.Widget {
         options.class = ['bambooo-path-picker'].concat(options.class);
         super(options);
         this._texts = options.texts;
+        this._allowNew = options.allowNew === true;
         const host = jQuery('<div class="bambooo-path-host input-group"/>').appendTo(this._element);
         this._input = jQuery('<input type="text" class="form-control font-monospace" autocomplete="off" spellcheck="false"/>')
             .val(options.value ?? '')
@@ -152,6 +159,11 @@ class PathPicker extends Widget_1.Widget {
             return;
         }
         const item = this._menu.find(value);
+        if (item === undefined && this._allowNew) {
+            this._info.addClass('text-body-secondary').removeClass('text-warning-emphasis')
+                .append(jQuery('<i class="fa-solid fa-plus me-1" aria-hidden="true"/>'), document.createTextNode(this._texts?.newValue ?? Lang_1.Lang.t('New value')));
+            return;
+        }
         if (item === undefined) {
             this._info.addClass('text-warning-emphasis').removeClass('text-body-secondary')
                 .append(jQuery('<i class="fa-solid fa-triangle-exclamation me-1" aria-hidden="true"/>'), document.createTextNode(this._texts?.unknown ?? Lang_1.Lang.t('Not known here - check the path.')));

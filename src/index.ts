@@ -254,6 +254,9 @@ export {FileInputChangeFn as FileInputChangeFn2, FileInputOptions as FileInputOp
 export {FormFieldSpecType as FormFieldSpecType2, FormFieldSpecOption as FormFieldSpecOption2, FormFieldSpecCondition as FormFieldSpecCondition2, FormFieldSpec as FormFieldSpec2, FormFieldError as FormFieldError2, FormRendererChangeFn as FormRendererChangeFn2, FormRendererOptions as FormRendererOptions2, FormRenderer as FormRenderer2} from './v2/Base/Content/Form/FormRenderer.js';
 export {FormDesignerProblem as FormDesignerProblem2, FormDesignerChangeFn as FormDesignerChangeFn2, FormDesignerOptions as FormDesignerOptions2, FormDesigner as FormDesigner2} from './v2/Base/Content/Form/FormDesigner.js';
 export {VtsSchemaFormOptions as VtsSchemaFormOptions2, VtsSchemaForm as VtsSchemaForm2} from './v2/Base/Content/Form/VtsSchemaForm.js';
+export {DurationUnit as DurationUnit2, DurationInputOptions as DurationInputOptions2, DurationInput as DurationInput2} from './v2/Base/Content/Form/DurationInput.js';
+export {LiteralType as LiteralType2, LiteralInputOptions as LiteralInputOptions2, LiteralInput as LiteralInput2} from './v2/Base/Content/Form/LiteralInput.js';
+export {KeyValueControl as KeyValueControl2, KeyValueControlFn as KeyValueControlFn2, KeyValueInputOptions as KeyValueInputOptions2, KeyValueInput as KeyValueInput2} from './v2/Base/Content/Form/KeyValueInput.js';
 export {PathItem as PathItem2, PathTexts as PathTexts2} from './v2/Base/Content/Form/Path/PathItem.js';
 export {PathMenuPickFn as PathMenuPickFn2, PathMenuOptions as PathMenuOptions2, PathMenu as PathMenu2} from './v2/Base/Content/Form/Path/PathMenu.js';
 export {PathPickerChangeFn as PathPickerChangeFn2, PathPickerOptions as PathPickerOptions2, PathPicker as PathPicker2} from './v2/Base/Content/Form/Path/PathPicker.js';

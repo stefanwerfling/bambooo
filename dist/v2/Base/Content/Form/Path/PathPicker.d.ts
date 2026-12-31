@@ -13,7 +13,15 @@ export type PathPickerOptions = WidgetOptions & {
     items?: PathItem[];
     placeholder?: string;
     readOnly?: boolean;
+    /**
+     * new paths are fine (a target that gets created): an unknown value is shown as new, not as a warning
+     */
+    allowNew?: boolean;
     texts?: PathTexts & {
+        /**
+         * info under an unknown value with allowNew, default 'New value'
+         */
+        newValue?: string;
         /**
          * info under an unknown value, default 'Not known here - check the path.'
          */
@@ -53,6 +61,12 @@ export declare class PathPicker extends Widget {
      * @member {PathPickerOptions['texts']}
      */
     protected _texts: PathPickerOptions['texts'];
+    /**
+     * new paths are fine
+     * @protected
+     * @member {boolean}
+     */
+    protected _allowNew: boolean;
     /**
      * change callback
      * @protected

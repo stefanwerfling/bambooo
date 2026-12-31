@@ -113,5 +113,23 @@ export const BAMBOOO_TEXTS_DE: Readonly<Record<string, string>> = {
     'Choose a value': 'Wert auswählen',
     'Not known here - check the path.': 'Hier nicht bekannt – Pfad prüfen.',
     'Add a value…': 'Wert hinzufügen…',
-    'Insert a value': 'Wert einfügen'
+    'Insert a value': 'Wert einfügen',
+
+    // DurationInput, LiteralInput, KeyValueInput
+    'milliseconds': 'Millisekunden',
+    'seconds': 'Sekunden',
+    'minutes': 'Minuten',
+    'hours': 'Stunden',
+    'days': 'Tage',
+    'a duration of 0 or more is expected': 'eine Dauer von 0 oder mehr wird erwartet',
+    'Number': 'Zahl',
+    'Yes/no': 'Ja/Nein',
+    'JSON': 'JSON',
+    'a number is expected': 'eine Zahl wird erwartet',
+    'valid JSON is expected': 'gültiges JSON wird erwartet',
+    'yes': 'ja',
+    'no': 'nein',
+    'Add': 'Hinzufügen',
+    '"%s" is used twice': '„%s“ ist doppelt',
+    'New value': 'Neuer Wert'
 };
