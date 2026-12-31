@@ -128,6 +128,7 @@ export { TextAlignment as TextAlignment2, TextOptions as TextOptions2, Text as T
 export { HeadTextOptions as HeadTextOptions2, HeadText as HeadText2 } from './v2/Base/Content/Text/HeadText.js';
 export { PTextType as PTextType2, PTextOptions as PTextOptions2, PText as PText2 } from './v2/Base/Content/Text/PText.js';
 export { MarkdownTextOptions as MarkdownTextOptions2, MarkdownText as MarkdownText2 } from './v2/Base/Content/Text/MarkdownText.js';
+export { ValueTableTexts as ValueTableTexts2, ValueTableOptions as ValueTableOptions2, ValueTable as ValueTable2 } from './v2/Base/Content/Table/ValueTable.js';
 export { SidePanelCloseFn as SidePanelCloseFn2, SidePanelOptions as SidePanelOptions2, SidePanel as SidePanel2 } from './v2/Base/Content/Card/SidePanel.js';
 export { StrongTextOptions as StrongTextOptions2, StrongText as StrongText2 } from './v2/Base/Content/Text/StrongText.js';
 export { ButtonClass as ButtonClass2 } from './v2/Base/Content/Button/ButtonClass.js';
