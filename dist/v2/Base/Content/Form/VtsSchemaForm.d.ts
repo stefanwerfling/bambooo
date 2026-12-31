@@ -1,7 +1,7 @@
 import { Widget, WidgetOptions } from '../../Widget';
 import { SchemaDescription } from './Schema/SchemaDescription';
 import { SchemaField } from './Schema/SchemaField';
-import { SchemaFieldCustomFn } from './Schema/SchemaFieldFactory';
+import { SchemaFieldCustomFn, SchemaFieldLabelFn } from './Schema/SchemaFieldFactory';
 /**
  * VtsSchemaForm options
  */
@@ -27,6 +27,10 @@ export type VtsSchemaFormOptions = WidgetOptions & {
      * Own fields for paths (e.g. pickers), null keeps the generated one
      */
     fieldFactory?: SchemaFieldCustomFn;
+    /**
+     * readable labels of fields by path (default: the key)
+     */
+    labelFn?: SchemaFieldLabelFn;
     /**
      * Texts
      */
@@ -85,6 +89,12 @@ export declare class VtsSchemaForm extends Widget {
      * @member {SchemaFieldCustomFn|undefined}
      */
     protected _fieldFactory: SchemaFieldCustomFn | undefined;
+    /**
+     * readable labels
+     * @protected
+     * @member {SchemaFieldLabelFn|undefined}
+     */
+    protected _labelFn: SchemaFieldLabelFn | undefined;
     /**
      * texts
      * @protected

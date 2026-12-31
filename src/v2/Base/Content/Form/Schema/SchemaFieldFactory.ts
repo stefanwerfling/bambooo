@@ -12,6 +12,11 @@ import {SchemaFieldSwitch} from './SchemaFieldSwitch';
 export type SchemaFieldCustomFn = (path: string, desc: SchemaDescription, value: unknown, readOnly: boolean) => SchemaField|null;
 
 /**
+ * Readable label of a field by its path (null: the key is shown)
+ */
+export type SchemaFieldLabelFn = (path: string, key: string) => string|null;
+
+/**
  * SchemaFieldFactory - field for a schema description:
  * string / number -> input, boolean -> switch (select with "not set" when optional), enum / equal -> select,
  * object -> nested fields, "or" of null and one scalar -> nullable input, everything else (array, object2, unions,
@@ -26,9 +31,10 @@ export class SchemaFieldFactory {
      * @param {unknown} value
      * @param {boolean} readOnly
      * @param {SchemaFieldCustomFn} [custom] own fields of the app (also for nested objects)
+     * @param {SchemaFieldLabelFn} [label] readable labels
      * @returns {SchemaField}
      */
-    public static create(path: string, desc: SchemaDescription, value: unknown, readOnly: boolean, custom?: SchemaFieldCustomFn): SchemaField {
+    public static create(path: string, desc: SchemaDescription, value: unknown, readOnly: boolean, custom?: SchemaFieldCustomFn, label?: SchemaFieldLabelFn): SchemaField {
         const optional = desc.optional === true;
         const own = custom?.(path, desc, value, readOnly) ?? null;
 
@@ -66,7 +72,7 @@ export class SchemaFieldFactory {
 
             case 'object':
                 if (desc.items !== undefined && !SchemaFieldFactory.isDescription(desc.items)) {
-                    return new SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom);
+                    return new SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label);
                 }
                 break;
 

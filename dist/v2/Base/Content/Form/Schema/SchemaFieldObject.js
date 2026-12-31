@@ -36,8 +36,9 @@ class SchemaFieldObject {
      * @param {boolean} readOnly
      * @param {boolean} nested draw a line beside the fields
      * @param {SchemaFieldCustomFn} [custom] own fields of the app
+     * @param {SchemaFieldLabelFn} [labelFn] readable labels
      */
-    constructor(_path, items, _optional, value, readOnly, nested, custom) {
+    constructor(_path, items, _optional, value, readOnly, nested, custom, labelFn) {
         this._path = _path;
         this._optional = _optional;
         this._original = SchemaJson_1.SchemaJson.isObject(value) ? JSON.parse(JSON.stringify(value)) : {};
@@ -47,9 +48,9 @@ class SchemaFieldObject {
         }
         for (const [key, desc] of Object.entries(items)) {
             const path = _path === '' ? key : `${_path}.${key}`;
-            const field = SchemaFieldFactory_1.SchemaFieldFactory.create(path, desc, this._original[key], readOnly, custom);
+            const field = SchemaFieldFactory_1.SchemaFieldFactory.create(path, desc, this._original[key], readOnly, custom, labelFn);
             const group = jQuery('<div class="mb-3"/>').attr('data-key', key).appendTo(this._element);
-            const label = jQuery('<label class="form-label"/>').text(key).appendTo(group);
+            const label = jQuery('<label class="form-label"/>').text(labelFn?.(path, key) ?? key).appendTo(group);
             if (desc.optional !== true) {
                 label.append(jQuery('<span class="text-danger"/>').text(' *'));
             }

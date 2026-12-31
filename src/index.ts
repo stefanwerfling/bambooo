@@ -221,6 +221,8 @@ export {ImageCoinOptions as ImageCoinOptions2, ImageCoin as ImageCoin2} from './
 export {TextAlignment as TextAlignment2, TextOptions as TextOptions2, Text as Text2} from './v2/Base/Content/Text/Text.js';
 export {HeadTextOptions as HeadTextOptions2, HeadText as HeadText2} from './v2/Base/Content/Text/HeadText.js';
 export {PTextType as PTextType2, PTextOptions as PTextOptions2, PText as PText2} from './v2/Base/Content/Text/PText.js';
+export {MarkdownTextOptions as MarkdownTextOptions2, MarkdownText as MarkdownText2} from './v2/Base/Content/Text/MarkdownText.js';
+export {SidePanelCloseFn as SidePanelCloseFn2, SidePanelOptions as SidePanelOptions2, SidePanel as SidePanel2} from './v2/Base/Content/Card/SidePanel.js';
 export {StrongTextOptions as StrongTextOptions2, StrongText as StrongText2} from './v2/Base/Content/Text/StrongText.js';
 
 // ## Content - Button
@@ -264,7 +266,7 @@ export {PathListInputOptions as PathListInputOptions2, PathListInput as PathList
 export {TemplateTokenFn as TemplateTokenFn2, TemplateTokenTextFn as TemplateTokenTextFn2, TemplateInputOptions as TemplateInputOptions2, TemplateInput as TemplateInput2} from './v2/Base/Content/Form/Path/TemplateInput.js';
 export {SchemaDescription as SchemaDescription2} from './v2/Base/Content/Form/Schema/SchemaDescription.js';
 export {SchemaField as SchemaField2} from './v2/Base/Content/Form/Schema/SchemaField.js';
-export {SchemaFieldCustomFn as SchemaFieldCustomFn2, SchemaFieldFactory as SchemaFieldFactory2} from './v2/Base/Content/Form/Schema/SchemaFieldFactory.js';
+export {SchemaFieldCustomFn as SchemaFieldCustomFn2, SchemaFieldLabelFn as SchemaFieldLabelFn2, SchemaFieldFactory as SchemaFieldFactory2} from './v2/Base/Content/Form/Schema/SchemaFieldFactory.js';
 export {SchemaFieldInput as SchemaFieldInput2} from './v2/Base/Content/Form/Schema/SchemaFieldInput.js';
 export {SchemaFieldJson as SchemaFieldJson2} from './v2/Base/Content/Form/Schema/SchemaFieldJson.js';
 export {SchemaFieldObject as SchemaFieldObject2} from './v2/Base/Content/Form/Schema/SchemaFieldObject.js';

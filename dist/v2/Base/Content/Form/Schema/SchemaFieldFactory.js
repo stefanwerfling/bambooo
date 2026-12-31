@@ -20,9 +20,10 @@ class SchemaFieldFactory {
      * @param {unknown} value
      * @param {boolean} readOnly
      * @param {SchemaFieldCustomFn} [custom] own fields of the app (also for nested objects)
+     * @param {SchemaFieldLabelFn} [label] readable labels
      * @returns {SchemaField}
      */
-    static create(path, desc, value, readOnly, custom) {
+    static create(path, desc, value, readOnly, custom, label) {
         const optional = desc.optional === true;
         const own = custom?.(path, desc, value, readOnly) ?? null;
         if (own !== null) {
@@ -47,7 +48,7 @@ class SchemaFieldFactory {
                 return new SchemaFieldSelect_1.SchemaFieldSelect([[JSON.stringify(desc.value), desc.value]], optional, value, readOnly);
             case 'object':
                 if (desc.items !== undefined && !SchemaFieldFactory.isDescription(desc.items)) {
-                    return new SchemaFieldObject_1.SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom);
+                    return new SchemaFieldObject_1.SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label);
                 }
                 break;
             case 'or':
