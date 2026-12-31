@@ -1,6 +1,7 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
 import {FormFieldSpec, FormFieldSpecOption, FormFieldSpecType, FormRenderer} from './FormRenderer';
+import {Lang} from '../../../Lang/Lang';
 
 /**
  * Problem of a field spec
@@ -188,7 +189,7 @@ export class FormDesigner extends Widget implements IReadOnly {
         if (showPreview) {
             const right = jQuery('<div class="col-lg-5"/>').appendTo(this._element);
 
-            jQuery('<div class="small text-body-secondary mb-2"/>').text('Preview').appendTo(right);
+            jQuery('<div class="small text-body-secondary mb-2"/>').text(Lang.t('Preview')).appendTo(right);
 
             const box = jQuery('<div class="border rounded p-3 bambooo-form-designer-preview"/>').appendTo(right);
 
@@ -198,6 +199,18 @@ export class FormDesigner extends Widget implements IReadOnly {
 
         this._buildAddBar();
         this.setFields(options.fields ?? []);
+    }
+
+    /**
+     * Display name of a field type: the translation of "type:<type>" when the language has one, else the type
+     * @param {string} type
+     * @returns {string}
+     */
+    public static typeLabel(type: string): string {
+        const key = `type:${type}`;
+        const label = Lang.t(key);
+
+        return label === key ? type : label;
     }
 
     /**
@@ -216,42 +229,42 @@ export class FormDesigner extends Widget implements IReadOnly {
             const key = typeof field.key === 'string' ? field.key : '';
 
             if (!KEY.test(key)) {
-                add(index, key, `"${key}" is not a valid key (letters, digits, _, -, dotted paths)`);
+                add(index, key, Lang.t('"%s" is not a valid key (letters, digits, _, -, dotted paths)', key));
             } else if (seen.has(key)) {
-                add(index, key, `the key "${key}" is used twice`);
+                add(index, key, Lang.t('the key "%s" is used twice', key));
             }
 
             seen.add(key);
 
             if (typeof field.label !== 'string' || field.label.trim() === '') {
-                add(index, key, 'the label is empty');
+                add(index, key, Lang.t('the label is empty'));
             }
 
             if ((field.type === 'select' || field.type === 'multiselect') && (field.options ?? []).length === 0) {
-                add(index, key, 'a select needs options');
+                add(index, key, Lang.t('a select needs options'));
             }
 
             const values = new Set<string>();
 
             for (const option of field.options ?? []) {
                 if (option.value === '') {
-                    add(index, key, 'an option has an empty value');
+                    add(index, key, Lang.t('an option has an empty value'));
                 } else if (values.has(option.value)) {
-                    add(index, key, `the option "${option.value}" is used twice`);
+                    add(index, key, Lang.t('the option "%s" is used twice', option.value));
                 }
 
                 values.add(option.value);
             }
 
             if (field.min !== undefined && field.max !== undefined && field.min > field.max) {
-                add(index, key, 'min is greater than max');
+                add(index, key, Lang.t('min is greater than max'));
             }
 
             if (field.pattern !== undefined) {
                 try {
                     RegExp(field.pattern, 'u');
                 } catch {
-                    add(index, key, 'the pattern is not a valid regular expression');
+                    add(index, key, Lang.t('the pattern is not a valid regular expression'));
                 }
             }
 
@@ -259,7 +272,7 @@ export class FormDesigner extends Widget implements IReadOnly {
                 const ref = fields.findIndex((f: FormFieldSpec): boolean => f.key === field.visibleIf?.key);
 
                 if (ref < 0 || ref >= index) {
-                    add(index, key, `the condition needs an earlier field "${field.visibleIf.key}"`);
+                    add(index, key, Lang.t('the condition needs an earlier field "%s"', field.visibleIf.key));
                 }
             }
         });
@@ -323,14 +336,14 @@ export class FormDesigner extends Widget implements IReadOnly {
             n++;
         }
 
-        const field: FormFieldSpec = {key: `field${n}`, type: type, label: `Field ${n}`};
+        const field: FormFieldSpec = {key: `field${n}`, type: type, label: Lang.t('Field %s', n)};
 
         if (type === 'select' || type === 'multiselect') {
-            field.options = [{value: 'a', label: 'Option A'}, {value: 'b', label: 'Option B'}];
+            field.options = [{value: 'a', label: Lang.t('Option %s', 'A')}, {value: 'b', label: Lang.t('Option %s', 'B')}];
         }
 
         if (type === 'info') {
-            field.default = 'Text';
+            field.default = Lang.t('Text');
         }
 
         this._fields.push(field);
@@ -475,7 +488,7 @@ export class FormDesigner extends Widget implements IReadOnly {
         delete target.default;
 
         if ((field.type === 'select' || field.type === 'multiselect') && field.options === undefined) {
-            field.options = [{value: 'a', label: 'Option A'}];
+            field.options = [{value: 'a', label: Lang.t('Option %s', 'A')}];
         }
     }
 
@@ -519,12 +532,12 @@ export class FormDesigner extends Widget implements IReadOnly {
         const select = jQuery('<select class="form-select form-select-sm" style="max-width: 14rem"/>').appendTo(this._addBar);
 
         for (const type of this._types) {
-            jQuery('<option/>').val(type).text(type).appendTo(select);
+            jQuery('<option/>').val(type).text(FormDesigner.typeLabel(type)).appendTo(select);
         }
 
         const button = jQuery('<button type="button" class="btn btn-sm btn-outline-primary"/>').appendTo(this._addBar);
 
-        button.append(jQuery('<i class="fa-solid fa-plus"/>'), ' ', jQuery('<span/>').text('Add field'));
+        button.append(jQuery('<i class="fa-solid fa-plus"/>'), ' ', jQuery('<span/>').text(Lang.t('Add field')));
         button.on('click', (): void => {
             this.addField(`${select.val()}` as FormFieldSpecType);
         });
@@ -538,7 +551,7 @@ export class FormDesigner extends Widget implements IReadOnly {
         this._list.empty();
 
         if (this._fields.length === 0) {
-            jQuery('<div class="list-group-item text-body-secondary small"/>').text('No fields yet.').appendTo(this._list);
+            jQuery('<div class="list-group-item text-body-secondary small"/>').text(Lang.t('No fields yet.')).appendTo(this._list);
             return;
         }
 
@@ -552,7 +565,7 @@ export class FormDesigner extends Widget implements IReadOnly {
 
             const text = jQuery('<div class="flex-grow-1 text-truncate"/>').appendTo(item);
 
-            jQuery('<span class="fw-semibold"/>').text(field.label === '' ? '(no label)' : field.label).appendTo(text);
+            jQuery('<span class="fw-semibold"/>').text(field.label === '' ? Lang.t('(no label)') : field.label).appendTo(text);
             text.append(' ');
             jQuery('<span class="small opacity-75"/>').text(field.key).appendTo(text);
 
@@ -561,10 +574,10 @@ export class FormDesigner extends Widget implements IReadOnly {
             }
 
             if (problems.has(index)) {
-                jQuery('<i class="fa-solid fa-triangle-exclamation text-warning ms-2"/>').attr('title', 'see the problems').appendTo(text);
+                jQuery('<i class="fa-solid fa-triangle-exclamation text-warning ms-2"/>').attr('title', Lang.t('see the problems')).appendTo(text);
             }
 
-            jQuery('<span class="badge text-bg-secondary"/>').text(field.type).appendTo(item);
+            jQuery('<span class="badge text-bg-secondary"/>').text(FormDesigner.typeLabel(field.type)).appendTo(item);
 
             item.on('click', (): void => {
                 this.select(index);
@@ -588,15 +601,15 @@ export class FormDesigner extends Widget implements IReadOnly {
                 });
             };
 
-            tool('fa-solid fa-arrow-up', 'Move up', (): void => {
+            tool('fa-solid fa-arrow-up', Lang.t('Move up'), (): void => {
                 this.moveField(index, -1);
             }, index === 0);
 
-            tool('fa-solid fa-arrow-down', 'Move down', (): void => {
+            tool('fa-solid fa-arrow-down', Lang.t('Move down'), (): void => {
                 this.moveField(index, 1);
             }, index === this._fields.length - 1);
 
-            tool(index === this._selected ? 'fa-solid fa-trash' : 'fa-solid fa-trash text-danger', 'Remove', (): void => {
+            tool(index === this._selected ? 'fa-solid fa-trash' : 'fa-solid fa-trash text-danger', Lang.t('Remove'), (): void => {
                 this.removeField(index);
             }, false);
         });
@@ -652,7 +665,7 @@ export class FormDesigner extends Widget implements IReadOnly {
         const field = this._fields[index];
 
         if (field === undefined) {
-            jQuery('<div class="text-body-secondary small"/>').text(this._fields.length === 0 ? 'Add a field to start.' : 'Select a field.').appendTo(box);
+            jQuery('<div class="text-body-secondary small"/>').text(this._fields.length === 0 ? Lang.t('Add a field to start.') : Lang.t('Select a field.')).appendTo(box);
             return;
         }
 
@@ -720,35 +733,35 @@ export class FormDesigner extends Widget implements IReadOnly {
         };
 
         // key, label, type
-        col('Key', text('key', 'comment'), 'col-md-4', 'a.b builds nested values');
-        col('Label', text('label', 'Comment'), 'col-md-5');
+        col(Lang.t('Key'), text('key', 'comment'), 'col-md-4', Lang.t('a.b builds nested values'));
+        col(Lang.t('Label'), text('label', Lang.t('Comment')), 'col-md-5');
 
         const type = jQuery('<select class="form-select form-select-sm"/>').prop('disabled', ro).attr('data-prop', 'type');
 
         for (const t of new Set([...this._types, field.type])) {
-            jQuery('<option/>').val(t).text(t).appendTo(type);
+            jQuery('<option/>').val(t).text(FormDesigner.typeLabel(t)).appendTo(type);
         }
 
         type.val(field.type);
         type.on('change', (): void => {
             this.setProp(index, 'type', `${type.val()}`);
         });
-        col('Type', type, 'col-md-3');
+        col(Lang.t('Type'), type, 'col-md-3');
 
         if (has('help')) {
-            col('Help', text('help'), 'col-12');
+            col(Lang.t('Help'), text('help'), 'col-12');
         }
 
         if (has('placeholder')) {
-            col('Placeholder', text('placeholder'));
+            col(Lang.t('Placeholder'), text('placeholder'));
         }
 
         // default by type
         if (has('default')) {
             if (field.type === 'boolean') {
-                col('Default', check('default', 'on'));
+                col(Lang.t('Default'), check('default', Lang.t('on')));
             } else if (field.type === 'number') {
-                col('Default', number('default'));
+                col(Lang.t('Default'), number('default'));
             } else if (field.type === 'info') {
                 const area = jQuery('<textarea class="form-control form-control-sm" rows="3"/>')
                 .val(typeof field.default === 'string' ? field.default : '')
@@ -758,7 +771,7 @@ export class FormDesigner extends Widget implements IReadOnly {
                 area.on('input', (): void => {
                     this.setProp(index, 'default', `${area.val()}`);
                 });
-                col('Text', area, 'col-12');
+                col(Lang.t('Text'), area, 'col-12');
             } else if (field.type === 'select') {
                 const select = jQuery('<select class="form-select form-select-sm"/>').prop('disabled', ro).attr('data-prop', 'default');
 
@@ -772,41 +785,41 @@ export class FormDesigner extends Widget implements IReadOnly {
                 select.on('change', (): void => {
                     this.setProp(index, 'default', `${select.val()}`);
                 });
-                col('Default', select);
+                col(Lang.t('Default'), select);
             } else {
-                col('Default', text('default'));
+                col(Lang.t('Default'), text('default'));
             }
         }
 
         if (has('min')) {
             const what = RANGE[field.type] ?? 'value';
 
-            col(`Min ${what}`, number('min'), 'col-md-3');
-            col(`Max ${what}`, number('max'), 'col-md-3');
+            col(Lang.t(`Min ${what}`), number('min'), 'col-md-3');
+            col(Lang.t(`Max ${what}`), number('max'), 'col-md-3');
         } else if (has('max')) {
-            col(`Max ${RANGE[field.type] ?? 'count'}`, number('max'), 'col-md-3');
+            col(Lang.t(`Max ${RANGE[field.type] ?? 'count'}`), number('max'), 'col-md-3');
         }
 
         if (has('pattern')) {
-            col('Pattern', text('pattern', '^[A-Z]{2}-\\d+$'), 'col-md-6', 'regular expression the text must match');
+            col(Lang.t('Pattern'), text('pattern', '^[A-Z]{2}-\\d+$'), 'col-md-6', Lang.t('regular expression the text must match'));
         }
 
         if (has('accept')) {
-            col('Accept', text('accept', '.pdf,image/*'));
+            col(Lang.t('Accept'), text('accept', '.pdf,image/*'));
         }
 
         if (has('maxSize')) {
-            col('Max size (bytes)', number('maxSize'), 'col-md-3');
+            col(Lang.t('Max size (bytes)'), number('maxSize'), 'col-md-3');
         }
 
         const flags = jQuery('<div class="d-flex gap-4 flex-wrap"/>');
 
         if (has('required')) {
-            flags.append(check('required', 'Required'));
+            flags.append(check('required', Lang.t('Required')));
         }
 
         if (has('readOnly')) {
-            flags.append(check('readOnly', 'Read only (shows the default)'));
+            flags.append(check('readOnly', Lang.t('Read only (shows the default)')));
         }
 
         if (flags.children().length > 0) {
@@ -814,11 +827,11 @@ export class FormDesigner extends Widget implements IReadOnly {
         }
 
         if (has('options')) {
-            this._optionsEditor(col('Options', jQuery('<div/>'), 'col-12'), index, field);
+            this._optionsEditor(col(Lang.t('Options'), jQuery('<div/>'), 'col-12'), index, field);
         }
 
         if (has('visibleIf')) {
-            this._conditionEditor(col('Visible if', jQuery('<div/>'), 'col-12'), index, field);
+            this._conditionEditor(col(Lang.t('Visible if'), jQuery('<div/>'), 'col-12'), index, field);
         }
     }
 
@@ -839,8 +852,8 @@ export class FormDesigner extends Widget implements IReadOnly {
 
         options.forEach((option: FormFieldSpecOption, i: number): void => {
             const r = jQuery('<div class="d-flex gap-1" data-option/>').appendTo(list);
-            const value = jQuery('<input type="text" class="form-control form-control-sm" placeholder="value"/>').val(option.value).prop('readonly', ro).appendTo(r);
-            const label = jQuery('<input type="text" class="form-control form-control-sm" placeholder="label"/>').val(option.label).prop('readonly', ro).appendTo(r);
+            const value = jQuery('<input type="text" class="form-control form-control-sm" />').attr('placeholder', Lang.t('value')).val(option.value).prop('readonly', ro).appendTo(r);
+            const label = jQuery('<input type="text" class="form-control form-control-sm" />').attr('placeholder', Lang.t('label')).val(option.label).prop('readonly', ro).appendTo(r);
 
             value.on('input', (): void => {
                 option.value = `${value.val()}`;
@@ -853,7 +866,7 @@ export class FormDesigner extends Widget implements IReadOnly {
             });
 
             if (!ro) {
-                const remove = jQuery('<button type="button" class="btn btn-sm btn-link text-danger p-0 px-1" title="Remove"/>')
+                const remove = jQuery('<button type="button" class="btn btn-sm btn-link text-danger p-0 px-1" />').attr('title', Lang.t('Remove'))
                 .append(jQuery('<i class="fa-solid fa-trash"/>'))
                 .appendTo(r);
 
@@ -867,13 +880,13 @@ export class FormDesigner extends Widget implements IReadOnly {
 
         if (!ro) {
             const add = jQuery('<button type="button" class="btn btn-sm btn-outline-secondary"/>')
-            .append(jQuery('<i class="fa-solid fa-plus"/>'), ' ', jQuery('<span/>').text('Option'))
+            .append(jQuery('<i class="fa-solid fa-plus"/>'), ' ', jQuery('<span/>').text(Lang.t('Option')))
             .appendTo(target);
 
             add.on('click', (): void => {
                 const n = options.length + 1;
 
-                options.push({value: `option${n}`, label: `Option ${n}`});
+                options.push({value: `option${n}`, label: Lang.t('Option %s', n)});
                 this.setProp(index, 'options', options);
                 this._renderEditor();
             });
@@ -891,11 +904,11 @@ export class FormDesigner extends Widget implements IReadOnly {
         const ro = this._readOnly;
         const r = jQuery('<div class="d-flex gap-1"/>').appendTo(target);
         const key = jQuery('<select class="form-select form-select-sm" data-prop="visibleIf.key"/>').prop('disabled', ro).appendTo(r);
-        const equals = jQuery('<input type="text" class="form-control form-control-sm" placeholder="value, e.g. true or yes" data-prop="visibleIf.equals"/>')
+        const equals = jQuery('<input type="text" class="form-control form-control-sm" data-prop="visibleIf.equals"/>').attr('placeholder', Lang.t('value, e.g. true or yes'))
         .prop('readonly', ro)
         .appendTo(r);
 
-        jQuery('<option/>').val('').text('always').appendTo(key);
+        jQuery('<option/>').val('').text(Lang.t('always')).appendTo(key);
 
         for (const earlier of this._fields.slice(0, index)) {
             if (earlier.type !== 'info') {

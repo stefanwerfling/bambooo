@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FormDialog = void 0;
 const ModalDialog_1 = require("../../Modal/ModalDialog");
 const FormRenderer_1 = require("../Form/FormRenderer");
+const Lang_1 = require("../../../Lang/Lang");
 /**
  * FormDialog - a ModalDialog hosting a FormRenderer: `open()` resolves with the values after a successful save
  * (client checks, then the optional `validate`), or with null when the dialog is closed.
@@ -41,8 +42,8 @@ class FormDialog extends ModalDialog_1.ModalDialog {
         super({
             modalType: ModalDialog_1.ModalDialogType.large,
             ...modal,
-            buttonClose: { title: closeTitle ?? 'Cancel' },
-            buttonSave: { title: saveTitle ?? 'Save', showLoading: true }
+            buttonClose: { title: closeTitle ?? Lang_1.Lang.t('Cancel') },
+            buttonSave: { title: saveTitle ?? Lang_1.Lang.t('Save'), showLoading: true }
         });
         if (intro !== undefined && intro !== '') {
             jQuery('<p class="text-body-secondary" style="white-space: pre-line"/>').text(intro).appendTo(this.getBody());

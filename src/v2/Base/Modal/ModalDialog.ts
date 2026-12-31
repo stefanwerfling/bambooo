@@ -396,7 +396,7 @@ export class ModalDialog extends Widget implements IReadOnly {
      * @param {string} title
      * @returns {ButtonDefault}
      */
-    public addButtonClose(title: string = 'Close'): ButtonDefault {
+    public addButtonClose(title: string = Lang.t('Close')): ButtonDefault {
         this._btnClose = new ButtonDefault({
             title: title,
             btnClass: ButtonClass.default,
@@ -431,7 +431,7 @@ export class ModalDialog extends Widget implements IReadOnly {
      * @param {boolean} showLoading
      * @returns {ButtonDefault}
      */
-    public addButtonSave(title: string = 'Save', showLoading: boolean = false): ButtonDefault {
+    public addButtonSave(title: string = Lang.t('Save'), showLoading: boolean = false): ButtonDefault {
         this._btnSave = new ButtonDefault({
             title: title,
             btnClass: ButtonClass.primary,

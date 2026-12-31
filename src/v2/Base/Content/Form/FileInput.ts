@@ -1,5 +1,6 @@
 import {IReadOnly} from '../../../../Core/Interface/IReadOnly.js';
 import {Widget, WidgetOptions} from '../../Widget';
+import {Lang} from '../../../Lang/Lang';
 
 /**
  * FileInput change callback
@@ -188,16 +189,16 @@ export class FileInput extends Widget implements IReadOnly {
      */
     public validate(files: File[] = this.getFiles()): string|null {
         if (this._maxFiles > 0 && files.length > this._maxFiles) {
-            return `At most ${this._maxFiles} files`;
+            return Lang.t('At most %s files', this._maxFiles);
         }
 
         for (const file of files) {
             if (!this.isAccepted(file)) {
-                return `File type not allowed: ${file.name}`;
+                return Lang.t('File type not allowed: %s', file.name);
             }
 
             if (this._maxSize > 0 && file.size > this._maxSize) {
-                return `File too large: ${file.name}`;
+                return Lang.t('File too large: %s', file.name);
             }
         }
 

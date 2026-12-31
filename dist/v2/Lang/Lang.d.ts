@@ -54,6 +54,29 @@ export declare class Lang {
      */
     static i(langPack?: string | null): Lang;
     /**
+     * Use a stored language (by class name) as the current one; true when it is in the store
+     * @param {string} className
+     * @returns {boolean}
+     */
+    static use(className: string): boolean;
+    /**
+     * Return the stored languages
+     * @returns {ILang[]}
+     */
+    static getStore(): ILang[];
+    /**
+     * Translate a source text (English) into the current language, with sprintf params (%s, %d)
+     * @param {string} text
+     * @param {(string|number)[]} params
+     * @returns {string}
+     */
+    static t(text: string, ...params: (string | number)[]): string;
+    /**
+     * Return the current language (null before a language is set)
+     * @returns {ILang|null}
+     */
+    getCurrentLang(): ILang | null;
+    /**
      * Constructor
      * @param {string} langPack
      * @param {string} defaultLangPack

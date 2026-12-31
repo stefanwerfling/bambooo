@@ -1,5 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+const ActionList_1 = require("./Base/Content/List/ActionList");
+const Badge_1 = require("./Base/Content/Badge/Badge");
+const DashboardGrid_1 = require("./Base/Content/Dashboard/DashboardGrid");
+const StatTile_1 = require("./Base/Content/Dashboard/StatTile");
+const Lang_1 = require("./Lang/Lang");
+const LangPack_1 = require("./Lang/LangPack");
+const BamboooTextsDe_1 = require("./Lang/Texts/BamboooTextsDe");
 const ButtonClass_1 = require("./Base/Content/Button/ButtonClass");
 const ButtonDefault_1 = require("./Base/Content/Button/ButtonDefault");
 const Card_1 = require("./Base/Content/Card/Card");
@@ -109,6 +116,46 @@ new EmptyState_1.EmptyState({
         Toast_1.Toast.info('Neu geladen');
     }
 }).appendTo(emptyCard.getBodyElement());
+// Demo: v2 DashboardGrid / StatTile / ActionList / LangPack -----------------------------------------------------------
+Lang_1.Lang.init([
+    new LangPack_1.LangPack({ className: 'Lang_EN', langCode: 'en', title: 'English', countryCode: 'US' }),
+    new LangPack_1.LangPack({ className: 'Lang_DE', langCode: 'de', title: 'Deutsch', countryCode: 'DE', texts: [BamboooTextsDe_1.BAMBOOO_TEXTS_DE] })
+]);
+const dashRow = jQuery('<div id="demo-dashboard" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const dashBar = jQuery('<div class="d-flex gap-2 mb-2"></div>').appendTo(dashRow);
+const dashOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2" id="demo-dashboard-out"></pre>');
+const dashTasks = new ActionList_1.ActionList({ emptyText: 'Keine Aufgaben' });
+dashTasks.setItems([
+    { id: 't1', title: 'Bestellung C-3 freigeben', subtitle: 'Freigabe', badges: [{ text: 'offen', type: Badge_1.BadgeType.primary }], meta: 'überfällig', metaAlert: true, onClick: () => {
+            Toast_1.Toast.info('t1');
+        }, actions: [{ title: 'Übernehmen', icon: 'fa-solid fa-hand', iconOnly: true, onClick: () => {
+                    Toast_1.Toast.success('übernommen');
+                } }] },
+    { id: 't2', title: '3 Urlaubstage genehmigen', subtitle: 'Urlaubsantrag', meta: 'heute 14:00' }
+]);
+const dashTaskCard = new Card_1.Card({ title: 'ActionList' });
+dashTasks.appendTo(dashTaskCard.getBodyElement());
+const dashGrid = new DashboardGrid_1.DashboardGrid({
+    items: [
+        { id: 'running', size: DashboardGrid_1.DashboardSize.S, title: 'Running', content: new StatTile_1.StatTile({ label: 'Laufend', value: 42, icon: 'fa-solid fa-gears', trend: { delta: 5, text: 'zu gestern' } }) },
+        { id: 'failed', size: DashboardGrid_1.DashboardSize.S, title: 'Failed', content: new StatTile_1.StatTile({ label: 'Fehler', value: 3, icon: 'fa-solid fa-triangle-exclamation', color: 'danger', trend: { delta: 2, good: 'down' } }) },
+        { id: 'tasks', size: DashboardGrid_1.DashboardSize.M, title: 'Tasks', content: dashTaskCard }
+    ],
+    onLayoutChange: (layout) => {
+        dashOut.text(JSON.stringify(layout));
+    }
+});
+new ButtonDefault_1.ButtonDefault({ title: 'Edit layout', btnClass: ButtonClass_1.ButtonClass.default }).appendTo(dashBar);
+dashBar.find('button').last().on('click', () => {
+    dashGrid.setEditable(!dashGrid.isEditable());
+});
+new ButtonDefault_1.ButtonDefault({ title: 'Deutsch / English', btnClass: ButtonClass_1.ButtonClass.default }).appendTo(dashBar);
+dashBar.find('button').last().on('click', () => {
+    Lang_1.Lang.use(Lang_1.Lang.i().getCurrentLang()?.getLangCode() === 'de' ? 'Lang_EN' : 'Lang_DE');
+    Toast_1.Toast.info(Lang_1.Lang.t('Save'));
+});
+dashGrid.appendTo(dashRow);
+dashOut.text(JSON.stringify(dashGrid.getLayout())).appendTo(dashRow);
 // Demo: v2 FormDesigner / VtsSchemaForm ------------------------------------------------------------------------------
 const designerRow = jQuery('<div id="demo-form-designer" class="row" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
 const designerCard = new Card_1.Card({ title: 'FormDesigner' });

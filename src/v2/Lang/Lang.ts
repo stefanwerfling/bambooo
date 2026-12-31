@@ -98,6 +98,51 @@ export class Lang {
     }
 
     /**
+     * Use a stored language (by class name) as the current one; true when it is in the store
+     * @param {string} className
+     * @returns {boolean}
+     */
+    public static use(className: string): boolean {
+        const lang = Lang._store[className];
+
+        if (lang === undefined) {
+            return false;
+        }
+
+        Lang.i().setCurrentLang(lang);
+
+        return true;
+    }
+
+    /**
+     * Return the stored languages
+     * @returns {ILang[]}
+     */
+    public static getStore(): ILang[] {
+        return Object.values(Lang._store);
+    }
+
+    /**
+     * Translate a source text (English) into the current language, with sprintf params (%s, %d)
+     * @param {string} text
+     * @param {(string|number)[]} params
+     * @returns {string}
+     */
+    public static t(text: string, ...params: (string|number)[]): string {
+        const translated = Lang.i().l(text);
+
+        return params.length === 0 ? translated : sprintf(translated, ...params);
+    }
+
+    /**
+     * Return the current language (null before a language is set)
+     * @returns {ILang|null}
+     */
+    public getCurrentLang(): ILang|null {
+        return this._lang ?? null;
+    }
+
+    /**
      * Constructor
      * @param {string} langPack
      * @param {string} defaultLangPack
@@ -127,8 +172,10 @@ export class Lang {
             rcontent = this._lang.l(content);
         }
 
-        if (!rcontent && this._defaultLang) {
-            rcontent = this._defaultLang.l(content);
+        const defaultLang = this._defaultLang ?? Lang._store['Lang_EN'];
+
+        if (!rcontent && defaultLang) {
+            rcontent = defaultLang.l(content);
         }
 
         if (rcontent) {

@@ -6,6 +6,7 @@ import {SchemaFieldJson} from './Schema/SchemaFieldJson';
 import {SchemaFieldObject} from './Schema/SchemaFieldObject';
 import {SchemaJson} from './Schema/SchemaJson';
 import {Switch} from './Switch';
+import {Lang} from '../../../Lang/Lang';
 
 /**
  * VtsSchemaForm options
@@ -127,10 +128,10 @@ export class VtsSchemaForm extends Widget {
         this._readOnly = options.readOnly === true;
         this._rawRows = options.rawRows ?? 14;
         this._texts = {
-            noSchema: options.texts?.noSchema ?? 'No form for this data, edit it as JSON.',
-            noFields: options.texts?.noFields ?? 'No parameters.',
-            raw: options.texts?.raw ?? 'Edit as JSON',
-            notObject: options.texts?.notObject ?? 'a JSON object {...} is expected'
+            noSchema: options.texts?.noSchema ?? Lang.t('No form for this data, edit it as JSON.'),
+            noFields: options.texts?.noFields ?? Lang.t('No parameters.'),
+            raw: options.texts?.raw ?? Lang.t('Edit as JSON'),
+            notObject: options.texts?.notObject ?? Lang.t('a JSON object {...} is expected')
         };
         this._items = VtsSchemaForm.objectItems(options.schema);
 

@@ -1,6 +1,7 @@
 import {ButtonClass} from '../Button/ButtonClass';
 import {ButtonDefault} from '../Button/ButtonDefault';
 import {Widget, WidgetOptions} from '../../Widget';
+import {Lang} from '../../../Lang/Lang';
 
 /**
  * EmptyState action callback
@@ -89,7 +90,7 @@ export class EmptyState extends Widget {
         this.setText(options.text ?? '');
 
         if (options.action !== undefined) {
-            this.setAction(options.actionTitle ?? 'Create', options.action);
+            this.setAction(options.actionTitle ?? Lang.t('Create'), options.action);
         }
     }
 

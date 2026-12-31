@@ -1,5 +1,6 @@
 import {ModalDialog, ModalDialogOptions, ModalDialogType} from '../../Modal/ModalDialog';
 import {FormFieldError, FormFieldSpec, FormRenderer} from '../Form/FormRenderer';
+import {Lang} from '../../../Lang/Lang';
 
 /**
  * Extra check on save, e.g. by the server; errors keep the dialog open
@@ -71,8 +72,8 @@ export class FormDialog extends ModalDialog {
         super({
             modalType: ModalDialogType.large,
             ...modal,
-            buttonClose: {title: closeTitle ?? 'Cancel'},
-            buttonSave: {title: saveTitle ?? 'Save', showLoading: true}
+            buttonClose: {title: closeTitle ?? Lang.t('Cancel')},
+            buttonSave: {title: saveTitle ?? Lang.t('Save'), showLoading: true}
         });
 
         if (intro !== undefined && intro !== '') {

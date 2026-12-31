@@ -4,6 +4,7 @@ exports.EmptyState = void 0;
 const ButtonClass_1 = require("../Button/ButtonClass");
 const ButtonDefault_1 = require("../Button/ButtonDefault");
 const Widget_1 = require("../../Widget");
+const Lang_1 = require("../../../Lang/Lang");
 /**
  * EmptyState - centered icon, title, text and an optional action for empty lists (all texts are plain text)
  */
@@ -57,7 +58,7 @@ class EmptyState extends Widget_1.Widget {
         this.setTitle(options.title ?? '');
         this.setText(options.text ?? '');
         if (options.action !== undefined) {
-            this.setAction(options.actionTitle ?? 'Create', options.action);
+            this.setAction(options.actionTitle ?? Lang_1.Lang.t('Create'), options.action);
         }
     }
     /**

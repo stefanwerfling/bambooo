@@ -101,6 +101,12 @@ export declare class FormDesigner extends Widget implements IReadOnly {
      */
     constructor(opt?: FormDesignerOptions);
     /**
+     * Display name of a field type: the translation of "type:<type>" when the language has one, else the type
+     * @param {string} type
+     * @returns {string}
+     */
+    static typeLabel(type: string): string;
+    /**
      * Problems of a field list (empty: fine)
      * @param {FormFieldSpec[]} fields
      * @returns {FormDesignerProblem[]}

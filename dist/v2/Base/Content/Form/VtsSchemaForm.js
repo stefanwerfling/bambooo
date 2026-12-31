@@ -7,6 +7,7 @@ const SchemaFieldJson_1 = require("./Schema/SchemaFieldJson");
 const SchemaFieldObject_1 = require("./Schema/SchemaFieldObject");
 const SchemaJson_1 = require("./Schema/SchemaJson");
 const Switch_1 = require("./Switch");
+const Lang_1 = require("../../../Lang/Lang");
 /**
  * VtsSchemaForm - a form generated from a vts schema description of an object: one field per item (input,
  * switch, select, nested object, JSON for the rest), "Edit as JSON", unknown keys of the value are kept.
@@ -75,10 +76,10 @@ class VtsSchemaForm extends Widget_1.Widget {
         this._readOnly = options.readOnly === true;
         this._rawRows = options.rawRows ?? 14;
         this._texts = {
-            noSchema: options.texts?.noSchema ?? 'No form for this data, edit it as JSON.',
-            noFields: options.texts?.noFields ?? 'No parameters.',
-            raw: options.texts?.raw ?? 'Edit as JSON',
-            notObject: options.texts?.notObject ?? 'a JSON object {...} is expected'
+            noSchema: options.texts?.noSchema ?? Lang_1.Lang.t('No form for this data, edit it as JSON.'),
+            noFields: options.texts?.noFields ?? Lang_1.Lang.t('No parameters.'),
+            raw: options.texts?.raw ?? Lang_1.Lang.t('Edit as JSON'),
+            notObject: options.texts?.notObject ?? Lang_1.Lang.t('a JSON object {...} is expected')
         };
         this._items = VtsSchemaForm.objectItems(options.schema);
         const value = options.value ?? {};

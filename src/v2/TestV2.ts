@@ -1,3 +1,10 @@
+import {ActionList} from './Base/Content/List/ActionList';
+import {BadgeType} from './Base/Content/Badge/Badge';
+import {DashboardGrid, DashboardSize} from './Base/Content/Dashboard/DashboardGrid';
+import {StatTile} from './Base/Content/Dashboard/StatTile';
+import {Lang} from './Lang/Lang';
+import {LangPack} from './Lang/LangPack';
+import {BAMBOOO_TEXTS_DE} from './Lang/Texts/BamboooTextsDe';
 import {ButtonClass} from './Base/Content/Button/ButtonClass';
 import {ButtonDefault} from './Base/Content/Button/ButtonDefault';
 import {Card, CardBodyType, CardType} from './Base/Content/Card/Card';
@@ -120,6 +127,53 @@ new EmptyState({
         Toast.info('Neu geladen');
     }
 }).appendTo(emptyCard.getBodyElement());
+
+// Demo: v2 DashboardGrid / StatTile / ActionList / LangPack -----------------------------------------------------------
+
+Lang.init([
+    new LangPack({className: 'Lang_EN', langCode: 'en', title: 'English', countryCode: 'US'}),
+    new LangPack({className: 'Lang_DE', langCode: 'de', title: 'Deutsch', countryCode: 'DE', texts: [BAMBOOO_TEXTS_DE]})
+]);
+
+const dashRow = jQuery('<div id="demo-dashboard" style="max-width: 1100px; margin: 24px auto;"></div>').appendTo('body');
+const dashBar = jQuery('<div class="d-flex gap-2 mb-2"></div>').appendTo(dashRow);
+const dashOut = jQuery('<pre class="small bg-body-tertiary p-2 mt-2" id="demo-dashboard-out"></pre>');
+const dashTasks = new ActionList({emptyText: 'Keine Aufgaben'});
+
+dashTasks.setItems([
+    {id: 't1', title: 'Bestellung C-3 freigeben', subtitle: 'Freigabe', badges: [{text: 'offen', type: BadgeType.primary}], meta: 'überfällig', metaAlert: true, onClick: (): void => {
+        Toast.info('t1');
+    }, actions: [{title: 'Übernehmen', icon: 'fa-solid fa-hand', iconOnly: true, onClick: (): void => {
+        Toast.success('übernommen');
+    }}]},
+    {id: 't2', title: '3 Urlaubstage genehmigen', subtitle: 'Urlaubsantrag', meta: 'heute 14:00'}
+]);
+
+const dashTaskCard = new Card({title: 'ActionList'});
+dashTasks.appendTo(dashTaskCard.getBodyElement());
+
+const dashGrid = new DashboardGrid({
+    items: [
+        {id: 'running', size: DashboardSize.S, title: 'Running', content: new StatTile({label: 'Laufend', value: 42, icon: 'fa-solid fa-gears', trend: {delta: 5, text: 'zu gestern'}})},
+        {id: 'failed', size: DashboardSize.S, title: 'Failed', content: new StatTile({label: 'Fehler', value: 3, icon: 'fa-solid fa-triangle-exclamation', color: 'danger', trend: {delta: 2, good: 'down'}})},
+        {id: 'tasks', size: DashboardSize.M, title: 'Tasks', content: dashTaskCard}
+    ],
+    onLayoutChange: (layout): void => {
+        dashOut.text(JSON.stringify(layout));
+    }
+});
+
+new ButtonDefault({title: 'Edit layout', btnClass: ButtonClass.default}).appendTo(dashBar);
+dashBar.find('button').last().on('click', (): void => {
+    dashGrid.setEditable(!dashGrid.isEditable());
+});
+new ButtonDefault({title: 'Deutsch / English', btnClass: ButtonClass.default}).appendTo(dashBar);
+dashBar.find('button').last().on('click', (): void => {
+    Lang.use(Lang.i().getCurrentLang()?.getLangCode() === 'de' ? 'Lang_EN' : 'Lang_DE');
+    Toast.info(Lang.t('Save'));
+});
+dashGrid.appendTo(dashRow);
+dashOut.text(JSON.stringify(dashGrid.getLayout())).appendTo(dashRow);
 
 // Demo: v2 FormDesigner / VtsSchemaForm ------------------------------------------------------------------------------
 

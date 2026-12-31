@@ -9,6 +9,7 @@ const Multiple_1 = require("./Multiple");
 const Select_1 = require("./Select");
 const Switch_1 = require("./Switch");
 const Textarea_1 = require("./Textarea");
+const Lang_1 = require("../../../Lang/Lang");
 /**
  * Field types of a form spec
  */
@@ -353,18 +354,18 @@ class FormRenderer extends Widget_1.Widget {
         const empty = value === undefined || value === false && spec.type === FormFieldSpecType.boolean ||
             Array.isArray(value) && value.length === 0;
         if (empty) {
-            return spec.required === true && spec.readOnly !== true ? 'Required' : null;
+            return spec.required === true && spec.readOnly !== true ? Lang_1.Lang.t('Required') : null;
         }
         switch (spec.type) {
             case FormFieldSpecType.number:
                 if (typeof value !== 'number') {
-                    return 'Expected a number';
+                    return Lang_1.Lang.t('Expected a number');
                 }
                 if (spec.min !== undefined && value < spec.min) {
-                    return `At least ${spec.min}`;
+                    return Lang_1.Lang.t('At least %s', spec.min);
                 }
                 if (spec.max !== undefined && value > spec.max) {
-                    return `At most ${spec.max}`;
+                    return Lang_1.Lang.t('At most %s', spec.max);
                 }
                 break;
             case FormFieldSpecType.text:
@@ -372,15 +373,15 @@ class FormRenderer extends Widget_1.Widget {
             case FormFieldSpecType.user: {
                 const text = `${value}`;
                 if (spec.min !== undefined && text.length < spec.min) {
-                    return `At least ${spec.min} characters`;
+                    return Lang_1.Lang.t('At least %s characters', spec.min);
                 }
                 if (spec.max !== undefined && text.length > spec.max) {
-                    return `At most ${spec.max} characters`;
+                    return Lang_1.Lang.t('At most %s characters', spec.max);
                 }
                 if (spec.pattern !== undefined) {
                     try {
                         if (!new RegExp(spec.pattern, 'u').test(text)) {
-                            return 'Invalid format';
+                            return Lang_1.Lang.t('Invalid format');
                         }
                     }
                     catch {
@@ -393,10 +394,10 @@ class FormRenderer extends Widget_1.Widget {
             case FormFieldSpecType.file: {
                 const count = value.length;
                 if (spec.min !== undefined && count < spec.min) {
-                    return `Choose at least ${spec.min}`;
+                    return Lang_1.Lang.t('Choose at least %s', spec.min);
                 }
                 if (spec.max !== undefined && count > spec.max) {
-                    return `Choose at most ${spec.max}`;
+                    return Lang_1.Lang.t('Choose at most %s', spec.max);
                 }
                 if (spec.type === FormFieldSpecType.file) {
                     const input = entry.group.getElement().find('input[type=file]');
@@ -409,10 +410,10 @@ class FormRenderer extends Widget_1.Widget {
             case FormFieldSpecType.date:
             case FormFieldSpecType.datetime:
                 if (spec.min !== undefined && value < spec.min) {
-                    return 'Date is too early';
+                    return Lang_1.Lang.t('Date is too early');
                 }
                 if (spec.max !== undefined && value > spec.max) {
-                    return 'Date is too late';
+                    return Lang_1.Lang.t('Date is too late');
                 }
                 break;
         }
@@ -547,7 +548,7 @@ class FormRenderer extends Widget_1.Widget {
                 input.appendTo(group);
                 entry = this._entryOf(spec, group, input, () => input.getValue() === '' ? undefined : input.getValue(), (v) => input.setValue(v === null || v === undefined ? '' : `${v}`));
                 if (spec.placeholder === undefined && spec.type === FormFieldSpecType.user) {
-                    input.setPlaceholder('User name');
+                    input.setPlaceholder(Lang_1.Lang.t('User name'));
                 }
             }
         }

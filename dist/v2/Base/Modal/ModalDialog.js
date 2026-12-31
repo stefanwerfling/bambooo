@@ -273,7 +273,7 @@ class ModalDialog extends Widget_1.Widget {
      * @param {string} title
      * @returns {ButtonDefault}
      */
-    addButtonClose(title = 'Close') {
+    addButtonClose(title = Lang_1.Lang.t('Close')) {
         this._btnClose = new ButtonDefault_1.ButtonDefault({
             title: title,
             btnClass: ButtonClass_1.ButtonClass.default,
@@ -302,7 +302,7 @@ class ModalDialog extends Widget_1.Widget {
      * @param {boolean} showLoading
      * @returns {ButtonDefault}
      */
-    addButtonSave(title = 'Save', showLoading = false) {
+    addButtonSave(title = Lang_1.Lang.t('Save'), showLoading = false) {
         this._btnSave = new ButtonDefault_1.ButtonDefault({
             title: title,
             btnClass: ButtonClass_1.ButtonClass.primary,

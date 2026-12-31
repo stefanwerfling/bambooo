@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FileInput = void 0;
 const Widget_1 = require("../../Widget");
+const Lang_1 = require("../../../Lang/Lang");
 /**
  * FileInput - a plain `<input type="file">` returning the chosen `File`s, with size / count / type checks
  * (no upload, no Dropzone).
@@ -128,14 +129,14 @@ class FileInput extends Widget_1.Widget {
      */
     validate(files = this.getFiles()) {
         if (this._maxFiles > 0 && files.length > this._maxFiles) {
-            return `At most ${this._maxFiles} files`;
+            return Lang_1.Lang.t('At most %s files', this._maxFiles);
         }
         for (const file of files) {
             if (!this.isAccepted(file)) {
-                return `File type not allowed: ${file.name}`;
+                return Lang_1.Lang.t('File type not allowed: %s', file.name);
             }
             if (this._maxSize > 0 && file.size > this._maxSize) {
-                return `File too large: ${file.name}`;
+                return Lang_1.Lang.t('File too large: %s', file.name);
             }
         }
         return null;
