@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SchemaFieldFactory = void 0;
+const Lang_1 = require("../../../../Lang/Lang");
 const SchemaFieldInput_1 = require("./SchemaFieldInput");
 const SchemaFieldJson_1 = require("./SchemaFieldJson");
 const SchemaFieldObject_1 = require("./SchemaFieldObject");
@@ -21,9 +22,10 @@ class SchemaFieldFactory {
      * @param {boolean} readOnly
      * @param {SchemaFieldCustomFn} [custom] own fields of the app (also for nested objects)
      * @param {SchemaFieldLabelFn} [label] readable labels
+     * @param {SchemaValueLabelFn} [valueLabel] readable labels of choices
      * @returns {SchemaField}
      */
-    static create(path, desc, value, readOnly, custom, label) {
+    static create(path, desc, value, readOnly, custom, label, valueLabel) {
         const optional = desc.optional === true;
         const own = custom?.(path, desc, value, readOnly) ?? null;
         if (own !== null) {
@@ -36,19 +38,20 @@ class SchemaFieldFactory {
                 return new SchemaFieldInput_1.SchemaFieldInput(path, true, optional, false, value, readOnly);
             case 'boolean':
                 if (optional) {
-                    return new SchemaFieldSelect_1.SchemaFieldSelect([['true', true], ['false', false]], true, value, readOnly);
+                    return new SchemaFieldSelect_1.SchemaFieldSelect([[Lang_1.Lang.t('yes'), true], [Lang_1.Lang.t('no'), false]], true, value, readOnly);
                 }
                 return new SchemaFieldSwitch_1.SchemaFieldSwitch(value, readOnly);
             case 'enum':
                 if (desc.values !== undefined && !Array.isArray(desc.values)) {
-                    return new SchemaFieldSelect_1.SchemaFieldSelect(Object.keys(desc.values).map((v) => [v, SchemaFieldFactory._enumValue(v, value)]), optional, value, readOnly);
+                    const keys = Object.keys(desc.values);
+                    return new SchemaFieldSelect_1.SchemaFieldSelect(keys.map((v) => [valueLabel?.(path, v, keys) ?? v, SchemaFieldFactory._enumValue(v, value)]), optional, value, readOnly);
                 }
                 break;
             case 'equal':
                 return new SchemaFieldSelect_1.SchemaFieldSelect([[JSON.stringify(desc.value), desc.value]], optional, value, readOnly);
             case 'object':
                 if (desc.items !== undefined && !SchemaFieldFactory.isDescription(desc.items)) {
-                    return new SchemaFieldObject_1.SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label);
+                    return new SchemaFieldObject_1.SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label, valueLabel);
                 }
                 break;
             case 'or':

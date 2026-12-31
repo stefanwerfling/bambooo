@@ -9,6 +9,11 @@ export type SchemaFieldCustomFn = (path: string, desc: SchemaDescription, value:
  */
 export type SchemaFieldLabelFn = (path: string, key: string) => string | null;
 /**
+ * Readable label of a choice (enum value) of a field; values are all choices of the field, e.g. to tell enums
+ * apart (null: the value is shown)
+ */
+export type SchemaValueLabelFn = (path: string, value: string, values: string[]) => string | null;
+/**
  * SchemaFieldFactory - field for a schema description:
  * string / number -> input, boolean -> switch (select with "not set" when optional), enum / equal -> select,
  * object -> nested fields, "or" of null and one scalar -> nullable input, everything else (array, object2, unions,
@@ -23,9 +28,10 @@ export declare class SchemaFieldFactory {
      * @param {boolean} readOnly
      * @param {SchemaFieldCustomFn} [custom] own fields of the app (also for nested objects)
      * @param {SchemaFieldLabelFn} [label] readable labels
+     * @param {SchemaValueLabelFn} [valueLabel] readable labels of choices
      * @returns {SchemaField}
      */
-    static create(path: string, desc: SchemaDescription, value: unknown, readOnly: boolean, custom?: SchemaFieldCustomFn, label?: SchemaFieldLabelFn): SchemaField;
+    static create(path: string, desc: SchemaDescription, value: unknown, readOnly: boolean, custom?: SchemaFieldCustomFn, label?: SchemaFieldLabelFn, valueLabel?: SchemaValueLabelFn): SchemaField;
     /**
      * A single description (array items) instead of an item record
      * @param {unknown} items

@@ -1,7 +1,7 @@
 import { Widget, WidgetOptions } from '../../Widget';
 import { SchemaDescription } from './Schema/SchemaDescription';
 import { SchemaField } from './Schema/SchemaField';
-import { SchemaFieldCustomFn, SchemaFieldLabelFn } from './Schema/SchemaFieldFactory';
+import { SchemaFieldCustomFn, SchemaFieldLabelFn, SchemaValueLabelFn } from './Schema/SchemaFieldFactory';
 /**
  * VtsSchemaForm options
  */
@@ -31,6 +31,10 @@ export type VtsSchemaFormOptions = WidgetOptions & {
      * readable labels of fields by path (default: the key)
      */
     labelFn?: SchemaFieldLabelFn;
+    /**
+     * readable labels of choices (enum values; default: the value)
+     */
+    valueLabelFn?: SchemaValueLabelFn;
     /**
      * Texts
      */
@@ -95,6 +99,12 @@ export declare class VtsSchemaForm extends Widget {
      * @member {SchemaFieldLabelFn|undefined}
      */
     protected _labelFn: SchemaFieldLabelFn | undefined;
+    /**
+     * readable labels of choices
+     * @protected
+     * @member {SchemaValueLabelFn|undefined}
+     */
+    protected _valueLabelFn: SchemaValueLabelFn | undefined;
     /**
      * texts
      * @protected

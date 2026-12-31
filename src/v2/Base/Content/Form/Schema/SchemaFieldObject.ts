@@ -1,6 +1,6 @@
 import {SchemaDescription} from './SchemaDescription';
 import {SchemaField} from './SchemaField';
-import {SchemaFieldCustomFn, SchemaFieldFactory, SchemaFieldLabelFn} from './SchemaFieldFactory';
+import {SchemaFieldCustomFn, SchemaFieldFactory, SchemaFieldLabelFn, SchemaValueLabelFn} from './SchemaFieldFactory';
 import {SchemaJson} from './SchemaJson';
 
 /**
@@ -39,6 +39,7 @@ export class SchemaFieldObject implements SchemaField {
      * @param {boolean} nested draw a line beside the fields
      * @param {SchemaFieldCustomFn} [custom] own fields of the app
      * @param {SchemaFieldLabelFn} [labelFn] readable labels
+     * @param {SchemaValueLabelFn} [valueLabelFn] readable labels of choices
      */
     public constructor(
         protected readonly _path: string,
@@ -48,7 +49,8 @@ export class SchemaFieldObject implements SchemaField {
         readOnly: boolean,
         nested: boolean,
         custom?: SchemaFieldCustomFn,
-        labelFn?: SchemaFieldLabelFn
+        labelFn?: SchemaFieldLabelFn,
+        valueLabelFn?: SchemaValueLabelFn
     ) {
         this._original = SchemaJson.isObject(value) ? JSON.parse(JSON.stringify(value)) as Record<string, unknown> : {};
         this._element = jQuery('<div/>');
@@ -59,7 +61,7 @@ export class SchemaFieldObject implements SchemaField {
 
         for (const [key, desc] of Object.entries(items)) {
             const path = _path === '' ? key : `${_path}.${key}`;
-            const field = SchemaFieldFactory.create(path, desc, this._original[key], readOnly, custom, labelFn);
+            const field = SchemaFieldFactory.create(path, desc, this._original[key], readOnly, custom, labelFn, valueLabelFn);
             const group = jQuery('<div class="mb-3"/>').attr('data-key', key).appendTo(this._element);
             const label = jQuery('<label class="form-label"/>').text(labelFn?.(path, key) ?? key).appendTo(group);
 

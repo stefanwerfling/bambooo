@@ -134,5 +134,6 @@ exports.BAMBOOO_TEXTS_DE = {
     'Value': 'Wert',
     'No values.': 'Keine Werte.',
     '%d items': '%d Einträge',
-    '%d more': '%d weitere'
+    '%d more': '%d weitere',
+    '- not set -': '- nicht gesetzt -'
 };

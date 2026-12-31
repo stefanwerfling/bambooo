@@ -1,7 +1,7 @@
 import {Widget, WidgetOptions} from '../../Widget';
 import {SchemaDescription} from './Schema/SchemaDescription';
 import {SchemaField} from './Schema/SchemaField';
-import {SchemaFieldCustomFn, SchemaFieldFactory, SchemaFieldLabelFn} from './Schema/SchemaFieldFactory';
+import {SchemaFieldCustomFn, SchemaFieldFactory, SchemaFieldLabelFn, SchemaValueLabelFn} from './Schema/SchemaFieldFactory';
 import {SchemaFieldJson} from './Schema/SchemaFieldJson';
 import {SchemaFieldObject} from './Schema/SchemaFieldObject';
 import {SchemaJson} from './Schema/SchemaJson';
@@ -43,6 +43,11 @@ export type VtsSchemaFormOptions = WidgetOptions & {
      * readable labels of fields by path (default: the key)
      */
     labelFn?: SchemaFieldLabelFn;
+
+    /**
+     * readable labels of choices (enum values; default: the value)
+     */
+    valueLabelFn?: SchemaValueLabelFn;
 
     /**
      * Texts
@@ -119,6 +124,13 @@ export class VtsSchemaForm extends Widget {
     protected _labelFn: SchemaFieldLabelFn|undefined;
 
     /**
+     * readable labels of choices
+     * @protected
+     * @member {SchemaValueLabelFn|undefined}
+     */
+    protected _valueLabelFn: SchemaValueLabelFn|undefined;
+
+    /**
      * texts
      * @protected
      */
@@ -153,6 +165,7 @@ export class VtsSchemaForm extends Widget {
         this._rawRows = options.rawRows ?? 14;
         this._fieldFactory = options.fieldFactory;
         this._labelFn = options.labelFn;
+        this._valueLabelFn = options.valueLabelFn;
         this._texts = {
             noSchema: options.texts?.noSchema ?? Lang.t('No form for this data, edit it as JSON.'),
             noFields: options.texts?.noFields ?? Lang.t('No parameters.'),
@@ -174,7 +187,7 @@ export class VtsSchemaForm extends Widget {
             return;
         }
 
-        this._field = new SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory, this._labelFn);
+        this._field = new SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory, this._labelFn, this._valueLabelFn);
 
         if (Object.keys(this._items).length === 0) {
             this._container.append(jQuery('<div class="text-body-secondary"/>').text(this._texts.noFields));
@@ -238,7 +251,7 @@ export class VtsSchemaForm extends Widget {
         if (raw || this._items === null) {
             this._field = new SchemaFieldJson('value', false, value, this._readOnly, this._rawRows);
         } else {
-            this._field = new SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory, this._labelFn);
+            this._field = new SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory, this._labelFn, this._valueLabelFn);
         }
 
         this._container.append(this._field.getElement());

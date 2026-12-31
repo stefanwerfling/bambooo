@@ -138,5 +138,6 @@ export const BAMBOOO_TEXTS_DE: Readonly<Record<string, string>> = {
     'Value': 'Wert',
     'No values.': 'Keine Werte.',
     '%d items': '%d Einträge',
-    '%d more': '%d weitere'
+    '%d more': '%d weitere',
+    '- not set -': '- nicht gesetzt -'
 };

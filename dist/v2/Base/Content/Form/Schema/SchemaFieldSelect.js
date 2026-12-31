@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SchemaFieldSelect = void 0;
+const Lang_1 = require("../../../../Lang/Lang");
 const Select_1 = require("../Select");
 /**
  * Choice field (enum, boolean with "not set", equal constants); option keys map to the values
@@ -32,7 +33,7 @@ class SchemaFieldSelect {
     constructor(choices, unset, value, readOnly) {
         const options = [];
         if (unset) {
-            options.push({ key: SchemaFieldSelect.UNSET, value: '- not set -' });
+            options.push({ key: SchemaFieldSelect.UNSET, value: Lang_1.Lang.t('- not set -') });
             this._values.set(SchemaFieldSelect.UNSET, undefined);
         }
         let selected = unset ? SchemaFieldSelect.UNSET : '';

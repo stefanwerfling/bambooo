@@ -1,3 +1,4 @@
+import {Lang} from '../../../../Lang/Lang';
 import {Select, SelectOption} from '../Select';
 import {SchemaField} from './SchemaField';
 
@@ -36,7 +37,7 @@ export class SchemaFieldSelect implements SchemaField {
         const options: SelectOption[] = [];
 
         if (unset) {
-            options.push({key: SchemaFieldSelect.UNSET, value: '- not set -'});
+            options.push({key: SchemaFieldSelect.UNSET, value: Lang.t('- not set -')});
             this._values.set(SchemaFieldSelect.UNSET, undefined);
         }
 

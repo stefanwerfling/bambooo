@@ -1,3 +1,4 @@
+import {Lang} from '../../../../Lang/Lang';
 import {SchemaDescription} from './SchemaDescription';
 import {SchemaField} from './SchemaField';
 import {SchemaFieldInput} from './SchemaFieldInput';
@@ -17,6 +18,12 @@ export type SchemaFieldCustomFn = (path: string, desc: SchemaDescription, value:
 export type SchemaFieldLabelFn = (path: string, key: string) => string|null;
 
 /**
+ * Readable label of a choice (enum value) of a field; values are all choices of the field, e.g. to tell enums
+ * apart (null: the value is shown)
+ */
+export type SchemaValueLabelFn = (path: string, value: string, values: string[]) => string|null;
+
+/**
  * SchemaFieldFactory - field for a schema description:
  * string / number -> input, boolean -> switch (select with "not set" when optional), enum / equal -> select,
  * object -> nested fields, "or" of null and one scalar -> nullable input, everything else (array, object2, unions,
@@ -32,9 +39,18 @@ export class SchemaFieldFactory {
      * @param {boolean} readOnly
      * @param {SchemaFieldCustomFn} [custom] own fields of the app (also for nested objects)
      * @param {SchemaFieldLabelFn} [label] readable labels
+     * @param {SchemaValueLabelFn} [valueLabel] readable labels of choices
      * @returns {SchemaField}
      */
-    public static create(path: string, desc: SchemaDescription, value: unknown, readOnly: boolean, custom?: SchemaFieldCustomFn, label?: SchemaFieldLabelFn): SchemaField {
+    public static create(
+        path: string,
+        desc: SchemaDescription,
+        value: unknown,
+        readOnly: boolean,
+        custom?: SchemaFieldCustomFn,
+        label?: SchemaFieldLabelFn,
+        valueLabel?: SchemaValueLabelFn
+    ): SchemaField {
         const optional = desc.optional === true;
         const own = custom?.(path, desc, value, readOnly) ?? null;
 
@@ -51,15 +67,17 @@ export class SchemaFieldFactory {
 
             case 'boolean':
                 if (optional) {
-                    return new SchemaFieldSelect([['true', true], ['false', false]], true, value, readOnly);
+                    return new SchemaFieldSelect([[Lang.t('yes'), true], [Lang.t('no'), false]], true, value, readOnly);
                 }
 
                 return new SchemaFieldSwitch(value, readOnly);
 
             case 'enum':
                 if (desc.values !== undefined && !Array.isArray(desc.values)) {
+                    const keys = Object.keys(desc.values);
+
                     return new SchemaFieldSelect(
-                        Object.keys(desc.values).map((v: string): [string, unknown] => [v, SchemaFieldFactory._enumValue(v, value)]),
+                        keys.map((v: string): [string, unknown] => [valueLabel?.(path, v, keys) ?? v, SchemaFieldFactory._enumValue(v, value)]),
                         optional,
                         value,
                         readOnly
@@ -72,7 +90,7 @@ export class SchemaFieldFactory {
 
             case 'object':
                 if (desc.items !== undefined && !SchemaFieldFactory.isDescription(desc.items)) {
-                    return new SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label);
+                    return new SchemaFieldObject(path, desc.items, optional, value, readOnly, true, custom, label, valueLabel);
                 }
                 break;
 
