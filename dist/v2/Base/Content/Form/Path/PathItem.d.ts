@@ -26,6 +26,10 @@ export type PathItem = {
      * not always set
      */
     partial?: boolean;
+    /**
+     * example value (e.g. of a test run), shown muted beside the name
+     */
+    sample?: string;
 };
 /**
  * Texts and icons of path widgets

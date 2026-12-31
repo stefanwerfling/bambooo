@@ -113,7 +113,7 @@ export declare class PathMenu {
      */
     find(path: string): PathItem | undefined;
     /**
-     * Filter the rows (path, label, description)
+     * Filter the rows (path, label, description, sample)
      * @param {string} text
      */
     filter(text: string): void;

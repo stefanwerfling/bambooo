@@ -132,7 +132,7 @@ class PathMenu {
         return this._items.find((i) => i.path === path);
     }
     /**
-     * Filter the rows (path, label, description)
+     * Filter the rows (path, label, description, sample)
      * @param {string} text
      */
     filter(text) {
@@ -253,7 +253,7 @@ class PathMenu {
     _render() {
         this._list.empty();
         const filter = this._filter;
-        this._shown = filter === '' ? this._items : this._items.filter((i) => `${i.path} ${i.label ?? ''} ${i.description ?? ''}`.toLowerCase().includes(filter));
+        this._shown = filter === '' ? this._items : this._items.filter((i) => `${i.path} ${i.label ?? ''} ${i.description ?? ''} ${i.sample ?? ''}`.toLowerCase().includes(filter));
         if (this._shown.length === 0) {
             jQuery('<div class="px-3 py-2 small text-body-secondary"/>')
                 .text(this._items.length === 0 ? this._options.texts?.empty ?? Lang_1.Lang.t('No values known here.') : this._options.texts?.noMatch ?? Lang_1.Lang.t('No match.'))
@@ -287,6 +287,9 @@ class PathMenu {
         if (item.label !== undefined && item.label !== parts[parts.length - 1]) {
             jQuery('<span class="text-body-secondary ms-2"/>').text(item.label).appendTo(main);
         }
+        if (item.sample !== undefined) {
+            jQuery('<span class="small font-monospace text-body-secondary text-truncate bambooo-path-sample"/>').text(item.sample).attr('title', item.sample).appendTo(row);
+        }
         if (item.partial === true) {
             jQuery('<span class="badge rounded-pill bambooo-path-partial"/>').text(this._options.texts?.partial ?? Lang_1.Lang.t('not always set')).appendTo(row);
         }
@@ -317,6 +320,7 @@ class PathMenu {
         }
         jQuery('<style />').attr('id', PathMenu.STYLE_ID).text([
             '.bambooo-path-host{position:relative}',
+            '.bambooo-path-sample{max-width:12rem}',
             '.bambooo-path-menu{position:absolute;left:0;right:0;top:100%;z-index:1060;max-height:320px;overflow:auto;padding:.5rem 0;margin-top:.25rem;border-radius:.5rem}',
             '.bambooo-path-row{font-size:.875rem;padding-top:.35rem;padding-bottom:.35rem;white-space:nowrap}',
             '.bambooo-path-row.active,.bambooo-path-row:active{background:var(--bs-primary-bg-subtle);color:var(--bs-body-color)}',

@@ -177,7 +177,7 @@ export class PathMenu {
     }
 
     /**
-     * Filter the rows (path, label, description)
+     * Filter the rows (path, label, description, sample)
      * @param {string} text
      */
     public filter(text: string): void {
@@ -326,7 +326,7 @@ export class PathMenu {
 
         const filter = this._filter;
 
-        this._shown = filter === '' ? this._items : this._items.filter((i: PathItem): boolean => `${i.path} ${i.label ?? ''} ${i.description ?? ''}`.toLowerCase().includes(filter));
+        this._shown = filter === '' ? this._items : this._items.filter((i: PathItem): boolean => `${i.path} ${i.label ?? ''} ${i.description ?? ''} ${i.sample ?? ''}`.toLowerCase().includes(filter));
 
         if (this._shown.length === 0) {
             jQuery('<div class="px-3 py-2 small text-body-secondary"/>')
@@ -370,6 +370,10 @@ export class PathMenu {
             jQuery('<span class="text-body-secondary ms-2"/>').text(item.label).appendTo(main);
         }
 
+        if (item.sample !== undefined) {
+            jQuery('<span class="small font-monospace text-body-secondary text-truncate bambooo-path-sample"/>').text(item.sample).attr('title', item.sample).appendTo(row);
+        }
+
         if (item.partial === true) {
             jQuery('<span class="badge rounded-pill bambooo-path-partial"/>').text(this._options.texts?.partial ?? Lang.t('not always set')).appendTo(row);
         }
@@ -408,6 +412,7 @@ export class PathMenu {
 
         jQuery('<style />').attr('id', PathMenu.STYLE_ID).text([
             '.bambooo-path-host{position:relative}',
+            '.bambooo-path-sample{max-width:12rem}',
             '.bambooo-path-menu{position:absolute;left:0;right:0;top:100%;z-index:1060;max-height:320px;overflow:auto;padding:.5rem 0;margin-top:.25rem;border-radius:.5rem}',
             '.bambooo-path-row{font-size:.875rem;padding-top:.35rem;padding-bottom:.35rem;white-space:nowrap}',
             '.bambooo-path-row.active,.bambooo-path-row:active{background:var(--bs-primary-bg-subtle);color:var(--bs-body-color)}',
