@@ -102,5 +102,14 @@ exports.BAMBOOO_TEXTS_DE = {
     'Move later': 'Nach hinten',
     'Size S': 'Größe S (ein Viertel)',
     'Size M': 'Größe M (halbe Breite)',
-    'Size L': 'Größe L (volle Breite)'
+    'Size L': 'Größe L (volle Breite)',
+    // path widgets (PathPicker, PathListInput, TemplateInput)
+    'Search values': 'Werte suchen',
+    'No values known here.': 'Hier sind keine Werte bekannt.',
+    'No match.': 'Kein Treffer.',
+    'not always set': 'nicht immer gesetzt',
+    'Choose a value': 'Wert auswählen',
+    'Not known here - check the path.': 'Hier nicht bekannt – Pfad prüfen.',
+    'Add a value…': 'Wert hinzufügen…',
+    'Insert a value': 'Wert einfügen'
 };

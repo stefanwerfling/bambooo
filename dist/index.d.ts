@@ -156,9 +156,14 @@ export { FileInputChangeFn as FileInputChangeFn2, FileInputOptions as FileInputO
 export { FormFieldSpecType as FormFieldSpecType2, FormFieldSpecOption as FormFieldSpecOption2, FormFieldSpecCondition as FormFieldSpecCondition2, FormFieldSpec as FormFieldSpec2, FormFieldError as FormFieldError2, FormRendererChangeFn as FormRendererChangeFn2, FormRendererOptions as FormRendererOptions2, FormRenderer as FormRenderer2 } from './v2/Base/Content/Form/FormRenderer.js';
 export { FormDesignerProblem as FormDesignerProblem2, FormDesignerChangeFn as FormDesignerChangeFn2, FormDesignerOptions as FormDesignerOptions2, FormDesigner as FormDesigner2 } from './v2/Base/Content/Form/FormDesigner.js';
 export { VtsSchemaFormOptions as VtsSchemaFormOptions2, VtsSchemaForm as VtsSchemaForm2 } from './v2/Base/Content/Form/VtsSchemaForm.js';
+export { PathItem as PathItem2, PathTexts as PathTexts2 } from './v2/Base/Content/Form/Path/PathItem.js';
+export { PathMenuPickFn as PathMenuPickFn2, PathMenuOptions as PathMenuOptions2, PathMenu as PathMenu2 } from './v2/Base/Content/Form/Path/PathMenu.js';
+export { PathPickerChangeFn as PathPickerChangeFn2, PathPickerOptions as PathPickerOptions2, PathPicker as PathPicker2 } from './v2/Base/Content/Form/Path/PathPicker.js';
+export { PathListInputOptions as PathListInputOptions2, PathListInput as PathListInput2 } from './v2/Base/Content/Form/Path/PathListInput.js';
+export { TemplateTokenFn as TemplateTokenFn2, TemplateTokenTextFn as TemplateTokenTextFn2, TemplateInputOptions as TemplateInputOptions2, TemplateInput as TemplateInput2 } from './v2/Base/Content/Form/Path/TemplateInput.js';
 export { SchemaDescription as SchemaDescription2 } from './v2/Base/Content/Form/Schema/SchemaDescription.js';
 export { SchemaField as SchemaField2 } from './v2/Base/Content/Form/Schema/SchemaField.js';
-export { SchemaFieldFactory as SchemaFieldFactory2 } from './v2/Base/Content/Form/Schema/SchemaFieldFactory.js';
+export { SchemaFieldCustomFn as SchemaFieldCustomFn2, SchemaFieldFactory as SchemaFieldFactory2 } from './v2/Base/Content/Form/Schema/SchemaFieldFactory.js';
 export { SchemaFieldInput as SchemaFieldInput2 } from './v2/Base/Content/Form/Schema/SchemaFieldInput.js';
 export { SchemaFieldJson as SchemaFieldJson2 } from './v2/Base/Content/Form/Schema/SchemaFieldJson.js';
 export { SchemaFieldObject as SchemaFieldObject2 } from './v2/Base/Content/Form/Schema/SchemaFieldObject.js';

@@ -1,5 +1,6 @@
 import { SchemaDescription } from './SchemaDescription';
 import { SchemaField } from './SchemaField';
+import { SchemaFieldCustomFn } from './SchemaFieldFactory';
 /**
  * Object field: one labeled field per schema item; keys of the value the schema does not know are kept
  */
@@ -32,8 +33,9 @@ export declare class SchemaFieldObject implements SchemaField {
      * @param {unknown} value
      * @param {boolean} readOnly
      * @param {boolean} nested draw a line beside the fields
+     * @param {SchemaFieldCustomFn} [custom] own fields of the app
      */
-    constructor(_path: string, items: Record<string, SchemaDescription>, _optional: boolean, value: unknown, readOnly: boolean, nested: boolean);
+    constructor(_path: string, items: Record<string, SchemaDescription>, _optional: boolean, value: unknown, readOnly: boolean, nested: boolean, custom?: SchemaFieldCustomFn);
     /**
      * Element
      * @returns {JQuery}

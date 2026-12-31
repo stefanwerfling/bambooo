@@ -51,6 +51,12 @@ class VtsSchemaForm extends Widget_1.Widget {
      */
     _rawRows;
     /**
+     * own fields of the app
+     * @protected
+     * @member {SchemaFieldCustomFn|undefined}
+     */
+    _fieldFactory;
+    /**
      * texts
      * @protected
      */
@@ -75,6 +81,7 @@ class VtsSchemaForm extends Widget_1.Widget {
         super(options);
         this._readOnly = options.readOnly === true;
         this._rawRows = options.rawRows ?? 14;
+        this._fieldFactory = options.fieldFactory;
         this._texts = {
             noSchema: options.texts?.noSchema ?? Lang_1.Lang.t('No form for this data, edit it as JSON.'),
             noFields: options.texts?.noFields ?? Lang_1.Lang.t('No parameters.'),
@@ -92,7 +99,7 @@ class VtsSchemaForm extends Widget_1.Widget {
             this._container.append(this._field.getElement());
             return;
         }
-        this._field = new SchemaFieldObject_1.SchemaFieldObject('', this._items, false, value, this._readOnly, false);
+        this._field = new SchemaFieldObject_1.SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory);
         if (Object.keys(this._items).length === 0) {
             this._container.append(jQuery('<div class="text-body-secondary"/>').text(this._texts.noFields));
             return;
@@ -145,7 +152,7 @@ class VtsSchemaForm extends Widget_1.Widget {
             this._field = new SchemaFieldJson_1.SchemaFieldJson('value', false, value, this._readOnly, this._rawRows);
         }
         else {
-            this._field = new SchemaFieldObject_1.SchemaFieldObject('', this._items, false, value, this._readOnly, false);
+            this._field = new SchemaFieldObject_1.SchemaFieldObject('', this._items, false, value, this._readOnly, false, this._fieldFactory);
         }
         this._container.append(this._field.getElement());
         return true;

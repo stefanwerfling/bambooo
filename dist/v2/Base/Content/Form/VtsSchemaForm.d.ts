@@ -1,6 +1,7 @@
 import { Widget, WidgetOptions } from '../../Widget';
 import { SchemaDescription } from './Schema/SchemaDescription';
 import { SchemaField } from './Schema/SchemaField';
+import { SchemaFieldCustomFn } from './Schema/SchemaFieldFactory';
 /**
  * VtsSchemaForm options
  */
@@ -22,6 +23,10 @@ export type VtsSchemaFormOptions = WidgetOptions & {
      * Rows of the JSON textarea, default 14
      */
     rawRows?: number;
+    /**
+     * Own fields for paths (e.g. pickers), null keeps the generated one
+     */
+    fieldFactory?: SchemaFieldCustomFn;
     /**
      * Texts
      */
@@ -74,6 +79,12 @@ export declare class VtsSchemaForm extends Widget {
      * @member {number}
      */
     protected _rawRows: number;
+    /**
+     * own fields of the app
+     * @protected
+     * @member {SchemaFieldCustomFn|undefined}
+     */
+    protected _fieldFactory: SchemaFieldCustomFn | undefined;
     /**
      * texts
      * @protected
