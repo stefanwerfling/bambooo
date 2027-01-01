@@ -129,6 +129,7 @@ exports.BAMBOOO_TEXTS_DE = {
     'Add': 'Hinzufügen',
     '"%s" is used twice': '„%s“ ist doppelt',
     'New value': 'Neuer Wert',
+    'Inside %s': 'Innerhalb von %s',
     // ValueTable
     'Name': 'Name',
     'Value': 'Wert',

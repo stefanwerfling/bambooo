@@ -28,6 +28,11 @@ export declare class PathMenu {
     /**
      * icons per type (Font Awesome)
      */
+    /**
+     * Types whose inner paths are free (not listed one by one)
+     * @member {string[]}
+     */
+    static readonly OPEN_TYPES: string[];
     static readonly ICONS: Readonly<Record<string, string>>;
     /**
      * style element id
@@ -112,6 +117,13 @@ export declare class PathMenu {
      * @returns {PathItem|undefined}
      */
     find(path: string): PathItem | undefined;
+    /**
+     * The nearest item a path lies inside of, when that item has no known children structure (type object, array,
+     * unknown or without type): e.g. `body.status` inside `body` (a free request body)
+     * @param {string} path
+     * @returns {PathItem|undefined}
+     */
+    container(path: string): PathItem | undefined;
     /**
      * Filter the rows (path, label, description, sample)
      * @param {string} text

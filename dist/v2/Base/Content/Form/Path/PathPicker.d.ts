@@ -30,6 +30,10 @@ export type PathPickerOptions = WidgetOptions & {
          * title of the list button, default 'Choose a value'
          */
         choose?: string;
+        /**
+         * info under a path inside a free value (%s: its label or path), default 'Inside %s'
+         */
+        inside?: string;
     };
 };
 /**

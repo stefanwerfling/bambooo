@@ -132,6 +132,7 @@ export const BAMBOOO_TEXTS_DE: Readonly<Record<string, string>> = {
     'Add': 'Hinzufügen',
     '"%s" is used twice': '„%s“ ist doppelt',
     'New value': 'Neuer Wert',
+    'Inside %s': 'Innerhalb von %s',
 
     // ValueTable
     'Name': 'Name',

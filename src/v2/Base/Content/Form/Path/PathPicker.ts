@@ -37,6 +37,11 @@ export type PathPickerOptions = WidgetOptions & {
          * title of the list button, default 'Choose a value'
          */
         choose?: string;
+
+        /**
+         * info under a path inside a free value (%s: its label or path), default 'Inside %s'
+         */
+        inside?: string;
     };
 };
 
@@ -229,6 +234,16 @@ export class PathPicker extends Widget {
         }
 
         const item = this._menu.find(value);
+        const container = item === undefined ? this._menu.container(value) : undefined;
+
+        if (container !== undefined) {
+            const name = container.label ?? container.path;
+
+            this._info.removeClass('text-warning-emphasis').addClass('text-body-secondary')
+            .append(jQuery('<i class="fa-solid fa-fw me-1" aria-hidden="true"/>').addClass(PathMenu.ICONS[container.type ?? 'unknown'] ?? PathMenu.ICONS.unknown),
+                document.createTextNode(this._texts?.inside?.replace('%s', name) ?? Lang.t('Inside %s', name)));
+            return;
+        }
 
         if (item === undefined && this._allowNew) {
             this._info.addClass('text-body-secondary').removeClass('text-warning-emphasis')

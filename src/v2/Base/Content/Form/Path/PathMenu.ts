@@ -35,6 +35,12 @@ export class PathMenu {
     /**
      * icons per type (Font Awesome)
      */
+    /**
+     * Types whose inner paths are free (not listed one by one)
+     * @member {string[]}
+     */
+    public static readonly OPEN_TYPES: string[] = ['object', 'array', 'unknown', 'any'];
+
     public static readonly ICONS: Readonly<Record<string, string>> = {
         string: 'fa-font',
         number: 'fa-hashtag',
@@ -174,6 +180,26 @@ export class PathMenu {
      */
     public find(path: string): PathItem|undefined {
         return this._items.find((i: PathItem): boolean => i.path === path);
+    }
+
+    /**
+     * The nearest item a path lies inside of, when that item has no known children structure (type object, array,
+     * unknown or without type): e.g. `body.status` inside `body` (a free request body)
+     * @param {string} path
+     * @returns {PathItem|undefined}
+     */
+    public container(path: string): PathItem|undefined {
+        let found: PathItem|undefined;
+
+        for (const item of this._items) {
+            const inside = path.startsWith(`${item.path}.`) || path.startsWith(`${item.path}[`);
+
+            if (inside && PathMenu.OPEN_TYPES.includes(item.type ?? 'unknown') && (found === undefined || item.path.length > found.path.length)) {
+                found = item;
+            }
+        }
+
+        return found;
     }
 
     /**

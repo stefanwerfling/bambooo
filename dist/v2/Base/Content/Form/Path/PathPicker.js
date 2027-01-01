@@ -159,6 +159,13 @@ class PathPicker extends Widget_1.Widget {
             return;
         }
         const item = this._menu.find(value);
+        const container = item === undefined ? this._menu.container(value) : undefined;
+        if (container !== undefined) {
+            const name = container.label ?? container.path;
+            this._info.removeClass('text-warning-emphasis').addClass('text-body-secondary')
+                .append(jQuery('<i class="fa-solid fa-fw me-1" aria-hidden="true"/>').addClass(PathMenu_1.PathMenu.ICONS[container.type ?? 'unknown'] ?? PathMenu_1.PathMenu.ICONS.unknown), document.createTextNode(this._texts?.inside?.replace('%s', name) ?? Lang_1.Lang.t('Inside %s', name)));
+            return;
+        }
         if (item === undefined && this._allowNew) {
             this._info.addClass('text-body-secondary').removeClass('text-warning-emphasis')
                 .append(jQuery('<i class="fa-solid fa-plus me-1" aria-hidden="true"/>'), document.createTextNode(this._texts?.newValue ?? Lang_1.Lang.t('New value')));

@@ -11,6 +11,11 @@ class PathMenu {
     /**
      * icons per type (Font Awesome)
      */
+    /**
+     * Types whose inner paths are free (not listed one by one)
+     * @member {string[]}
+     */
+    static OPEN_TYPES = ['object', 'array', 'unknown', 'any'];
     static ICONS = {
         string: 'fa-font',
         number: 'fa-hashtag',
@@ -130,6 +135,22 @@ class PathMenu {
      */
     find(path) {
         return this._items.find((i) => i.path === path);
+    }
+    /**
+     * The nearest item a path lies inside of, when that item has no known children structure (type object, array,
+     * unknown or without type): e.g. `body.status` inside `body` (a free request body)
+     * @param {string} path
+     * @returns {PathItem|undefined}
+     */
+    container(path) {
+        let found;
+        for (const item of this._items) {
+            const inside = path.startsWith(`${item.path}.`) || path.startsWith(`${item.path}[`);
+            if (inside && PathMenu.OPEN_TYPES.includes(item.type ?? 'unknown') && (found === undefined || item.path.length > found.path.length)) {
+                found = item;
+            }
+        }
+        return found;
     }
     /**
      * Filter the rows (path, label, description, sample)
